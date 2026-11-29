@@ -337,10 +337,13 @@ test('forge board, free-tap and restoration milestones pass their bounded values
   assert.equal(byName('forge_screen')[2].screen, 'event');
   // Legendary Forge's inside (housing, 2026-11-29): the screen and the furniture / hall display event.
   assert.equal(byName('forge_screen')[3].screen, 'inside');
-  assert.deepEqual(
-    Object.fromEntries(['action', 'room', 'spot', 'kind', 'shown'].map(key => [key, byName('forge_housing')[0][key]])),
-    { action: 'buy', room: 'hall', spot: 'sofa', kind: 3, shown: 2 },
-  );
+  assert.deepEqual(Object.fromEntries(['action', 'room', 'spot', 'kind', 'shown'].map(key => [key, byName('forge_housing')[0][key]])), {
+    action: 'buy',
+    room: 'hall',
+    spot: 'sofa',
+    kind: 3,
+    shown: 2,
+  });
   assert.equal(byName('forge_housing')[1].spot, 'shelf');
   assert.equal(byName('forge_housing')[1].kind, 0);
   assert.equal(byName('forge_housing')[1].shown, undefined);
