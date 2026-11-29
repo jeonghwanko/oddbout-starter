@@ -157,7 +157,7 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
       forge_level_up: { level: 999 },
       forge_unlock: { family: ['weapon', 'bow', 'armor', 'jewel'] },
       forge_board_full: {},
-      forge_ad: { placement: ['energy', 'bubble', 'storage'], result: ['finished', 'error', 'free'] },
+      forge_ad: { placement: ['energy', 'bubble', 'storage', 'visit'], result: ['finished', 'error', 'free'] },
       forge_daily: { kind: ['attendance', 'request'], day: 7 },
       forge_expand: { kind: ['storage'], level: 99 },
       forge_session: { active_seconds: 86400, merges: 100000, deliveries: 100000 },

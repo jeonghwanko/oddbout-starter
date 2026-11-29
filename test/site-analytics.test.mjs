@@ -293,6 +293,7 @@ test('forge board, free-tap and restoration milestones pass their bounded values
   emit('forge_energy_empty', { level: 4, minutes: 12 });
   emit('forge_expand', { kind: 'board', level: 2 });
   emit('forge_ad', { placement: 'energy', result: 'free' });
+  emit('forge_ad', { placement: 'visit', result: 'finished' });
   emit('forge_error', { kind: 'image', message: 'private' });
   emit('forge_boot', { seconds: 3.6 });
   emit('forge_save', { state: 'higher' });
@@ -318,6 +319,9 @@ test('forge board, free-tap and restoration milestones pass their bounded values
   assert.equal(byName('forge_energy_empty')[0].minutes, 12);
   assert.equal(byName('forge_expand')[0].kind, undefined);
   assert.equal(byName('forge_ad')[0].result, 'free');
+  // The family's visit pass ad (Legendary Forge family, 2026-11-29).
+  assert.equal(byName('forge_ad')[1].placement, 'visit');
+  assert.equal(byName('forge_ad')[1].result, 'finished');
   assert.equal(byName('forge_error')[0].kind, 'image');
   assert.equal(byName('forge_error')[0].message, undefined);
   assert.equal(byName('forge_boot')[0].seconds, 3);
