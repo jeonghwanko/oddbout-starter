@@ -650,7 +650,11 @@ Keep that DNS record to retain verification. Console:
 https://search.google.com/search-console?resource_id=sc-domain%3Aoddbout.com
 
 The normal build writes `/sitemap.xml` from the canonical URLs of every published
-HTML page (`scripts/site-discovery.mjs`) and advertises it in `/robots.txt`. A new
+HTML page (`scripts/site-discovery.mjs`) and advertises it in `/robots.txt`.
+It includes `lastmod` when the canonical page declares a valid
+`article:modified_time` for a significant content change. The production homepage
+carries the Naver Search Advisor ownership meta tag.
+A new
 page joins the sitemap by being published; no list names it. The sitemap omits
 `admin.html`, the legacy `league.html` and `404.html` by name, and otherwise only
 pages that say so themselves: a `robots` or `googlebot` noindex, or a canonical on
