@@ -59,8 +59,31 @@ test('canonical, hreflang and og:url name the clean address Pages redirects to, 
     assert.doesNotMatch(sitemap, /\.html/);
     assert.match(sitemap, /<loc>https:\/\/example\.com\/<\/loc>/);
     assert.match(sitemap, /<loc>https:\/\/example\.com\/plain<\/loc>/);
-    assert.match(sitemap, /<loc>https:\/\/example\.com\/updates\/post<\/loc><lastmod>2026-11-03<\/lastmod>/);
+    assert.match(sitemap, /<loc>https:\/\/example\.com\/updates\/post<\/loc><\/url>/);
     assert.doesNotMatch(await readFile(join(root, 'index.html'), 'utf8'), /\.html/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('lastmod uses the canonical page modification date when explicitly provided and valid', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'oddbout-sitemap-lastmod-'));
+  try {
+    const pages = {
+      'article.html': '<meta property="article:published_time" content="2026-11-03"><meta property="article:modified_time" content="2026-11-19T00:30:00+09:00">',
+      'alias.html': '<link rel="canonical" href="/article"><meta property="article:modified_time" content="2026-11-22">',
+      'date.html': '<meta property="article:modified_time" content="2026-11-20">',
+      'invalid.html': '<meta property="article:modified_time" content="2026-02-30">',
+      'malformed.html': '<meta property="article:modified_time" content="2026-11-20 unknown">',
+      'comment.html': '<!-- <meta property="article:modified_time" content="2026-11-20"> -->',
+    };
+    for (const [page, html] of Object.entries(pages)) await writeFile(join(root, page), html);
+    await writeSiteDiscovery(root, 'https://example.com/', Object.keys(pages));
+    const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
+    assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(match => match.slice(1)), [
+      ['https://example.com/article', '2026-11-19'],
+      ['https://example.com/date', '2026-11-20'],
+    ]);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

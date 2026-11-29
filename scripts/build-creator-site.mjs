@@ -149,6 +149,12 @@ if (!fightClub) {
     await writeFile(join(output, path), html);
   }
 }
+if (config.customDomain === 'oddbout.com') {
+  const homePath = join(output, 'index.html');
+  const homepage = await readFile(homePath, 'utf8');
+  if (!homepage.includes('</head>')) throw new Error('Missing homepage head for Naver site verification');
+  await writeFile(homePath, homepage.replace('</head>', '<meta name="naver-site-verification" content="b206bfe99e0b981ef4314af288e800acba1d5dbe">\n</head>'));
+}
 const updatesOutput = await readUpdatesManifest(output);
 await writeUpdatesAnalytics(output, updatesOutput.pages, config.analyticsMeasurementId, config.siteUrl, config.apiBase);
 // Pages serves clean URLs (/x.html redirects to /x), so canonical, hreflang and og:url must name the clean address before the sitemap reads them.

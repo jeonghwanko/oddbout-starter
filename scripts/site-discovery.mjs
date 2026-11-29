@@ -28,11 +28,14 @@ export function readSearchMarkup(html) {
   const metas = [...live.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
   const noindex = metas.some(tag => /^(?:robots|googlebot)$/i.test(attribute(tag, 'name') ?? '') && /\bnoindex\b/i.test(attribute(tag, 'content') ?? ''));
   const canonicalTag = [...live.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]).find(tag => /(?:^|\s)canonical(?:\s|$)/i.test(attribute(tag, 'rel') ?? ''));
-  const published = metas.find(tag => attribute(tag, 'property') === 'article:published_time');
+  const modifiedTag = metas.find(tag => attribute(tag, 'property') === 'article:modified_time');
+  const modified = modifiedTag && attribute(modifiedTag, 'content')?.trim();
+  const date = /^(\d{4}-\d{2}-\d{2})(?:T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d))?$/.exec(modified ?? '')?.[1];
+  const calendarDate = date ? new Date(date) : undefined;
   return {
     noindex,
     canonical: canonicalTag ? attribute(canonicalTag, 'href') || undefined : undefined,
-    published: /^\d{4}-\d{2}-\d{2}/.exec((published && attribute(published, 'content')) ?? '')?.[0],
+    modified: calendarDate && Number.isFinite(calendarDate.getTime()) && calendarDate.toISOString().slice(0, 10) === date ? date : undefined,
   };
 }
 
@@ -52,15 +55,16 @@ export async function writeSiteDiscovery(root, siteUrl, pages, { otherHosts = []
   const listed = new Set();
   for (const page of pages) {
     if (!page.endsWith('.html') || unlistedPages.has(page)) continue;
-    const { noindex, canonical, published } = readSearchMarkup(await readFile(join(root, page), 'utf8'));
+    const { noindex, canonical, modified } = readSearchMarkup(await readFile(join(root, page), 'utf8'));
     if (noindex) continue;
     const url = new URL(cleanPageUrl(canonical ?? (page === 'index.html' ? './' : page), base.href));
     if (url.origin !== base.origin && owners.has(url.origin) && !url.search && !url.hash) continue;
     if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname) || url.search || url.hash) {
       throw new Error('Review the canonical URL for ' + page);
     }
-    // Update posts carry their publication date; it is the page's last modification.
-    urls.set(url.href, published);
+    // A canonical alias cannot supply or overwrite the real page's modification date.
+    const isCanonicalPage = url.href === cleanPageUrl(page, base.href);
+    if (isCanonicalPage || !urls.has(url.href)) urls.set(url.href, isCanonicalPage ? modified : undefined);
     listed.add(page);
   }
   const missing = required.filter(page => !listed.has(page));
