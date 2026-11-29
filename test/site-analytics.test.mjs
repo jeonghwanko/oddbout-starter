@@ -304,6 +304,9 @@ test('forge board, free-tap and restoration milestones pass their bounded values
   emit('forge_event_open', { theme: 'mine', day: 3, note: 'private' });
   emit('forge_event_step', { theme: 'mine', step: 4, day: 9 });
   emit('forge_event_end', { theme: 'volcano', step: 6 });
+  emit('forge_screen', { screen: 'inside', via: 'button' });
+  emit('forge_housing', { action: 'buy', room: 'hall', spot: 'sofa', kind: 3, shown: 2 });
+  emit('forge_housing', { action: 'show', room: 'hall', spot: 'shelf', kind: 0, shown: 7, wife: 'bard' });
   const events = page.window.dataLayer
     .map(args => Array.from(args))
     .filter(args => args[0] === 'event')
@@ -332,6 +335,19 @@ test('forge board, free-tap and restoration milestones pass their bounded values
   assert.equal(byName('forge_screen')[0].screen, 'home');
   assert.equal(byName('forge_screen')[1].screen, undefined);
   assert.equal(byName('forge_screen')[2].screen, 'event');
+  // Legendary Forge's inside (housing, 2026-11-29): the screen and the furniture / hall display event.
+  assert.equal(byName('forge_screen')[3].screen, 'inside');
+  assert.deepEqual(Object.fromEntries(['action', 'room', 'spot', 'kind', 'shown'].map(key => [key, byName('forge_housing')[0][key]])), {
+    action: 'buy',
+    room: 'hall',
+    spot: 'sofa',
+    kind: 3,
+    shown: 2,
+  });
+  assert.equal(byName('forge_housing')[1].spot, 'shelf');
+  assert.equal(byName('forge_housing')[1].kind, 0);
+  assert.equal(byName('forge_housing')[1].shown, undefined);
+  assert.equal(byName('forge_housing')[1].wife, undefined);
   assert.equal(byName('forge_event_open')[0].theme, 'mine');
   assert.equal(byName('forge_event_open')[0].day, 3);
   assert.equal(byName('forge_event_step')[0].step, 4);
