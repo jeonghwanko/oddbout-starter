@@ -288,6 +288,7 @@ test('forge board, free-tap and restoration milestones pass their bounded values
   emit('forge_block_break', { kind: 'stone', open: 99 });
   emit('forge_free_tap', { level: 3 });
   emit('forge_restore', { chapter: 1, task: 2 });
+  emit('forge_restore', { chapter: 5, task: 1 });
   emit('forge_story_skip', { chapter: 2, task: 7 });
   emit('forge_chapter_done', { chapter: 3, minutes: 250 });
   emit('forge_energy_empty', { level: 4, minutes: 12 });
@@ -314,6 +315,8 @@ test('forge board, free-tap and restoration milestones pass their bounded values
   assert.equal(byName('forge_block_break')[1].open, undefined);
   assert.equal(byName('forge_free_tap')[0].level, 3);
   assert.equal(byName('forge_restore')[0].task, 2);
+  // Legendary Forge has five restoration chapters (crashbang-heroes src/sim/forge/restore.ts RESTORE_LAST_CHAPTER).
+  assert.equal(byName('forge_restore')[1].chapter, 5);
   assert.equal(byName('forge_story_skip')[0].task, undefined);
   assert.equal(byName('forge_chapter_done')[0].minutes, 250);
   assert.equal(byName('forge_energy_empty')[0].minutes, 12);
