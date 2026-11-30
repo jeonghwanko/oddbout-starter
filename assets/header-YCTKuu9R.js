@@ -1,1 +1,0 @@
-export{t as mountPortalHeader}from"./header-D6NYqn0t.js";
