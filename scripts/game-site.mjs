@@ -1,6 +1,6 @@
 // @ts-check
 // Game sites (docs/CREATOR-HOSTING.md#game-sites): Legendary Forge at forge.oddbout.com, Pudding Escape at pudding.oddbout.com and
-// Bounce Ball at bounce.oddbout.com, each its
+// Bounce Ball at bounce.oddbout.com and Super Jelly Merge at merge.oddbout.com, each its
 // own Cloudflare Pages project, built and published apart from the ODDBOUT site. The game repository owns the package
 // (kaito_web/tools/deploy/game-package.mjs, `buildGamePackage`) and the guards before a publish (`npm run publish:game`); this repository
 // owns what a game site adds to the package (Analytics, deployment.json), the upload and its checks.
@@ -12,7 +12,7 @@ import { assertSameRevision, buildRevision, fingerprint, hosting } from './hosti
 import { googleAnalyticsPlugin } from './site-analytics.mjs';
 
 /** The games with a site. The name is the Pages project's suffix (`oddbout-<game>`) and the key in the game's `game-sites.json`. */
-export const GAME_SITES = Object.freeze(['forge', 'pudding', 'bounce', 'bouceball']);
+export const GAME_SITES = Object.freeze(['forge', 'pudding', 'bounce', 'bouceball', 'merge']);
 /**
  * Each game site's pages. `entry` is the page that serves the game (the game package's `entry`). `home: 'entry'` means `index.html` is a
  * copy of it (the game opens at `/`); `home: 'intro'` means `index.html` is an intro page that links to the game (bounce: `/` intro,
@@ -24,6 +24,7 @@ export const GAME_SITE_PAGES = Object.freeze({
   pudding: Object.freeze({ entry: 'pudding.html', home: 'entry' }),
   bounce: Object.freeze({ entry: 'game.html', home: 'intro' }),
   bouceball: Object.freeze({ entry: 'bouceball.html', home: 'entry' }),
+  merge: Object.freeze({ entry: 'merge.html', home: 'entry' }),
 });
 /** The Pages branch of `--preview` uploads (`preview.oddbout-<game>.pages.dev`); production is `main`. */
 export const GAME_PREVIEW_BRANCH = 'preview';

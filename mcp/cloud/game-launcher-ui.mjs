@@ -52,7 +52,7 @@ export function gameLauncherMetadata(gameOrigin) {
     'openai/widgetDomain': widgetDomain,
     'openai/widgetCSP': { connect_domains: [], resource_domains: imageOrigins, frame_domains: frameDomains },
     'openai/ui': { availableDisplayModes: ['inline', 'fullscreen'] },
-    'openai/widgetDescription': 'Choose Pudding Escape, Legendary Forge or Bounce Ball and play inside the launcher.',
+    'openai/widgetDescription': 'Choose Pudding Escape, Legendary Forge, Bounce Ball or Super Jelly Merge and play inside the launcher.',
   };
 }
 

@@ -14,7 +14,7 @@ import { CLOUD_ISSUER, CLOUD_RESOURCE, componentToolMetadata, createCloudHandler
 
 const gameUrl = 'https://oddbout.com/embed/chatgpt/';
 const game = { url: gameUrl, origin: 'https://oddbout.com' };
-const frameDomains = [game.origin, 'https://pudding.oddbout.com', 'https://forge.oddbout.com', 'https://bounce.oddbout.com'];
+const frameDomains = [game.origin, 'https://pudding.oddbout.com', 'https://forge.oddbout.com', 'https://bounce.oddbout.com', 'https://merge.oddbout.com'];
 const connectorToken = 'signed-connector-token-for-test';
 
 function launcherHarness() {
@@ -51,7 +51,7 @@ function launcherHarness() {
     removeAttribute() {}
     remove() {}
   }
-  for (const id of ['stage', 'start', 'reload', 'back', 'full', 'message', 'arcade', 'pudding', 'forge', 'bounce']) ids.set(id, new Element());
+  for (const id of ['stage', 'start', 'reload', 'back', 'full', 'message', 'arcade', 'pudding', 'forge', 'bounce', 'merge']) ids.set(id, new Element());
   ids.get('stage').style.display = 'none';
   const parent = { postMessage() {} };
   const document = {
@@ -129,6 +129,7 @@ test('each arcade game opens its play page and returns to the picker without a p
     ['pudding', 'https://pudding.oddbout.com/'],
     ['forge', 'https://forge.oddbout.com/'],
     ['bounce', 'https://bounce.oddbout.com/game'],
+    ['merge', 'https://merge.oddbout.com/'],
   ]) {
     h.ids.get(id).click();
     assert.equal(h.ids.get('stage').children[0].src, url);
@@ -198,7 +199,7 @@ test('component uses exact origin CSP and v2 challenge protocol without a URL cr
   assert.deepEqual(result.contents[0]._meta.ui.csp.frameDomains, frameDomains);
 });
 
-test('arcade-only launcher lists the three play origins and has no practice grant', () => {
+test('arcade-only launcher lists the play origins and has no practice grant', () => {
   const names = [];
   registerGameLauncherTools(
     name => names.push(name),
@@ -543,9 +544,9 @@ test('Cloud exposes the grant only to the app and only in result metadata', asyn
 test('curated catalog keeps popularity evidence and respects all constraints across follow-ups', async () => {
   const { recommendGames } = await import('../mcp/cloud/recommend-games.mjs');
   const { webGames } = await import('../mcp/cloud/web-game-catalog.mjs');
-  assert.equal(webGames.length, 30);
-  assert.equal(new Set(webGames.map(g => g.url)).size, 30);
-  assert.equal(webGames.filter(g => g.studio === 'ODDBOUT').length, 3);
+  assert.equal(webGames.length, 31);
+  assert.equal(new Set(webGames.map(g => g.url)).size, 31);
+  assert.equal(webGames.filter(g => g.studio === 'ODDBOUT').length, 4);
   assert.ok(webGames.filter(g => g.studio !== 'ODDBOUT').every(g => g.votes > 0 && new URL(g.url).origin === 'https://poki.com'));
   const two = recommendGames({ required: ['shared-keyboard', 'popular'] });
   assert.deepEqual(new Set(two.games.map(g => g.id)), new Set(['tag', 'basketball-stars']));

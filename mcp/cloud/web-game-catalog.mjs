@@ -31,6 +31,15 @@ export const webGames = [
     votes: 0,
   },
   {
+    id: 'merge',
+    title: 'Super Jelly Merge',
+    url: 'https://merge.oddbout.com/',
+    studio: 'ODDBOUT',
+    tags: ['puzzle', 'merge', 'guest-play'],
+    description: '같은 크기 젤리를 떨어뜨려 합치고 더 큰 젤리를 만듭니다.',
+    votes: 0,
+  },
+  {
     id: 'subway-surfers',
     title: 'Subway Surfers',
     url: 'https://poki.com/en/g/subway-surfers',
