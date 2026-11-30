@@ -160,6 +160,11 @@ if (existsSync(embedIonRelayModule) && existsSync(join(output, 'games/ion-relay/
   const { embedIonRelayGame } = await import(pathToFileURL(embedIonRelayModule).href);
   await embedIonRelayGame(output);
 }
+const embedLumenWellsModule = join(source, 'tools/ai-fighter/embed-lumen-wells-game.mjs');
+if (existsSync(embedLumenWellsModule) && existsSync(join(output, 'games/lumen-wells/intro.html'))) {
+  const { embedLumenWellsGame } = await import(pathToFileURL(embedLumenWellsModule).href);
+  await embedLumenWellsGame(output);
+}
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
   const homepage = await readFile(homePath, 'utf8');

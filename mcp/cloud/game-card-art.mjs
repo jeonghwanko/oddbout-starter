@@ -7,6 +7,7 @@ export const gameArt = {
   bounce: 'https://bounce.oddbout.com/art/bounce/og.webp',
   merge: 'https://oddbout.com/games/merge/art/merge/og.webp',
   'ion-relay': 'https://oddbout.com/games/ion-relay/media/ion-relay-cover.webp',
+  'lumen-wells': 'https://oddbout.com/games/lumen-wells/media/lumen-wells-cover.webp',
   'subway-surfers':
     'https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=720,height=720,fit=cover,f=webp/51546e43d8d4e544f5a4fa0341d958d3/subway-surfers-logo.png',
   'retro-bowl':
