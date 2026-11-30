@@ -14,7 +14,7 @@ import { CLOUD_ISSUER, CLOUD_RESOURCE, componentToolMetadata, createCloudHandler
 
 const gameUrl = 'https://oddbout.com/embed/chatgpt/';
 const game = { url: gameUrl, origin: 'https://oddbout.com' };
-const frameDomains = [game.origin, 'https://pudding.oddbout.com', 'https://forge.oddbout.com', 'https://bounce.oddbout.com', 'https://merge.oddbout.com'];
+const frameDomains = [game.origin, 'https://pudding.oddbout.com', 'https://forge.oddbout.com', 'https://bounce.oddbout.com'];
 const connectorToken = 'signed-connector-token-for-test';
 
 function launcherHarness() {
@@ -129,7 +129,7 @@ test('each arcade game opens its play page and returns to the picker without a p
     ['pudding', 'https://pudding.oddbout.com/'],
     ['forge', 'https://forge.oddbout.com/'],
     ['bounce', 'https://bounce.oddbout.com/game'],
-    ['merge', 'https://merge.oddbout.com/'],
+    ['merge', 'https://oddbout.com/games/merge/'],
   ]) {
     h.ids.get(id).click();
     assert.equal(h.ids.get('stage').children[0].src, url);
@@ -207,7 +207,12 @@ test('arcade-only launcher lists the play origins and has no practice grant', ()
     () => assert.fail('no practice'),
   );
   assert.deepEqual(names, ['open_game_launcher', 'recommend_web_games']);
-  assert.deepEqual(gameLauncherMetadata(undefined).ui.csp.frameDomains, frameDomains.slice(1));
+  assert.deepEqual(gameLauncherMetadata(undefined).ui.csp.frameDomains, [
+    'https://pudding.oddbout.com',
+    'https://forge.oddbout.com',
+    'https://bounce.oddbout.com',
+    'https://oddbout.com',
+  ]);
   assert.match(gameLauncherHtmlFor(null), /id="start"[^>]* hidden/);
 });
 
