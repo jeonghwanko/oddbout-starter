@@ -258,9 +258,16 @@ button:focus-visible {
 .lumen-value.pop { transform: scale(1.06); }
 .lumen-rate {
   margin: 0.15rem 0 0;
-  color: var(--mint);
+  color: var(--mute);
   font-variant-numeric: tabular-nums;
   font-size: 0.92rem;
+  min-height: 1.15em;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+.lumen-rate.is-live {
+  color: var(--mint);
+  font-weight: 650;
+  text-shadow: 0 0 12px rgba(126, 224, 199, 0.35);
 }
 
 /* Prestige dock */
@@ -270,6 +277,7 @@ button:focus-visible {
   gap: 0.5rem;
   margin: 0 0 0.9rem;
 }
+.prestige-dock.is-empty { display: none; margin: 0; }
 .prestige-btn {
   width: 100%;
   min-height: var(--tap);
@@ -288,6 +296,12 @@ button:focus-visible {
 .prestige-btn:disabled {
   opacity: 0.55;
   cursor: default;
+}
+.prestige-btn.is-near:not(.is-ready),
+.prestige-btn.is-near:disabled {
+  opacity: 1;
+  border-color: rgba(240, 195, 90, 0.42);
+  box-shadow: 0 0 0 1px rgba(240, 195, 90, 0.12), 0 0 18px rgba(240, 195, 90, 0.1);
 }
 .prestige-btn.is-ready {
   border-color: rgba(240, 195, 90, 0.55);
@@ -385,6 +399,12 @@ button:focus-visible {
 .well.is-locked {
   opacity: 0.45;
   filter: saturate(0.4);
+}
+.well.is-near {
+  opacity: 1;
+  filter: none;
+  border-color: rgba(240, 195, 90, 0.45);
+  box-shadow: 0 0 0 1px rgba(240, 195, 90, 0.12), 0 8px 22px rgba(240, 195, 90, 0.08);
 }
 .well.flash { animation: well-flash 0.35s ease; }
 @keyframes well-flash {

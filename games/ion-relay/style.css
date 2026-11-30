@@ -57,14 +57,16 @@ summary{cursor:pointer}
   .touch-hint{display:none}
   .console-grid{display:block;position:relative;justify-items:stretch;align-items:stretch}
   .arena{width:100%;height:100%;aspect-ratio:auto;max-width:none}
-  .pad{--dx:0px;--dy:0px;display:grid;place-items:center;position:absolute;z-index:3;overflow:hidden;width:clamp(104px,30vw,148px);height:clamp(104px,30vw,148px);bottom:12px;touch-action:none;user-select:none;background:#0e1930a6;border:1px solid #6d96b98c;border-radius:50%;color:var(--muted);box-shadow:0 0 0 1px #0b132980}
+  .pad{--dx:0px;--dy:0px;display:grid;place-items:center;position:absolute;z-index:3;overflow:visible;width:clamp(64px,17vw,76px);height:clamp(64px,17vw,76px);bottom:14px;touch-action:none;user-select:none;pointer-events:none;background:#0e193066;border:1px solid #8eb6d866;border-radius:50%;color:var(--muted);box-shadow:0 0 0 1px #0b132960;opacity:.42}
   .move{left:10px}
   .aim{right:10px}
-  .pad span{position:absolute;bottom:14px;font-size:.62rem;font-weight:700}
-  .knob{display:block;width:48px;height:48px;margin:0;border:1px solid #6d96b9;border-radius:50%;box-shadow:0 0 0 10px #2032538c;background:#233956;transform:translate(var(--dx),var(--dy));pointer-events:none}
+  .pad span{position:absolute;bottom:8px;font-size:.5rem;font-weight:700;letter-spacing:.08em;opacity:.8;pointer-events:none}
+  .knob{display:block;width:28px;height:28px;margin:0;border:1px solid #9cc4e0;border-radius:50%;box-shadow:0 0 0 6px #20325355;background:#2a4566aa;transform:translate(var(--dx),var(--dy));pointer-events:none}
   .aim .knob{border-color:#88d5b8}
-  .pad.active .knob{background:#a1ffe0;box-shadow:0 0 0 10px #335567a6}
-  body:not([data-state="play"]) .pad{opacity:.55}
+  .pad.live{opacity:.78;background:#0e193078;border-color:#a1ffe088}
+  .pad.live span{opacity:0}
+  .pad.active .knob{background:#d9fff3;box-shadow:0 0 0 6px #33556788,0 0 12px #a1ffe088}
+  body:not([data-state="play"]) .pad{opacity:0}
 }
 @media(max-width:570px){
   .index{display:none}
@@ -82,7 +84,7 @@ summary{cursor:pointer}
   .console{padding:5px}
   .hud{padding-bottom:4px}
   .arena{width:100%;height:100%;aspect-ratio:auto}
-  .pad{width:clamp(84px,16vh,120px);height:clamp(84px,16vh,120px);bottom:8px}
+  .pad{width:clamp(56px,12vh,72px);height:clamp(56px,12vh,72px);bottom:8px}
   .move{left:8px}
   .aim{right:8px}
   h1{font-size:clamp(1.9rem,6vw,3.8rem)}

@@ -271,13 +271,13 @@ $.artRandom = function(seed) {
 };
 $.renderBackground2 = function() {
   const c=$.ctxbg2,w=$.cbg2._lw,h=$.cbg2._lh;
-  c.strokeStyle='#6f8ab64d'; c.lineWidth=1;
+  c.strokeStyle='#6f8ab628'; c.lineWidth=1;
   for(const r of [90,150,210,280,360,450,545]){
     c.beginPath();c.arc(w*.62,h*.42,r,0,$.twopi);c.stroke();
   }
-  c.strokeStyle='#93e5dd33'; c.lineWidth=8;
+  c.strokeStyle='#93e5dd18'; c.lineWidth=5;
   c.beginPath(); c.arc(w*.62,h*.42,236,-0.9,0.55); c.stroke();
-  c.lineWidth=1; c.setLineDash([3,10]); c.strokeStyle='#7c97c255';
+  c.lineWidth=1; c.setLineDash([3,14]); c.strokeStyle='#7c97c228';
   c.beginPath();c.moveTo(w*.62,0); c.lineTo(w*.62,h);
   c.moveTo(0,h*.42);c.lineTo(w,h*.42);c.stroke();c.setLineDash([]);
 };

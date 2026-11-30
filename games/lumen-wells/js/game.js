@@ -298,6 +298,42 @@
   }
 
   function offeringUnlocked() { return S.boosts >= 5 || hasMilestone("offering"); }
+
+  function ratioToward(amount, need) {
+    const a = D(amount), n = D(need);
+    if (n.lte(0)) return 1;
+    if (a.lte(0)) return 0;
+    const r = a.div(n);
+    if (!r.isFinite || (typeof r.isFinite === "function" && !r.isFinite())) return a.gte(n) ? 1 : 0;
+    const v = r.toNumber();
+    if (!Number.isFinite(v)) return a.gte(n) ? 1 : 0;
+    return Math.max(0, Math.min(1, v));
+  }
+  function ascentProgress() {
+    const r = boostReq();
+    if (!isWellUnlocked(r.tier)) return 0;
+    return ratioToward(S.wells[r.tier - 1].amount, r.amount);
+  }
+  function wellRevealed(tier) {
+    if (tier === 1 || isWellUnlocked(tier)) return true;
+    if (tier > 1 && S.wells[tier - 2].bought >= 1 && tier <= S.boosts + 5) return true;
+    if (tier === S.boosts + 5 && ascentProgress() >= 0.4) return true;
+    return false;
+  }
+  function ascentRevealed() {
+    return S.boosts > 0 || canAscent() || ascentProgress() >= 0.4;
+  }
+  function constellationRevealed() {
+    if (S.galaxies > 0 || canConstellation()) return true;
+    if (!constellationVisible()) return false;
+    const r = galaxyReq();
+    return isWellUnlocked(r.tier) && ratioToward(S.wells[r.tier - 1].amount, r.amount) >= 0.4;
+  }
+  function offeringRevealed() {
+    if (offeringUnlocked()) return true;
+    if (S.boosts >= 4) return ascentProgress() >= 0.4;
+    return false;
+  }
   function canOffering() {
     return offeringUnlocked() && D(S.wells[0].amount).gt(1) && sacrificeNext().gt(1) && !canDawn();
   }
@@ -746,7 +782,10 @@
       lumenEl.classList.add("pop");
     }
     lastExp = exp;
-    $("lumen-rate").textContent = fmtRate(lumenPerSecond());
+    const rate = lumenPerSecond();
+    const rateEl = $("lumen-rate");
+    rateEl.textContent = fmtRate(rate);
+    rateEl.classList.toggle("is-live", rate.gt(0));
 
     const pulseOn = pulseUnlocked();
     show($("pulse-card"), pulseOn);
@@ -764,7 +803,10 @@
       const tier = +el.dataset.tier;
       const w = S.wells[tier - 1];
       const unlocked = isWellUnlocked(tier);
+      const revealed = wellRevealed(tier);
+      show(el, revealed);
       el.classList.toggle("is-locked", !unlocked);
+      el.classList.toggle("is-near", revealed && !unlocked);
       const mult = dimMultiplier(tier);
       el.querySelector(".well-mult").textContent = "×" + fmt(mult);
       el.querySelector(".well-amt").textContent = fmt(w.amount);
@@ -794,19 +836,25 @@
     const reqA = boostReq();
     const btnA = $("btn-ascent");
     const readyA = canAscent();
+    const visA = ascentRevealed();
+    show(btnA, visA);
     btnA.disabled = !readyA;
     btnA.classList.toggle("is-ready", readyA);
+    btnA.classList.toggle("is-near", visA && !readyA);
     let aEffect;
     if (S.boosts < 4) aEffect = "Unlock " + wellName(S.boosts + 5) + " and multiply lower wells.";
     else if (S.boosts === 4) aEffect = "Unlock Offering and multiply the wells.";
     else aEffect = "Multiply wells by ×" + fmt(D(boostPower()), 1) + ".";
-    btnA.querySelector(".prestige-req").textContent = readyA
-      ? aEffect
-      : "Need " + reqA.amount + " " + wellName(reqA.tier);
+    if (visA) {
+      btnA.querySelector(".prestige-req").textContent = readyA
+        ? aEffect
+        : "Need " + reqA.amount + " " + wellName(reqA.tier);
+    }
 
     const btnC = $("btn-constellation");
-    const visC = constellationVisible();
+    const visC = constellationRevealed();
     show(btnC, visC);
+    btnC.classList.toggle("is-near", visC && !canConstellation());
     if (visC) {
       const reqC = galaxyReq();
       const readyC = canConstellation();
@@ -818,8 +866,9 @@
     }
 
     const btnO = $("btn-offering");
-    const visO = offeringUnlocked();
+    const visO = offeringRevealed();
     show(btnO, visO);
+    btnO.classList.toggle("is-near", visO && !canOffering());
     if (visO) {
       const readyO = canOffering();
       btnO.disabled = !readyO;
@@ -830,6 +879,9 @@
         ? "Empty wells 1–7 for ×" + fmt(next) + " on Zenith (now ×" + fmt(tot) + ")."
         : "Need more Spark. Zenith is at ×" + fmt(tot) + ".";
     }
+
+    const dockOn = visA || visC || visO || canDawn();
+    $("prestige-dock").classList.toggle("is-empty", !dockOn);
 
     const btnD = $("btn-dawn");
     const readyD = canDawn();

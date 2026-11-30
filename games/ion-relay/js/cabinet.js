@@ -30,12 +30,47 @@
     refs[name].style.setProperty('--dy', `${y}px`);
     refs[name].classList.toggle('active',active);
   }
+  function parkPad(name) {
+    const pad=refs[name];
+    if(!pad)return;
+    pad.classList.remove('live');
+    pad.style.left=pad.style.right=pad.style.top=pad.style.bottom='';
+  }
+  function placePad(name, clientX, clientY) {
+    const pad=refs[name], wrap=refs.wrap;
+    if(!pad||!wrap)return;
+    const rect=wrap.getBoundingClientRect();
+    const size=pad.offsetWidth||72, half=size/2;
+    let left=clientX-rect.left-half;
+    let top=clientY-rect.top-half;
+    left=Math.max(4, Math.min(rect.width-size-4, left));
+    top=Math.max(4, Math.min(rect.height-size-4, top));
+    pad.style.left=`${left}px`;
+    pad.style.top=`${top}px`;
+    pad.style.right='auto';
+    pad.style.bottom='auto';
+    pad.classList.add('live');
+  }
+  function startPad(name, event) {
+    if($.state!=='play'||!$.hero||$.hero.life<=0||pins[name])return false;
+    event.preventDefault();
+    touch=true;
+    if($.audio)$.audio.unlock();
+    pins[name]={id:event.pointerId,x:event.clientX,y:event.clientY};
+    placePad(name, event.clientX, event.clientY);
+    try{refs.wrap.setPointerCapture(event.pointerId);}catch(err){/* ignore */}
+    if(name==='aim'&&$.mouse)$.mouse.down=1;
+    eventOnPad(name,event);
+    return true;
+  }
   function clearPad(name) {
     const pin=pins[name];
     if(!pin)return;
     pins[name]=null;
     if(refs[name].hasPointerCapture(pin.id))refs[name].releasePointerCapture(pin.id);
+    if(refs.wrap.hasPointerCapture(pin.id))refs.wrap.releasePointerCapture(pin.id);
     padVisual(name,0,0,false);
+    parkPad(name);
     if(name==='move'){
       moveVector.x=moveVector.y=0;
       if($.keys)moveKeys();
@@ -103,37 +138,32 @@
       };
       document.addEventListener('touchmove',blockScroll,{passive:false});
       document.addEventListener('gesturestart',event=>event.preventDefault());
-      for(const name of ['move','aim']){
-        const pad=refs[name];
-        pad.addEventListener('pointerdown',event=>{
-          if($.state!=='play'||$.hero.life<=0||pins[name]||mouse.id!==null||event.pointerType==='mouse')return;
-          event.preventDefault();
-          touch=true;
-          $.audio.unlock();
-          const rect=pad.getBoundingClientRect(), cx=rect.left+rect.width/2, cy=rect.top+rect.height/2-5;
-          let x=event.clientX,y=event.clientY;
-          if(Math.hypot(x-cx,y-cy)>17){x=cx;y=cy;}
-          pins[name]={id:event.pointerId,x,y};
-          pad.setPointerCapture(event.pointerId);
-          if(name==='aim')$.mouse.down=1;
-          eventOnPad(name,event);
-        });
-        pad.addEventListener('pointermove',event=>eventOnPad(name,event));
-        for(const type of ['pointerup','pointercancel','lostpointercapture']){
-          pad.addEventListener(type,event=>{if(pins[name]?.id===event.pointerId)clearPad(name);});
-        }
-      }
-      refs.wrap.addEventListener('pointermove',event=>{
-        if($.state!=='play'||event.pointerType==='touch')return;
-        if(!pins.move&&!pins.aim){touch=false;point(event);}
-      });
       refs.wrap.addEventListener('pointerdown',event=>{
-        if($.state!=='play'||$.hero.life<=0||event.button!==0||event.pointerType==='touch'||pins.move||pins.aim)return;
+        if($.state!=='play'||!$.hero||$.hero.life<=0)return;
+        if(event.pointerType==='touch'||event.pointerType==='pen'){
+          if(mouse.id!==null)return;
+          const rect=refs.wrap.getBoundingClientRect();
+          const name=event.clientX < rect.left+rect.width*0.5 ? 'move' : 'aim';
+          startPad(name,event);
+          return;
+        }
+        if(event.button!==0||pins.move||pins.aim)return;
         touch=false;point(event);$.audio.unlock();mouse.id=event.pointerId;
         refs.wrap.setPointerCapture(event.pointerId);$.mouse.down=1;
       });
+      refs.wrap.addEventListener('pointermove',event=>{
+        if($.state!=='play')return;
+        if(event.pointerType==='touch'||event.pointerType==='pen'){
+          if(pins.move?.id===event.pointerId)eventOnPad('move',event);
+          else if(pins.aim?.id===event.pointerId)eventOnPad('aim',event);
+          return;
+        }
+        if(!pins.move&&!pins.aim){touch=false;point(event);}
+      });
       for(const type of ['pointerup','pointercancel','lostpointercapture']){
         refs.wrap.addEventListener(type,event=>{
+          if(pins.move?.id===event.pointerId)clearPad('move');
+          else if(pins.aim?.id===event.pointerId)clearPad('aim');
           if(mouse.id===event.pointerId){mouse.id=null;$.mouse.down=0;}
         });
       }
