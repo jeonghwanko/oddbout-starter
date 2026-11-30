@@ -1,0 +1,33 @@
+Lumen Wells third-party notices
+================================
+
+This game reimplements early-game formulas from Antimatter Dimensions
+source code by IvarK (Hevipelle) and contributors.
+
+  Repository: https://github.com/IvarK/AntimatterDimensionsSourceCode
+  License: MIT (Copyright (c) 2017 IvarK)
+  The original LICENSE is included as AD-SOURCE-LICENSE.txt.
+
+No original Antimatter Dimensions art, fonts, audio, story text, or
+branding is used in this build. Names, visuals, and sound are new.
+
+break_infinity.js
+  Author: Patashu / Timothy Stiles and contributors
+  License: MIT (see js/BREAK_INFINITY_LICENSE.txt)
+  https://github.com/Patashu/break_infinity.js
+
+Outfit
+  Copyright 2021 The Outfit Project Authors
+  https://github.com/Outfitio/Outfit-Fonts
+  Licensed under the SIL Open Font License, Version 1.1
+  (typefaces/OFL-Outfit.txt)
+
+Fraunces
+  Copyright 2018 The Fraunces Project Authors
+  https://github.com/undercasetype/Fraunces
+  Licensed under the SIL Open Font License, Version 1.1
+  (typefaces/OFL-Fraunces.txt)
+
+Audio (media/*.mp3)
+  Original procedurally generated sound, released under CC0 1.0
+  Universal (public domain dedication).
