@@ -463,6 +463,21 @@ Runtime copy: fonts/Hahmlet-Bold-Forge.woff2 (Legendary Blacksmith's lines, spee
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 The font is not sold on its own.
 
+Jua — Legendary Blacksmith game buttons and top bar amounts font
+----------------------------------------------------------------
+
+Copyright 2018 The Jua Project Authors
+Released under the SIL Open Font License 1.1 (no Reserved Font Name).
+
+Source: https://github.com/google/fonts/tree/main/ofl/jua (Jua-Regular.ttf)
+Full license text: fonts/Jua-OFL.txt
+The source package includes the unmodified upstream TTF.
+Runtime copy: fonts/Jua-Forge.woff2 (Legendary Blacksmith's button labels and top bar amounts, forge.html)
+  (modified: subset to the characters the game writes, hinting removed, WOFF2)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+The font is not sold on its own.
+
 Google Sans — sign-in button subset (site pages)
 ------------------------------------------------
 
@@ -786,3 +801,39 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Super Jelly Merge — upstream game code
+--------------------------------------
+
+Super Jelly Merge (merge.oddbout.com) is based on sergiss/suika_game by Sergio
+Soriano, released under the MIT License (Copyright (c) 2022 Sergio Soriano).
+https://github.com/sergiss/suika_game
+
+The original license text:
+
+MIT License
+
+Copyright (c) 2022 Sergio Soriano
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Jelly characters, UI, and the merge ladder in the oddbout build are original
+drawings generated in code. The title typeface is Fredoka by Pontus Andersson /
+Indian Type Foundry, licensed under the SIL Open Font License 1.1
+(public/fonts/Fredoka-OFL.txt, public/fonts/Fredoka-Variable.woff2).

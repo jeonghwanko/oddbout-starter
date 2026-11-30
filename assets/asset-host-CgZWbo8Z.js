@@ -1,0 +1,1 @@
+var e={note:`원화 서버(docs/Plan/2026-11-14-oddbout-asset-host). origin 이 null 이면 원화·소리는 페이지와 같은 출처에서 온다. siteHosts 의 페이지(그 하위 도메인 포함)만 원화 서버를 쓴다 — 로컬 개발·측정은 쓰지 않는다. 부팅 때 probe 를 probeMs 안에 받지 못하면 그 페이지는 같은 출처로 돌아간다.`,origin:`https://assets.oddbout.com`,siteHosts:[`oddbout.com`,`oddbout.pages.dev`],probe:`art/ui/oddbout-logo.webp`,probeMs:2500};export{e as t};
