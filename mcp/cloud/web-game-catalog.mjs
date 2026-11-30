@@ -40,6 +40,15 @@ export const webGames = [
     votes: 0,
   },
   {
+    id: 'ion-relay',
+    title: 'Ion Relay',
+    url: 'https://oddbout.com/games/ion-relay/',
+    studio: 'ODDBOUT',
+    tags: ['action', 'shooter', 'guest-play'],
+    description: '드론 무리를 피하고 강화 아이템을 챙겨 통신 신호를 지켜내세요.',
+    votes: 0,
+  },
+  {
     id: 'subway-surfers',
     title: 'Subway Surfers',
     url: 'https://poki.com/en/g/subway-surfers',

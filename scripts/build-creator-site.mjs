@@ -149,11 +149,16 @@ if (!fightClub) {
     await writeFile(join(output, path), html);
   }
 }
-// Super Jelly Merge is served at /games/merge/ (relative-asset package). Older game sources have no embed helper.
+// Super Jelly Merge and Ion Relay are served under /games/<name>/ (relative-asset packages). Older game sources have no embed helper.
 const embedMergeModule = join(source, 'tools/ai-fighter/embed-merge-game.mjs');
 if (existsSync(embedMergeModule) && existsSync(join(output, 'games/merge/intro.html'))) {
   const { embedMergeGame } = await import(pathToFileURL(embedMergeModule).href);
   await embedMergeGame(output);
+}
+const embedIonRelayModule = join(source, 'tools/ai-fighter/embed-ion-relay-game.mjs');
+if (existsSync(embedIonRelayModule) && existsSync(join(output, 'games/ion-relay/intro.html'))) {
+  const { embedIonRelayGame } = await import(pathToFileURL(embedIonRelayModule).href);
+  await embedIonRelayGame(output);
 }
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
