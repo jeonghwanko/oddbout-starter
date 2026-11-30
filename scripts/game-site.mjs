@@ -1,6 +1,6 @@
 // @ts-check
 // Game sites (docs/CREATOR-HOSTING.md#game-sites): Legendary Forge at forge.oddbout.com, Pudding Escape at pudding.oddbout.com and
-// Bounce Ball at bounce.oddbout.com, Super Jelly Merge on oddbout.com/games/merge (the oddbout-merge project remains), and Ion Relay on oddbout.com/games/ion-relay, each its
+// Bounce Ball at bounce.oddbout.com, Super Jelly Merge on oddbout.com/games/merge (the oddbout-merge project remains), Ion Relay on oddbout.com/games/ion-relay, and Lumen Wells on oddbout.com/games/lumen-wells, each its
 // own Cloudflare Pages project, built and published apart from the ODDBOUT site. The game repository owns the package
 // (kaito_web/tools/deploy/game-package.mjs, `buildGamePackage`) and the guards before a publish (`npm run publish:game`); this repository
 // owns what a game site adds to the package (Analytics, deployment.json), the upload and its checks.

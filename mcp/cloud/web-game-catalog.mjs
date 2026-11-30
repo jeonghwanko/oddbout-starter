@@ -49,6 +49,15 @@ export const webGames = [
     votes: 0,
   },
   {
+    id: 'lumen-wells',
+    title: 'Lumen Wells',
+    url: 'https://oddbout.com/games/lumen-wells/',
+    studio: 'ODDBOUT',
+    tags: ['incremental', 'idle', 'guest-play'],
+    description: '빛을 빛으로 부어 여덟 개의 우물을 키웁니다.',
+    votes: 0,
+  },
+  {
     id: 'subway-surfers',
     title: 'Subway Surfers',
     url: 'https://poki.com/en/g/subway-surfers',
