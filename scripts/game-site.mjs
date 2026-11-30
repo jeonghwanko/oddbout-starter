@@ -12,7 +12,7 @@ import { assertSameRevision, buildRevision, fingerprint, hosting } from './hosti
 import { googleAnalyticsPlugin } from './site-analytics.mjs';
 
 /** The games with a site. The name is the Pages project's suffix (`oddbout-<game>`) and the key in the game's `game-sites.json`. */
-export const GAME_SITES = Object.freeze(['forge', 'pudding', 'bounce', 'bouceball', 'merge']);
+export const GAME_SITES = Object.freeze(['forge', 'pudding', 'bounce', 'bouceball', 'wallcarve', 'merge']);
 /**
  * Each game site's pages. `entry` is the page that serves the game (the game package's `entry`). `home: 'entry'` means `index.html` is a
  * copy of it (the game opens at `/`); `home: 'intro'` means `index.html` is an intro page that links to the game (bounce: `/` intro,
@@ -24,6 +24,7 @@ export const GAME_SITE_PAGES = Object.freeze({
   pudding: Object.freeze({ entry: 'pudding.html', home: 'entry' }),
   bounce: Object.freeze({ entry: 'game.html', home: 'intro' }),
   bouceball: Object.freeze({ entry: 'bouceball.html', home: 'entry' }),
+  wallcarve: Object.freeze({ entry: 'wallcarve.html', home: 'entry' }),
   merge: Object.freeze({ entry: 'merge.html', home: 'entry' }),
 });
 /** The Pages branch of `--preview` uploads (`preview.oddbout-<game>.pages.dev`); production is `main`. */
@@ -219,8 +220,7 @@ export async function buildGameSite({
     game,
     portal: 'web',
     output,
-    // `game` makes the entry page count as `/` in Analytics; an intro home keeps `/` and the game's own page apart.
-    plugins: [googleAnalyticsPlugin(measurementId, origin + '/', null, { game: GAME_SITE_PAGES[game].home === 'entry' ? game : null })],
+    plugins: [googleAnalyticsPlugin(measurementId, origin + '/', null, { game })],
   });
   const { entry } = GAME_SITE_PAGES[game];
   if (built.origin !== origin || built.entry !== entry) {

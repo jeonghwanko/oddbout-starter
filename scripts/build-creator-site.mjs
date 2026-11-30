@@ -3,7 +3,7 @@ import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { resolve, join, relative, isAbsolute } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { homepageEntries } from './homepage-entry.mjs';
-import { writeSiteDiscovery } from './site-discovery.mjs';
+import { publishedHtmlPages, writeSiteDiscovery } from './site-discovery.mjs';
 import { cleanSiteSeoUrls } from './clean-urls.mjs';
 import { existsSync } from 'node:fs';
 import { readUpdatesManifest } from './site-updates.mjs';
@@ -19,7 +19,7 @@ import { googleAnalyticsPlugin } from './site-analytics.mjs';
 import { PUBLIC_CREATOR_PAGE } from '../mcp/creator-handoff.mjs';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { adminWorkspaceEntry, fingerprint, buildRevision, assertSameRevision, siteEntries, publicSiteText } from './hosting-lib.mjs';
+import { adminWorkspaceEntry, fingerprint, buildRevision, assertSameRevision, siteEntries, siteEntriesIn, publicSiteText } from './hosting-lib.mjs';
 import { CHATGPT_GAME_ENTRY, chatGptEmbedBuild } from './chatgpt-embed-site.mjs';
 
 // Build the AI Fighter entries with explicit public settings, without loading source .env files.
@@ -42,7 +42,8 @@ const hasChatGptEntry = await readFile(join(source, CHATGPT_GAME_ENTRY)).then(
 );
 if (chatgpt.enabled && !hasChatGptEntry) throw new Error('The selected game source has no ChatGPT entry');
 const buildEntries = [
-  ...siteEntries,
+  // A page the game moved under the Fight Club builds from its folder (hosting-lib movedSiteEntries).
+  ...siteEntriesIn(page => existsSync(join(source, page))),
   ...(existsSync(join(source, adminWorkspaceEntry)) ? [adminWorkspaceEntry] : []),
   ...(hasChatGptEntry ? [CHATGPT_GAME_ENTRY] : []),
 ];
@@ -71,6 +72,7 @@ const gamePlugins = (await readFile(gamePluginsModule).then(
 ))
   ? (await import(pathToFileURL(gamePluginsModule).href)).siteBuildPlugins()
   : [];
+const hasPortal = existsSync(join(source, 'tools/ai-fighter/portal-page.mjs'));
 await build({
   configFile: false,
   root: source,
@@ -89,13 +91,13 @@ await build({
         order: 'pre',
         /** @param {string} html @param {{ filename: string }} context */
         handler(html, context) {
-          const text = publicSiteText(html);
+          const text = publicSiteText(html, hasPortal);
           return context.filename.replaceAll('\\', '/').endsWith('/privacy.html') ? sitePrivacyNotice(text) : text;
         },
       },
       /** @param {string} code @param {string} id */
       transform(code, id) {
-        code = publicSiteText(code);
+        code = publicSiteText(code, hasPortal);
         if (!id.replaceAll('\\', '/').endsWith('/src/platform/fighterCreator.ts')) return code;
         const old = 'export const PUBLIC_CREATOR_ORIGIN = "https://rupin.pryzm.gg";';
         if (!code.includes(old)) throw new Error('Creator origin source changed; review the standalone build');
@@ -138,22 +140,37 @@ await buildPluginPolicySite(join(output, 'ai-fighter-creator'), { publish: true 
 await buildBrowserFightingGame(output);
 await buildCloudConnect(output);
 await publishEnvironmentProfiles(output);
-// Serve the actual homepage at /; retain the old filename as a compatible redirect.
-const homepage = await readFile(join(output, 'league.html'), 'utf8');
-for (const [path, html] of Object.entries(homepageEntries(homepage))) {
-  await writeFile(join(output, path), html);
+// Older runtime revisions supplied only the league entry. Newer revisions produce the portal and compatibility pages themselves.
+const fightClub = existsSync(join(output, 'fight-club/index.html'));
+if (hasPortal && !fightClub) throw new Error('Missing canonical Fight Club home in portal build');
+if (!fightClub) {
+  const homepage = await readFile(join(output, 'league.html'), 'utf8');
+  for (const [path, html] of Object.entries(homepageEntries(homepage))) {
+    await writeFile(join(output, path), html);
+  }
+}
+if (config.customDomain === 'oddbout.com') {
+  const homePath = join(output, 'index.html');
+  const homepage = await readFile(homePath, 'utf8');
+  if (!homepage.includes('</head>')) throw new Error('Missing homepage head for Naver site verification');
+  await writeFile(homePath, homepage.replace('</head>', '<meta name="naver-site-verification" content="b206bfe99e0b981ef4314af288e800acba1d5dbe">\n</head>'));
 }
 const updatesOutput = await readUpdatesManifest(output);
 await writeUpdatesAnalytics(output, updatesOutput.pages, config.analyticsMeasurementId, config.siteUrl, config.apiBase);
 // Pages serves clean URLs (/x.html redirects to /x), so canonical, hreflang and og:url must name the clean address before the sitemap reads them.
-// twitch.html and bet.html come from the game's site plugins; older game sources do not have them.
-// ko/ and ja/ are the homepage's Korean and Japanese documents (kaito_web home-site-plugin); / is English.
-const standalonePages = ['ko/index.html', 'ja/index.html', 'twitch.html', 'bet.html'].filter(page => existsSync(join(output, page)));
-const seoPages = ['index.html', ...siteEntries, ...standalonePages, ...policyFiles, ...browserFightingFiles, ...updatesOutput.pages];
-// Every published document (also the cloud plugin's and the game's own pages), not only the sitemap's: a canonical anywhere names the final URL.
-const publishedPages = (await readdir(output, { recursive: true })).map(path => String(path).replaceAll('\\', '/')).filter(path => path.endsWith('.html'));
+// Every published document (also the cloud plugin's and the game's own pages): a canonical anywhere names the final URL.
+const publishedPages = await publishedHtmlPages(output);
 await cleanSiteSeoUrls(output, publishedPages, config.siteUrl);
-await writeSiteDiscovery(output, config.siteUrl, seoPages);
+// The sitemap reads every published page too: a new page joins it by being built, and leaves it by its own noindex or by a canonical on
+// a game's own domain (game-sites.json; older sources have none). The home, policy and updates pages must stay listed.
+const gameSites = await readFile(join(source, 'src/platform/game-sites.json'), 'utf8').then(
+  text => /** @type {Record<string, { origin: string }>} */ (JSON.parse(text)),
+  () => ({}),
+);
+await writeSiteDiscovery(output, config.siteUrl, publishedPages, {
+  otherHosts: Object.values(gameSites).map(site => site.origin),
+  required: ['index.html', ...policyFiles.filter(file => file.endsWith('.html')), ...updatesOutput.pages],
+});
 // The game's public 404 belongs to another site and links to the domain root, which is not ours.
 await writeFile(
   join(output, '404.html'),
@@ -165,6 +182,18 @@ await writeFile(
 <p><a href="${config.base}">ODDBOUT 홈으로 · Back to ODDBOUT</a></p></main></html>
 `,
 );
+// Render the source site's directory on the public guides supplied by this hosting checkout.
+const directoryModule = join(source, 'tools/ai-fighter/hosted-directory.mjs');
+if (existsSync(directoryModule)) {
+  const { applyHostedDirectory } = await import(pathToFileURL(directoryModule).href);
+  await applyHostedDirectory(output, [
+    ...policyFiles,
+    ...browserFightingFiles,
+    ...(await readdir(join(output, 'cloud-plugin'))).map(name => 'cloud-plugin/' + name),
+    'connect.html',
+    '404.html',
+  ]);
+}
 const assets = await readdir(join(output, 'assets'));
 const js = (await Promise.all(assets.filter(f => f.endsWith('.js')).map(f => readFile(join(output, 'assets', f), 'utf8')))).join('\n');
 const css = (await Promise.all(assets.filter(f => f.endsWith('.css')).map(f => readFile(join(output, 'assets', f), 'utf8')))).join('\n');

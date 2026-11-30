@@ -49,6 +49,21 @@ with no `chatgptEmbed` setting those rules deny framing of `/embed/chatgpt`.
 After checking the artifact, the Cloudflare publisher adds the repository's Pages Function for `/api/*`.
 The function uses the shared public GET handler. Pages serves the homepage and other static routes directly.
 The publisher verifies all three public reads on the deployment URL. Verify them again on the custom domain after changing DNS.
+
+<a id="site-redirects"></a>**Site redirects.** The publisher writes `_redirects` itself, never from the artifact. It always keeps
+`/index.html /league 302` while the build has the Fight Club folder. It adds the reviewed table
+`deploy/site-redirects.json` (`scripts/site-redirects.mjs`), which holds permanent moves of site pages (`from`, `to`, status 301 or 308).
+A rule is active only when the build publishes `to` and no longer publishes `from`. While the old page is still published and the
+target is not, the rule waits, so the table may merge before or after the game commit that moves the page. Both published, or neither,
+stops the publication. An `.html` source is redirected in both spellings (`/x.html` and `/x`). `to` is the clean address, because Pages
+answers `.html` with a second redirect. After the upload the publisher requests every active source with `?lang=ko` on the deployment URL.
+Each must answer with its status, its target and the same query. If production lacks a rule and this machine has no preview
+record for it, the publisher uploads the prepared archive to preview first. It records the rule only after preview verifies
+the deployment marker, public API, redirects, and site and kit bytes. It then checks that the publication branch still points
+to the same SHA and uploads the same files to production. A failed preview stops the command before production.
+The record lives in `~/.local/state/oddbout/redirect-previews.json`. Set `ODDBOUT_REDIRECT_PREVIEWS` to change its path.
+Use `--preview-first` to require a fresh preview even when the rules already have evidence. Use `--preview` with
+`npm run site:republish -- <publication sha>` to verify preview without uploading to production.
 The default branch named by `ODDBOUT_CLOUDFLARE_BRANCH` must match the project's
 production branch; deployment metadata validation rejects a mismatch.
 
@@ -64,6 +79,9 @@ Pages, run that publisher with the same provider settings, which the game keeps 
 `kaito_web/deploy/oddbout-site-publication.json` (no secret: the login is Wrangler's or `CLOUDFLARE_API_TOKEN`). Left on the
 `github-pages` default it refuses with `site-provider-mismatch` before writing anything.
 Recovery never rebuilds or bypasses validation. No provider fallback is automatic.
+After a failure following the Git push, recover the same SHA with
+`npm run site:republish -- <publication sha> --preview-first`. The logs report archive preparation, artifact checks, upload and
+verification separately as `publication-timing` entries in milliseconds.
 
 To roll back, select `github-pages`, republish the reviewed tree, verify it on GitHub,
 and restore the recorded site DNS targets. Keep the other provider available until
@@ -117,7 +135,7 @@ plugin lists when the source has them: `tools/ai-fighter/site-build-plugins.mjs`
 source records) and `tools/ai-fighter/bout-share-pages.mjs`. Older sources build without them.
 The game's updates plugin also emits `updates-manifest.json`, listing its static
 landing/detail pages and official artwork. `scripts/site-updates.mjs` validates
-that optional output; the builder adds its pages to the sitemap and publication
+that optional output; the sitemap must list its pages and publication
 checks cover every listed page, image and linked stylesheet. Older revisions
 without the landing page remain buildable; partial updates output fails validation.
 Publish the resulting files to the existing Pages branch after local review.
@@ -470,8 +488,9 @@ Pages project and check that file again.
 Analytics on a game site uses the same tag, measurement ID and privacy guards as the
 ODDBOUT site, on the game's host only. When the game opens at `/`, its entry page
 (`/forge.html`, `/forge`) and `/` are both reported as `/`. Bounce Ball reports its intro
-(`/`) and its game (`/game`) as separate pages. The game sends its own `forge_*` or `pudding_*`
-milestones; `game_id` separates the games in reports.
+(`/`) and its game (`/game`) as separate pages. Forge, Pudding and WALLCARVE send
+their own milestones with a `game_id` field. WALLCARVE sends run starts and ends,
+and skips Analytics on benchmark and ad-test visits.
 
 Before a game's first publish, create its Pages project once as a Direct Upload project
 with production branch `main` (the publisher runs Wrangler non-interactively and does
@@ -631,11 +650,22 @@ The domain property `sc-domain:oddbout.com` is verified for the site owner
 Keep that DNS record to retain verification. Console:
 https://search.google.com/search-console?resource_id=sc-domain%3Aoddbout.com
 
-The normal build writes `/sitemap.xml` from the final public HTML canonical URLs
-and advertises it in `/robots.txt`. It omits the admin page, the legacy league URL,
-noindex pages and URL parameters. Public plugin policy pages are included. No
-last-modified dates are invented. Both files are required in the artifact and
-verified byte-for-byte after publication before submitting the sitemap to Google.
+The normal build writes `/sitemap.xml` from the canonical URLs of every published
+HTML page (`scripts/site-discovery.mjs`) and advertises it in `/robots.txt`.
+It includes `lastmod` when the canonical page declares a valid
+`article:modified_time` for a significant content change. The production homepage
+carries the Naver Search Advisor ownership meta tag.
+A new
+page joins the sitemap by being published; no list names it. The sitemap omits
+`admin.html`, the legacy `league.html` and `404.html` by name, and otherwise only
+pages that say so themselves: a `robots` or `googlebot` noindex, or a canonical on
+a game's own domain from the game's `src/platform/game-sites.json` (the portal's
+copies of the game introductions). A canonical on any other host, or with a query
+or hash, stops the build for review. The home page, the plugin policy pages and
+the updates pages must be listed, or the build stops. Only update posts carry a
+last-modified date, their publication date. Both files are required in the
+artifact and verified byte-for-byte after publication before submitting the
+sitemap to Google.
 
 ## Official YouTube channel
 

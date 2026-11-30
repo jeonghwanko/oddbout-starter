@@ -288,11 +288,13 @@ test('forge board, free-tap and restoration milestones pass their bounded values
   emit('forge_block_break', { kind: 'stone', open: 99 });
   emit('forge_free_tap', { level: 3 });
   emit('forge_restore', { chapter: 1, task: 2 });
+  emit('forge_restore', { chapter: 5, task: 1 });
   emit('forge_story_skip', { chapter: 2, task: 7 });
   emit('forge_chapter_done', { chapter: 3, minutes: 250 });
   emit('forge_energy_empty', { level: 4, minutes: 12 });
   emit('forge_expand', { kind: 'board', level: 2 });
   emit('forge_ad', { placement: 'energy', result: 'free' });
+  emit('forge_ad', { placement: 'visit', result: 'finished' });
   emit('forge_error', { kind: 'image', message: 'private' });
   emit('forge_boot', { seconds: 3.6 });
   emit('forge_save', { state: 'higher' });
@@ -302,6 +304,9 @@ test('forge board, free-tap and restoration milestones pass their bounded values
   emit('forge_event_open', { theme: 'mine', day: 3, note: 'private' });
   emit('forge_event_step', { theme: 'mine', step: 4, day: 9 });
   emit('forge_event_end', { theme: 'volcano', step: 6 });
+  emit('forge_screen', { screen: 'inside', via: 'button' });
+  emit('forge_housing', { action: 'buy', room: 'hall', spot: 'sofa', kind: 3, shown: 2 });
+  emit('forge_housing', { action: 'show', room: 'hall', spot: 'shelf', kind: 0, shown: 7, wife: 'bard' });
   const events = page.window.dataLayer
     .map(args => Array.from(args))
     .filter(args => args[0] === 'event')
@@ -313,11 +318,16 @@ test('forge board, free-tap and restoration milestones pass their bounded values
   assert.equal(byName('forge_block_break')[1].open, undefined);
   assert.equal(byName('forge_free_tap')[0].level, 3);
   assert.equal(byName('forge_restore')[0].task, 2);
+  // Legendary Forge has five restoration chapters (crashbang-heroes src/sim/forge/restore.ts RESTORE_LAST_CHAPTER).
+  assert.equal(byName('forge_restore')[1].chapter, 5);
   assert.equal(byName('forge_story_skip')[0].task, undefined);
   assert.equal(byName('forge_chapter_done')[0].minutes, 250);
   assert.equal(byName('forge_energy_empty')[0].minutes, 12);
   assert.equal(byName('forge_expand')[0].kind, undefined);
   assert.equal(byName('forge_ad')[0].result, 'free');
+  // The family's visit pass ad (Legendary Forge family, 2026-11-29).
+  assert.equal(byName('forge_ad')[1].placement, 'visit');
+  assert.equal(byName('forge_ad')[1].result, 'finished');
   assert.equal(byName('forge_error')[0].kind, 'image');
   assert.equal(byName('forge_error')[0].message, undefined);
   assert.equal(byName('forge_boot')[0].seconds, 3);
@@ -325,6 +335,19 @@ test('forge board, free-tap and restoration milestones pass their bounded values
   assert.equal(byName('forge_screen')[0].screen, 'home');
   assert.equal(byName('forge_screen')[1].screen, undefined);
   assert.equal(byName('forge_screen')[2].screen, 'event');
+  // Legendary Forge's inside (housing, 2026-11-29): the screen and the furniture / hall display event.
+  assert.equal(byName('forge_screen')[3].screen, 'inside');
+  assert.deepEqual(Object.fromEntries(['action', 'room', 'spot', 'kind', 'shown'].map(key => [key, byName('forge_housing')[0][key]])), {
+    action: 'buy',
+    room: 'hall',
+    spot: 'sofa',
+    kind: 3,
+    shown: 2,
+  });
+  assert.equal(byName('forge_housing')[1].spot, 'shelf');
+  assert.equal(byName('forge_housing')[1].kind, 0);
+  assert.equal(byName('forge_housing')[1].shown, undefined);
+  assert.equal(byName('forge_housing')[1].wife, undefined);
   assert.equal(byName('forge_event_open')[0].theme, 'mine');
   assert.equal(byName('forge_event_open')[0].day, 3);
   assert.equal(byName('forge_event_step')[0].step, 4);
@@ -659,6 +682,105 @@ test('a game site reports its entry as / and forwards its milestones without the
   assert.equal(highlight.pudding_form, 1);
   assert.equal(highlight.kind, 'image');
   assert.equal(events.find(args => args[1] === 'pudding_share')[2].method, 'x');
+});
+
+test('Bounce measures intro clicks and first and second steering on the game page', () => {
+  const siteUrl = 'https://bounce.oddbout.com/';
+  const options = { siteUrl, game: 'bounce' };
+  for (const path of ['index.html', 'game', 'game.html']) {
+    const page = visit(siteUrl + path, options);
+    page.run();
+    for (const value of ['play', 'wallcarve', 'other']) {
+      const action = new page.Element({ tag: 'a', 'data-bounce-entry': value }, page.body);
+      page.fire('click', new page.Element({}, action));
+    }
+    for (const name of ['bounce_first_input', 'bounce_second_run']) {
+      page.window.dispatchEvent({ type: 'oddbout:milestone', detail: { name, parameters: { input: 'private' } } });
+    }
+    const events = Array.from(page.window.dataLayer, args => Array.from(args)).filter(args => args[0] === 'event');
+    const behavior = path === 'index.html' ? ['bounce_play_click', 'bounce_recommendation_click'] : ['bounce_first_input', 'bounce_second_run'];
+    assert.deepEqual(
+      events.map(args => args[1]),
+      ['page_view', ...behavior],
+    );
+    for (const [, , payload] of events.slice(1)) {
+      assert.equal(payload.game_id, 'bounce');
+      assert.equal(payload.page_location, path === 'index.html' ? siteUrl : siteUrl + path);
+      assert.equal(payload.input, undefined);
+    }
+  }
+});
+
+test('WALLCARVE credits a Bounce recommendation only after a valid run starts', () => {
+  const siteUrl = 'https://wallcarve.oddbout.com/';
+  for (const source of ['bounce-intro', 'unknown']) {
+    const page = visit(siteUrl + '?from=' + source, { siteUrl, game: 'wallcarve' });
+    page.run();
+    const events = () => Array.from(page.window.dataLayer, args => Array.from(args)).filter(args => args[0] === 'event');
+    const start = stage =>
+      page.window.dispatchEvent({
+        type: 'oddbout:milestone',
+        detail: { name: 'wallcarve_run_start', parameters: { stage, course_version: 1 } },
+      });
+    start(0);
+    assert.deepEqual(
+      events().map(args => args[1]),
+      ['page_view'],
+    );
+    start(1);
+    assert.deepEqual(
+      events().map(args => args[1]),
+      ['page_view', 'wallcarve_run_start', ...(source === 'bounce-intro' ? ['wallcarve_recommendation_start'] : [])],
+    );
+    assert.equal(events().at(-1)[2].page_location, siteUrl);
+    assert.equal(events().at(-1)[2].source_game, source === 'bounce-intro' ? 'bounce' : undefined);
+  }
+});
+
+test('WALLCARVE forwards run milestones with validated fields and a sanitized page address', () => {
+  const siteUrl = 'https://wallcarve.oddbout.com/';
+  const page = visit(siteUrl + 'wallcarve.html?course=first-bank&run=trace#record', { siteUrl, game: 'wallcarve' });
+  page.run();
+  const dispatch = (name, parameters) => page.window.dispatchEvent({ type: 'oddbout:milestone', detail: { name, parameters } });
+  const course = { stage: 1, course_version: 2 };
+  const run = { ...course, result: 'clear', progress_pct: 100, duration_ms: 20000 };
+  dispatch('wallcarve_run_start', { ...course, name: 'player' });
+  dispatch('wallcarve_run_end', { ...run, trace: 'inputs' });
+  dispatch('wallcarve_run_end', { ...run, stage: 0 });
+  dispatch('wallcarve_run_end', { ...run, result: 'other' });
+  dispatch('wallcarve_run_end', { ...run, progress_pct: 101 });
+  dispatch('wallcarve_run_end', { ...run, duration_ms: 20001 });
+  dispatch('wallcarve_run_end', { ...run, course_version: undefined });
+  dispatch('wallcarve_run_fake', course);
+  const events = Array.from(page.window.dataLayer).filter(args => args[0] === 'event');
+  assert.deepEqual(
+    events.map(args => args[1]),
+    ['page_view', 'wallcarve_run_start', 'wallcarve_run_end'],
+  );
+  const common = { page_location: siteUrl, page_referrer: 'https://example.com/', send_to: 'G-ABC123DEF4', game_id: 'wallcarve' };
+  assert.deepEqual({ ...events[1][2] }, { ...common, ...course });
+  assert.deepEqual({ ...events[2][2] }, { ...common, ...run });
+});
+
+test('WALLCARVE excludes benchmark visits, test ads and analytics opt-outs', () => {
+  const siteUrl = 'https://wallcarve.oddbout.com/';
+  for (const [query, gpc] of [
+    ['?bench', false],
+    ['?adtest=1', false],
+    ['', true],
+  ]) {
+    const page = visit(siteUrl + query, { siteUrl, game: 'wallcarve', gpc });
+    page.run();
+    assert.equal(page.scripts.length, 0, query);
+    assert.equal(page.window.dataLayer, undefined, query);
+  }
+  const otherGame = visit('https://forge.oddbout.com/', { siteUrl: 'https://forge.oddbout.com/', game: 'forge' });
+  otherGame.run();
+  otherGame.window.dispatchEvent({
+    type: 'oddbout:milestone',
+    detail: { name: 'wallcarve_run_start', parameters: { stage: 1, course_version: 1 } },
+  });
+  assert.ok(!otherGame.window.dataLayer.some(args => args[1] === 'wallcarve_run_start'));
 });
 
 test('each site measures only its own host, and the ODDBOUT site keeps /forge and /pudding as pages', () => {

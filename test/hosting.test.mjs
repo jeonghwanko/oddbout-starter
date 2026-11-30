@@ -101,7 +101,15 @@ test('the fighting-game landing pages have local creation and practice links and
       assert.ok(html.includes(`href="/creator?lang=${lang}"`));
       assert.ok(html.includes('<source src="/ai-fighter-creator/velora/velora-vs-leon.mp4" type="video/mp4">'));
       assert.ok(html.includes('hreflang="ko" href="https://oddbout.com/browser-fighting-game/"'));
+      assert.ok(html.includes('hreflang="en" href="https://oddbout.com/browser-fighting-game/index.en"'));
       assert.doesNotMatch(html, /noindex/);
+      if (lang === 'en') {
+        assert.match(html, /Watch an AI practice match/);
+        assert.match(html, /<table class="controls">[\s\S]*<kbd>F<\/kbd> or <kbd>Enter<\/kbd>/);
+        assert.match(html, /<section class="guide-section" id="ai-matches"/);
+        assert.match(html, /<section class="guide-section" id="register-a-fighter"/);
+        assert.match(html, /<link rel="canonical" href="https:\/\/oddbout\.com\/browser-fighting-game\/index\.en">/);
+      }
     }
     assert.deepEqual(await writeSiteDiscovery(root, hosting.siteUrl, browserFightingFiles), [
       'https://oddbout.com/browser-fighting-game/',
@@ -257,6 +265,25 @@ test('live checks reject missing or wrong asset bytes even when entry HTML retur
     stalePolicy = false;
     wrongMime = true;
     await assert.rejects(verifyLiveSite(root, { request }), /content type/);
+  } finally {
+    await rm(root, { recursive: true });
+  }
+});
+
+test('portal verification includes static logo images from every language, even for manifest-backed pages', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'oddbout-portal-images-'));
+  try {
+    for (const folder of ['.vite', 'fight-club', 'home/en', 'home/ja']) await mkdir(join(root, folder), { recursive: true });
+    const portals = ['index.html', 'home/en/index.html', 'home/ja/index.html'];
+    const manifest = Object.fromEntries([...siteEntries, ...portals].map(page => [page, { file: 'assets/main.js' }]));
+    await writeFile(join(root, '.vite/manifest.json'), JSON.stringify(manifest));
+    await writeFile(join(root, 'fight-club/index.html'), '<main></main>');
+    for (const [i, page] of portals.entries()) {
+      await writeFile(join(root, page), `<base href="${i ? '../../' : './'}"><img src="./assets/logo-${i}.webp"><img src="https://external.test/cover.webp">`);
+    }
+    const files = await publishedFiles(root, 'https://example.test/kit/');
+    for (const [i] of portals.entries()) assert.ok(files.has(`assets/logo-${i}.webp`));
+    assert.ok(!files.has('cover.webp'));
   } finally {
     await rm(root, { recursive: true });
   }

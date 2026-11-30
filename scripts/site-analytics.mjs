@@ -13,7 +13,7 @@ const resolvedId = '\0oddbout-analytics';
 
 /**
  * @param {string} measurementId @param {string} hostname @param {string | null} apiBase @param {string[]} updateSlugs
- * @param {string | null} game A game site's game (`forge` on forge.oddbout.com) whose entry page is its home; null on the ODDBOUT site and on a game site with an intro home (bounce).
+ * @param {string | null} game A game site's game (`forge` on forge.oddbout.com); null on the ODDBOUT site.
  */
 function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
   if (
@@ -24,6 +24,8 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
   )
     return;
   const current = new URL(window.location.href);
+  if (game === 'wallcarve' && (current.searchParams.has('bench') || current.searchParams.get('adtest') === '1')) return;
+  const fromBounceIntro = game === 'wallcarve' && current.searchParams.get('from') === 'bounce-intro';
   const fragment = new URLSearchParams(current.hash.slice(1));
   const privateKeys = ['code', 'state', 'handoff', 'dot', 'token', 'access_token', 'refresh_token', 'id_token', 'error_description'];
   const followerCup = hostname === 'life.oddbout.com' && ['/meme/', '/meme/life-cup.html'].includes(current.pathname);
@@ -47,7 +49,8 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
   current.hash = '';
   if (/\/(?:index|league)\.html$/.test(current.pathname)) current.pathname = current.pathname.replace(/[^/]+$/, '');
   // A game site serves its game at / and at its entry page (/forge.html, clean /forge): one page, reported as /.
-  if (game && ['/' + game, '/' + game + '.html'].includes(current.pathname)) current.pathname = '/';
+  if (game && game !== 'bounce' && ['/' + game, '/' + game + '.html'].includes(current.pathname)) current.pathname = '/';
+  const bounceGame = game === 'bounce' && ['/game', '/game.html'].includes(current.pathname);
   let referrer = '';
   try {
     const source = new URL(document.referrer);
@@ -154,36 +157,43 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
       forge_level_up: { level: 999 },
       forge_unlock: { family: ['weapon', 'bow', 'armor', 'jewel'] },
       forge_board_full: {},
-      forge_ad: { placement: ['energy', 'bubble', 'storage'], result: ['finished', 'error', 'free'] },
+      forge_ad: { placement: ['energy', 'bubble', 'storage', 'visit'], result: ['finished', 'error', 'free'] },
       forge_daily: { kind: ['attendance', 'request'], day: 7 },
       forge_expand: { kind: ['storage'], level: 99 },
       forge_session: { active_seconds: 86400, merges: 100000, deliveries: 100000 },
       forge_energy_empty: { level: 999, minutes: 525600 },
       forge_block_break: { kind: ['rubble', 'iron', 'star', 'pick'], open: 63 },
       forge_free_tap: { level: 999 },
-      forge_restore: { chapter: 4, task: 6 },
-      forge_story_skip: { chapter: 4, task: 6 },
-      forge_chapter_done: { chapter: 4, minutes: 525600 },
+      forge_restore: { chapter: 5, task: 6 },
+      forge_story_skip: { chapter: 5, task: 6 },
+      forge_chapter_done: { chapter: 5, minutes: 525600 },
       forge_error: { kind: ['script', 'promise', 'image', 'load', 'boot'] },
       forge_boot: { seconds: 600 },
       forge_save: { state: ['higher', 'corrupt', 'blocked', 'tablock'] },
-      forge_screen: { screen: ['home', 'board', 'event'], via: ['boot', 'button', 'back', 'goal'] },
+      forge_screen: { screen: ['home', 'board', 'event', 'inside'], via: ['boot', 'button', 'back', 'goal'] },
+      forge_housing: {
+        action: ['buy', 'show'],
+        room: ['hall', 'wife', 'nursery'],
+        spot: ['sofa', 'table', 'hallrug', 'crib', 'toybox', 'horse', 'bed', 'vanity', 'flowers', 'cabinet', 'shelf', 'pedestal'],
+        kind: 3,
+        shown: 6,
+      },
       forge_event_open: { theme: ['mine', 'forest', 'hunt', 'gem'], day: 7 },
       forge_event_step: { theme: ['mine', 'forest', 'hunt', 'gem'], step: 6, day: 7 },
       forge_event_end: { theme: ['mine', 'forest', 'hunt', 'gem'], step: 6 },
     };
+    // WALLCARVE's game site mirrors the run fields in crashbang-heroes src/wallcarve/analytics.ts.
+    const wallcarveCourse = { stage: 99, course_version: 99 };
+    const wallcarve = {
+      wallcarve_run_start: wallcarveCourse,
+      wallcarve_run_end: { ...wallcarveCourse, result: ['clear', 'collision', 'timeout', 'quit'], progress_pct: 100, duration_ms: 20000 },
+    };
+    const bounce = { bounce_first_input: {}, bounce_second_run: {} };
+    const gameTables = { forge, pudding, ...(bounceGame ? { bounce } : {}), ...(game === 'wallcarve' ? { wallcarve } : {}) };
+    const gameEvent = Object.entries(gameTables).find(([, table]) => Object.hasOwn(table, name));
     if (
-      ![
-        'game_start',
-        'match_complete',
-        'creation_start',
-        'hosted_request',
-        'fighter_entered',
-        'extra_generation_interest',
-        ...Object.keys(club),
-        ...Object.keys(pudding),
-        ...Object.keys(forge),
-      ].includes(name)
+      !gameEvent &&
+      !['game_start', 'match_complete', 'creation_start', 'hosted_request', 'fighter_entered', 'extra_generation_interest', ...Object.keys(club)].includes(name)
     )
       return;
     /** @type {Record<string, string>} */
@@ -194,20 +204,24 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
       window.gtag('event', name, safe);
       return;
     }
-    const game = Object.hasOwn(forge, name) ? 'forge' : Object.hasOwn(pudding, name) ? 'pudding' : null;
-    if (game) {
-      const values = /** @type {Record<string, string | number>} */ ({ ...safe, game_id: game });
-      const fields = /** @type {Record<string, Record<string, string[] | number>>} */ (game === 'forge' ? forge : pudding)[name];
+    if (gameEvent) {
+      const [gameId, table] = gameEvent;
+      const values = /** @type {Record<string, string | number>} */ ({ ...safe, game_id: gameId });
+      const fields = /** @type {Record<string, Record<string, string[] | number>>} */ (table)[name];
       for (const [key, rule] of Object.entries(fields)) {
         const value = parameters[key];
         if (Array.isArray(rule)) {
           if (rule.includes(value)) values[key] = value;
         } else if (typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= rule) values[key] = Math.floor(value);
       }
+      if (gameId === 'wallcarve' && (values.stage === 0 || values.course_version === 0 || Object.keys(fields).some(key => !Object.hasOwn(values, key)))) return;
       // Legendary Forge's energy A/B: every forge event may carry the device's group (crashbang-heroes src/forge/analytics.ts
       // `ENERGY_TAGS`: control, c, or qa for the ?energy= switch). Nothing else passes; other games never carry it.
-      if (game === 'forge' && typeof parameters.energy === 'string' && ['control', 'c', 'qa'].includes(parameters.energy)) values.energy = parameters.energy;
+      if (gameId === 'forge' && typeof parameters.energy === 'string' && ['control', 'c', 'qa'].includes(parameters.energy)) values.energy = parameters.energy;
       window.gtag('event', name, values);
+      if (name === 'wallcarve_run_start' && fromBounceIntro) {
+        window.gtag('event', 'wallcarve_recommendation_start', { ...values, source_game: 'bounce' });
+      }
       return;
     }
     if (['play', 'watch', 'tournament', 'exhibition'].includes(parameters.mode)) safe.mode = parameters.mode;
@@ -225,6 +239,14 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
     if (!permitted() || !(event.target instanceof Element)) return;
     const target = event.target.closest('a,button');
     if (!target || !document.body?.contains(target)) return;
+    if (game === 'bounce' && current.pathname === '/') {
+      const action = target.getAttribute('data-bounce-entry');
+      if (action === 'play' || action === 'wallcarve') {
+        const name = action === 'play' ? 'bounce_play_click' : 'bounce_recommendation_click';
+        window.gtag('event', name, { ...page, send_to: measurementId, game_id: 'bounce' });
+        return;
+      }
+    }
     const menus = [
       'home',
       'service',
@@ -340,7 +362,7 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
 
 /**
  * @param {string} measurementId @param {string} siteUrl @param {string | null} [apiBase] @param {string[]} [updateSlugs]
- * @param {{ game?: string | null }} [options] `game`: the game a game site serves (scripts/build-game-site.mjs); its entry page counts as /.
+ * @param {{ game?: string | null }} [options] `game`: the game a game site serves (scripts/build-game-site.mjs).
  */
 export function analyticsSource(measurementId, siteUrl, apiBase = null, updateSlugs = [], { game = null } = {}) {
   if (!/^G-[A-Z0-9]{6,20}$/.test(measurementId ?? '')) throw new Error('Invalid GA4 measurement ID');
