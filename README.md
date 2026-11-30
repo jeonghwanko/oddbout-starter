@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/jeonghwanko/oddbout-starter/main/docs/assets/icon.svg?sanitize=true" width="72" height="72" alt="oddbout-starter icon">
+
 # ODDBOUT
 
 **English** | [한국어](README.ko.md)
