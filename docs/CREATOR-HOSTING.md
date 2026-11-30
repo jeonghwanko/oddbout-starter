@@ -437,7 +437,7 @@ whose old pages hand off to their own domains. Shared site media and the game's
 source public files remain. Older game sources without the hook keep their files.
 Publication still rejects any change made after this final build fingerprint.
 
-Legendary Forge, Pudding Escape and Bounce Ball have their own sites, built and
+Legendary Forge, Pudding Escape, Bounce Ball and Super Jelly Merge have their own sites, built and
 published apart from the ODDBOUT site. Publishing one game changes neither the ODDBOUT
 site nor the other games.
 
@@ -446,10 +446,11 @@ site nor the other games.
 | `forge`   | `oddbout-forge`          | `https://forge.oddbout.com`   |
 | `pudding` | `oddbout-pudding`        | `https://pudding.oddbout.com` |
 | `bounce`  | `oddbout-bounce`         | `https://bounce.oddbout.com`  |
+| `merge`   | `oddbout-merge`          | `https://merge.oddbout.com`   |
 
-`GAME_SITE_PAGES` (`scripts/game-site.mjs`) names each site's pages. Forge and Pudding
+`GAME_SITE_PAGES` (`scripts/game-site.mjs`) names each site's pages. Forge, Pudding and Super Jelly Merge
 serve the game at `/`: `index.html` is a copy of the entry page (`forge.html`,
-`pudding.html`). Bounce Ball has an intro page at `/` (`index.html`) and the game at
+`pudding.html`, `merge.html`). Bounce Ball has an intro page at `/` (`index.html`) and the game at
 `/game` (`game.html`); both pages carry the consent defaults first and Analytics.
 
 The game repository owns the game package (`kaito_web/tools/deploy/game-package.mjs`,

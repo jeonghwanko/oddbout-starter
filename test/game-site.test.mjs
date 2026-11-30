@@ -59,6 +59,9 @@ test('game site arguments, project names and origins', () => {
   assert.equal(gameProject('bouceball'), 'oddbout-bouceball');
   assert.deepEqual(parseBuildGameSiteArgs([source, 'wallcarve', output]), { source, game: 'wallcarve', output });
   assert.equal(gameProject('wallcarve'), 'oddbout-wallcarve');
+  assert.deepEqual(parseBuildGameSiteArgs([source, 'merge', output]), { source, game: 'merge', output });
+  assert.equal(gameProject('merge'), 'oddbout-merge');
+  assert.deepEqual(GAME_SITE_PAGES.merge, { entry: 'merge.html', home: 'entry' });
   for (const argv of [
     ['/src', 'fighter', '/out'],
     ['/src', 'forge'],
