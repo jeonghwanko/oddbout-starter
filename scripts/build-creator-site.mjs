@@ -149,6 +149,12 @@ if (!fightClub) {
     await writeFile(join(output, path), html);
   }
 }
+// Super Jelly Merge is served at /games/merge/ (relative-asset package). Older game sources have no embed helper.
+const embedMergeModule = join(source, 'tools/ai-fighter/embed-merge-game.mjs');
+if (existsSync(embedMergeModule) && existsSync(join(output, 'games/merge/intro.html'))) {
+  const { embedMergeGame } = await import(pathToFileURL(embedMergeModule).href);
+  await embedMergeGame(output);
+}
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
   const homepage = await readFile(homePath, 'utf8');

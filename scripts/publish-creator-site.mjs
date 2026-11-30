@@ -16,14 +16,15 @@ import {
 import { loadPublicationEnvironment, publicationConfig, requestSitePublication } from './site-publication.mjs';
 
 const [output, option, ...extra] = process.argv.slice(2);
-if (!output || extra.length || (option && !['--dry-run', '--preview-first'].includes(option))) {
-  throw new Error('Usage: node scripts/publish-creator-site.mjs <built-directory> [--dry-run | --preview-first]');
+if (!output || extra.length || (option && !['--dry-run', '--preview', '--preview-first'].includes(option))) {
+  throw new Error('Usage: node scripts/publish-creator-site.mjs <built-directory> [--dry-run | --preview | --preview-first]');
 }
 const source = resolve(output);
 await loadPublicationEnvironment();
 const { provider } = publicationConfig();
+const preview = option === '--preview';
 const previewFirst = option === '--preview-first';
-if (previewFirst && provider !== 'cloudflare-pages') throw Error('Preview requires cloudflare-pages');
+if ((preview || previewFirst) && provider !== 'cloudflare-pages') throw Error('Preview requires cloudflare-pages');
 const artifactCheckStarted = performance.now();
 const release = await verifyArtifact(source);
 reportPublicationTiming('built-artifact-check', artifactCheckStarted);
@@ -87,7 +88,7 @@ if (option === '--dry-run') {
     reportPublicationTiming('git-publication', publishStarted);
     const commit = git(checkout, 'rev-parse', 'HEAD');
     console.log(JSON.stringify({ status: 'pushed', commit }));
-    await requestSitePublication(commit, { checkout, previewFirst });
+    const published = await requestSitePublication(commit, { checkout, preview, previewFirst });
     // Cloudflare verifies the custom domain from its sealed Git archive.
     if (provider === 'github-pages') {
       const marker = new URL('deployment.json', hosting.siteUrl);
@@ -95,7 +96,11 @@ if (option === '--dry-run') {
       await waitForJson(marker, body => body.buildId === release.buildId && body.digest === release.digest);
       await verifyLiveSite(checkout);
     }
-    console.log(JSON.stringify({ status: 'live', siteUrl: hosting.siteUrl, buildId: release.buildId }));
+    if (preview) {
+      console.log(JSON.stringify({ status: 'preview', url: published?.url, buildId: release.buildId, commit }));
+    } else {
+      console.log(JSON.stringify({ status: 'live', siteUrl: hosting.siteUrl, buildId: release.buildId }));
+    }
   } finally {
     if (previousSsh === undefined) delete process.env.GIT_SSH_COMMAND;
     else process.env.GIT_SSH_COMMAND = previousSsh;

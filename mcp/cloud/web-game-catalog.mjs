@@ -33,7 +33,7 @@ export const webGames = [
   {
     id: 'merge',
     title: 'Super Jelly Merge',
-    url: 'https://merge.oddbout.com/',
+    url: 'https://oddbout.com/games/merge/',
     studio: 'ODDBOUT',
     tags: ['puzzle', 'merge', 'guest-play'],
     description: '같은 크기 젤리를 떨어뜨려 합치고 더 큰 젤리를 만듭니다.',
