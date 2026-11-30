@@ -1,8 +1,8 @@
 {
-  "../../../Users/turbo08/crashbang-heroes/kaito_web/node_modules/@supabase/supabase-js/dist/index.mjs": {
+  "../../../workspace/crashbang-heroes/kaito_web/node_modules/@supabase/supabase-js/dist/index.mjs": {
     "file": "assets/dist-Dr_VjXuP.js",
     "name": "dist",
-    "src": "../../../Users/turbo08/crashbang-heroes/kaito_web/node_modules/@supabase/supabase-js/dist/index.mjs",
+    "src": "../../../workspace/crashbang-heroes/kaito_web/node_modules/@supabase/supabase-js/dist/index.mjs",
     "isDynamicEntry": true,
     "imports": [
       "_dist-C9fd7Nwh.js"
@@ -19,25 +19,25 @@
     "file": "assets/ArenaBoutLink-Bygj0gtV.js",
     "name": "ArenaBoutLink"
   },
-  "_ArenaBracketPlate-D9ivb2zA.js": {
-    "file": "assets/ArenaBracketPlate-D9ivb2zA.js",
+  "_ArenaBracketPlate-DjpOcNKl.js": {
+    "file": "assets/ArenaBracketPlate-DjpOcNKl.js",
     "name": "ArenaBracketPlate",
     "imports": [
-      "_UiFeedback-BdHeBVIK.js",
-      "_domButton-CJa-DO-B.js",
-      "_ArenaFacePaint-CG8ALCqV.js",
+      "_UiFeedback-CMHCvzwf.js",
+      "_domButton-ZNaRVcDg.js",
+      "_ArenaFacePaint-DPF7F4oe.js",
       "_palette-Di6XvMZ5.js",
       "_RegisteredAirCombo-D3Ue6rfe.js",
-      "_ArenaGoldDropView-HyweynBL.js"
+      "_ArenaGoldDropView-DbQfXlFZ.js"
     ]
   },
-  "_ArenaClubAfterMatch--dIE8EyB.js": {
-    "file": "assets/ArenaClubAfterMatch--dIE8EyB.js",
+  "_ArenaClubAfterMatch-Cr09xCQF.js": {
+    "file": "assets/ArenaClubAfterMatch-Cr09xCQF.js",
     "name": "ArenaClubAfterMatch",
     "imports": [
       "_rolldown-runtime-BWaJ3C7D.js",
       "_Locale-Bfnpz3E7.js",
-      "_registeredFighters-CGK0H-vi.js",
+      "_registeredFighters-dUF2vy8s.js",
       "_oddboutSession-AZTYk_3P.js",
       "_GameMenuState-kTeaJX-I.js",
       "_ShadowFighter-qozKPUYQ.js",
@@ -51,27 +51,27 @@
       "_FighterFrames-DGWUuf-F.js",
       "_NativeCityOrthoPack-CTS_4bMt.js",
       "_NativeCityOrthoPack-CrXJpSOJ.js",
-      "_UiFeedback-BdHeBVIK.js",
+      "_UiFeedback-CMHCvzwf.js",
       "_RuntimeOptions-DQGJyB9J.js",
-      "_domButton-CJa-DO-B.js",
-      "_ArenaFacePaint-CG8ALCqV.js",
+      "_domButton-ZNaRVcDg.js",
+      "_ArenaFacePaint-DPF7F4oe.js",
       "_palette-Di6XvMZ5.js",
       "_OddboutAccountAccess-DBAN5MAN.js",
       "_BigNumber-C-T4zIRX.js",
       "_RegisteredAirCombo-D3Ue6rfe.js",
       "_CityTournamentBouts-CrLIrotB.js",
-      "_ArenaPlayAccess-yYuc7YLS.js",
+      "_ArenaPlayAccess-CVR3pJ4P.js",
       "_ArenaClubStageBout-bkyj34v6.js",
       "_TownEconomy-vhzacbd1.js",
       "_geom-CZcb7j6G.js",
       "_OddboutMail-DSr34EZS.js",
       "_phaser-BM08wt2z.js",
-      "_PhaserTextureResidency-CkfYop8-.js",
+      "_PhaserTextureResidency-BLA-cJ72.js",
       "_ArtFallback-tLoj9ZTk.js",
       "_NativeCityKumaSkin-Dcns_h2X.js",
       "_CityFighterPacks-Xcy6kua_.js",
-      "_RegisteredArenaFighters-Dn4Fz0S7.js",
-      "_ArenaCupArt-HZSnVcTN.js"
+      "_RegisteredArenaFighters-BXlSNbxQ.js",
+      "_ArenaCupArt-DY9KgSMs.js"
     ]
   },
   "_ArenaClubStageBout-bkyj34v6.js": {
@@ -92,8 +92,8 @@
       "_OddboutMail-DSr34EZS.js"
     ]
   },
-  "_ArenaCupArt-HZSnVcTN.js": {
-    "file": "assets/ArenaCupArt-HZSnVcTN.js",
+  "_ArenaCupArt-DY9KgSMs.js": {
+    "file": "assets/ArenaCupArt-DY9KgSMs.js",
     "name": "ArenaCupArt",
     "imports": [
       "_CityTournamentBouts-CrLIrotB.js",
@@ -103,13 +103,13 @@
       "_ArenaRoster-rKWKkU00.js",
       "_ArenaArtCatalog-BNI8wRuD.js",
       "_NativeCityOrthoPack-CrXJpSOJ.js",
-      "_PhaserTextureResidency-CkfYop8-.js",
-      "_RegisteredArenaFighters-Dn4Fz0S7.js",
+      "_PhaserTextureResidency-BLA-cJ72.js",
+      "_RegisteredArenaFighters-BXlSNbxQ.js",
       "_ArtFallback-tLoj9ZTk.js"
     ]
   },
-  "_ArenaDuelScene-CvhHNoY0.js": {
-    "file": "assets/ArenaDuelScene-CvhHNoY0.js",
+  "_ArenaDuelScene-nfhVm8ck.js": {
+    "file": "assets/ArenaDuelScene-nfhVm8ck.js",
     "name": "ArenaDuelScene",
     "imports": [
       "_rolldown-runtime-BWaJ3C7D.js",
@@ -132,38 +132,38 @@
       "_FighterFrames-DGWUuf-F.js",
       "_NativeCityOrthoPack-CTS_4bMt.js",
       "_NativeCityOrthoPack-CrXJpSOJ.js",
-      "_UiFeedback-BdHeBVIK.js",
+      "_UiFeedback-CMHCvzwf.js",
       "_RuntimeOptions-DQGJyB9J.js",
-      "_domButton-CJa-DO-B.js",
-      "_ArenaFacePaint-CG8ALCqV.js",
+      "_domButton-ZNaRVcDg.js",
+      "_ArenaFacePaint-DPF7F4oe.js",
       "_RelayTime-DR4KaS-c.js",
       "_palette-Di6XvMZ5.js",
       "_OddboutAccountAccess-DBAN5MAN.js",
       "_BigNumber-C-T4zIRX.js",
       "_RegisteredAirCombo-D3Ue6rfe.js",
       "_CityTournamentBouts-CrLIrotB.js",
-      "_ArenaPlayAccess-yYuc7YLS.js",
+      "_ArenaPlayAccess-CVR3pJ4P.js",
       "_ArenaClubStageBout-bkyj34v6.js",
       "_geom-CZcb7j6G.js",
       "_OddboutMail-DSr34EZS.js",
       "_phaser-BM08wt2z.js",
-      "_ArenaClubAfterMatch--dIE8EyB.js",
-      "_PhaserTextureResidency-CkfYop8-.js",
+      "_ArenaClubAfterMatch-Cr09xCQF.js",
+      "_PhaserTextureResidency-BLA-cJ72.js",
       "_PhaserTextureFamilies-C8vBSGBz.js",
-      "_rankedDuels-BtvHZCf1.js",
+      "_rankedDuels-Dtn72buo.js",
       "_ArtFallback-tLoj9ZTk.js",
-      "_ArenaGoldDropView-HyweynBL.js",
+      "_ArenaGoldDropView-DbQfXlFZ.js",
       "_NativeCityKumaSkin-Dcns_h2X.js",
       "_CityFighterPacks-Xcy6kua_.js",
-      "_RegisteredArenaFighters-Dn4Fz0S7.js",
-      "_ArenaCupArt-HZSnVcTN.js"
+      "_RegisteredArenaFighters-BXlSNbxQ.js",
+      "_ArenaCupArt-DY9KgSMs.js"
     ],
     "dynamicImports": [
       "src/assets/native-city-kuma-ortho-runtime.json"
     ]
   },
-  "_ArenaFacePaint-CG8ALCqV.js": {
-    "file": "assets/ArenaFacePaint-CG8ALCqV.js",
+  "_ArenaFacePaint-DPF7F4oe.js": {
+    "file": "assets/ArenaFacePaint-DPF7F4oe.js",
     "name": "ArenaFacePaint",
     "imports": [
       "_rolldown-runtime-BWaJ3C7D.js",
@@ -177,28 +177,28 @@
       "_FighterIdentity-DdDdHx1C.js",
       "_FightStatusArtCatalog-D17-OYUO.js",
       "_ArenaArtCatalog-BNI8wRuD.js",
-      "_arenaRankings-DzwH3xfZ.js",
+      "_arenaRankings-DpGTUMlX.js",
       "_rng-Dkb5D85Q.js",
       "_ClubRelations-BnEDRhHZ.js",
       "_TownHqRules-BRQ_trGo.js",
       "_CareerRules-DIncADic.js",
-      "_UiFeedback-BdHeBVIK.js",
+      "_UiFeedback-CMHCvzwf.js",
       "_RuntimeOptions-DQGJyB9J.js",
-      "_domButton-CJa-DO-B.js",
+      "_domButton-ZNaRVcDg.js",
       "_palette-Di6XvMZ5.js",
       "_OddboutAccountAccess-DBAN5MAN.js",
       "_BigNumber-C-T4zIRX.js",
       "_RegisteredAirCombo-D3Ue6rfe.js",
       "_CityTournamentBouts-CrLIrotB.js",
-      "_ArenaPlayAccess-yYuc7YLS.js",
+      "_ArenaPlayAccess-CVR3pJ4P.js",
       "_ArenaClubStageBout-bkyj34v6.js",
       "_oddboutRelayCall-CxfQkl6V.js",
       "_TownEconomy-vhzacbd1.js",
       "_geom-CZcb7j6G.js",
       "_OddboutMail-DSr34EZS.js",
       "_phaser-BM08wt2z.js",
-      "_PhaserTextureResidency-CkfYop8-.js",
-      "_arenaClubTourServer-BP1FQPTj.js",
+      "_PhaserTextureResidency-BLA-cJ72.js",
+      "_arenaClubTourServer-BpIujAmL.js",
       "_ArtFallback-tLoj9ZTk.js"
     ],
     "dynamicImports": [
@@ -213,23 +213,23 @@
     "file": "assets/ArenaFacePaint-F1BZzbVe.css",
     "src": "_ArenaFacePaint-F1BZzbVe.css"
   },
-  "_ArenaGoldDropView-HyweynBL.js": {
-    "file": "assets/ArenaGoldDropView-HyweynBL.js",
+  "_ArenaGoldDropView-DbQfXlFZ.js": {
+    "file": "assets/ArenaGoldDropView-DbQfXlFZ.js",
     "name": "ArenaGoldDropView",
     "imports": [
       "_rolldown-runtime-BWaJ3C7D.js",
       "_CityTournamentRules-BD7enIsb.js",
-      "_UiFeedback-BdHeBVIK.js",
-      "_domButton-CJa-DO-B.js",
-      "_ArenaFacePaint-CG8ALCqV.js",
+      "_UiFeedback-CMHCvzwf.js",
+      "_domButton-ZNaRVcDg.js",
+      "_ArenaFacePaint-DPF7F4oe.js",
       "_palette-Di6XvMZ5.js",
       "_BigNumber-C-T4zIRX.js",
       "_geom-CZcb7j6G.js",
       "_phaser-BM08wt2z.js"
     ]
   },
-  "_ArenaPlayAccess-yYuc7YLS.js": {
-    "file": "assets/ArenaPlayAccess-yYuc7YLS.js",
+  "_ArenaPlayAccess-CVR3pJ4P.js": {
+    "file": "assets/ArenaPlayAccess-CVR3pJ4P.js",
     "name": "ArenaPlayAccess",
     "imports": [
       "_RegisteredAirCombo-D3Ue6rfe.js",
@@ -237,13 +237,13 @@
       "_oddboutEdgeFetch-CgIxi4Ul.js",
       "_fighterApiBase-CeB_1v89.js",
       "_boundedResponse-CxNSslQ1.js",
-      "_arenaRankings-DzwH3xfZ.js",
+      "_arenaRankings-DpGTUMlX.js",
       "_oddboutSession-AZTYk_3P.js",
-      "_registeredFighters-CGK0H-vi.js",
+      "_registeredFighters-dUF2vy8s.js",
       "_CareerRules-DIncADic.js",
       "_oddboutRelayCall-CxfQkl6V.js",
       "_RecordFields-B3LkgVr3.js",
-      "_rankedDuels-BtvHZCf1.js",
+      "_rankedDuels-Dtn72buo.js",
       "_fighterLines-BqpSV2Ld.js"
     ]
   },
@@ -257,14 +257,14 @@
       "_FighterAvailability-UBdjFBGr.js"
     ]
   },
-  "_ArenaScrollList-CYyIkI4K.js": {
-    "file": "assets/ArenaScrollList-CYyIkI4K.js",
+  "_ArenaScrollList-DLhOjO7k.js": {
+    "file": "assets/ArenaScrollList-DLhOjO7k.js",
     "name": "ArenaScrollList",
     "imports": [
       "_rolldown-runtime-BWaJ3C7D.js",
-      "_UiFeedback-BdHeBVIK.js",
-      "_domButton-CJa-DO-B.js",
-      "_ArenaFacePaint-CG8ALCqV.js",
+      "_UiFeedback-CMHCvzwf.js",
+      "_domButton-ZNaRVcDg.js",
+      "_ArenaFacePaint-DPF7F4oe.js",
       "_palette-Di6XvMZ5.js",
       "_phaser-BM08wt2z.js"
     ]
@@ -283,11 +283,11 @@
       "_Locale-Bfnpz3E7.js"
     ]
   },
-  "_BootPresentation-CPAn4bHo.js": {
-    "file": "assets/BootPresentation-CPAn4bHo.js",
+  "_BootPresentation-BvsQb4ZL.js": {
+    "file": "assets/BootPresentation-BvsQb4ZL.js",
     "name": "BootPresentation",
     "imports": [
-      "_domButton-CJa-DO-B.js"
+      "_domButton-ZNaRVcDg.js"
     ]
   },
   "_CareerRules-DIncADic.js": {
@@ -406,11 +406,11 @@
     "file": "assets/FighterIdentity-DdDdHx1C.js",
     "name": "FighterIdentity"
   },
-  "_FighterRelations-ByDP28Ck.js": {
-    "file": "assets/FighterRelations-ByDP28Ck.js",
+  "_FighterRelations-Gx6vjdWG.js": {
+    "file": "assets/FighterRelations-Gx6vjdWG.js",
     "name": "FighterRelations",
     "imports": [
-      "_PublicAssetVersions-Bgg13vmX.js",
+      "_PublicAssetVersions-CNCONg9Q.js",
       "_FightStatusArtCatalog-D17-OYUO.js",
       "_ArenaArtCatalog-BNI8wRuD.js",
       "_ClubRelations-BnEDRhHZ.js",
@@ -426,20 +426,20 @@
       "_ja-BE8pYSe1.js"
     ]
   },
-  "_GameBoot-C2m03NRo.js": {
-    "file": "assets/GameBoot-C2m03NRo.js",
+  "_GameBoot-DOdef-c_.js": {
+    "file": "assets/GameBoot-DOdef-c_.js",
     "name": "GameBoot",
     "imports": [
       "_rolldown-runtime-BWaJ3C7D.js",
       "_phaser-BM08wt2z.js",
       "_playerSettingsStorage-DHZ_6M2Q.js",
       "_chrome-CwS4uzSG.js",
-      "_domButton-CJa-DO-B.js",
-      "_UiFeedback-BdHeBVIK.js",
+      "_domButton-ZNaRVcDg.js",
+      "_UiFeedback-CMHCvzwf.js",
       "_palette-Di6XvMZ5.js",
       "_assetHost-JIiKPDa2.js",
-      "_PhaserTextureResidency-CkfYop8-.js",
-      "_BootPresentation-CPAn4bHo.js"
+      "_PhaserTextureResidency-BLA-cJ72.js",
+      "_BootPresentation-BvsQb4ZL.js"
     ]
   },
   "_GameMenuState-kTeaJX-I.js": {
@@ -531,8 +531,8 @@
     "file": "assets/OddboutFriendsAccess-0K4zzCMp.css",
     "src": "_OddboutFriendsAccess-0K4zzCMp.css"
   },
-  "_OddboutFriendsAccess-Dk8vPBCE.js": {
-    "file": "assets/OddboutFriendsAccess-Dk8vPBCE.js",
+  "_OddboutFriendsAccess-D3I0zNqM.js": {
+    "file": "assets/OddboutFriendsAccess-D3I0zNqM.js",
     "name": "OddboutFriendsAccess",
     "imports": [
       "_Locale-Bfnpz3E7.js",
@@ -543,19 +543,19 @@
       "_OddboutShop-DHpsGaTu.js",
       "_FightStatusArtCatalog-D17-OYUO.js",
       "_ArenaArtCatalog-BNI8wRuD.js",
-      "_FighterRelations-ByDP28Ck.js",
-      "_UiFeedback-BdHeBVIK.js",
-      "_domButton-CJa-DO-B.js",
-      "_ArenaFacePaint-CG8ALCqV.js",
+      "_FighterRelations-Gx6vjdWG.js",
+      "_UiFeedback-CMHCvzwf.js",
+      "_domButton-ZNaRVcDg.js",
+      "_ArenaFacePaint-DPF7F4oe.js",
       "_RelayTime-DR4KaS-c.js",
       "_palette-Di6XvMZ5.js",
       "_OddboutAccountAccess-DBAN5MAN.js",
-      "_gameMenuParts-ORDtys6S.js",
+      "_gameMenuParts-DCWd5aW7.js",
       "_BigNumber-C-T4zIRX.js",
       "_CityTournamentBouts-CrLIrotB.js",
       "_OddboutMail-DSr34EZS.js",
-      "_oddboutShopServer-BUdkE1QL.js",
-      "_arenaClubTourServer-BP1FQPTj.js"
+      "_oddboutShopServer-C_DoGPzo.js",
+      "_arenaClubTourServer-BpIujAmL.js"
     ],
     "css": [
       "assets/OddboutFriendsAccess-0K4zzCMp.css"
@@ -588,21 +588,21 @@
     "file": "assets/PhaserTextureFamilies-C8vBSGBz.js",
     "name": "PhaserTextureFamilies"
   },
-  "_PhaserTextureResidency-CkfYop8-.js": {
-    "file": "assets/PhaserTextureResidency-CkfYop8-.js",
+  "_PhaserTextureResidency-BLA-cJ72.js": {
+    "file": "assets/PhaserTextureResidency-BLA-cJ72.js",
     "name": "PhaserTextureResidency",
     "imports": [
       "_rolldown-runtime-BWaJ3C7D.js",
       "_phaser-BM08wt2z.js",
       "_FighterIdentity-DdDdHx1C.js",
       "_FighterAvailability-UBdjFBGr.js",
-      "_PublicAssetVersions-Bgg13vmX.js",
+      "_PublicAssetVersions-CNCONg9Q.js",
       "_RuntimeOptions-DQGJyB9J.js",
       "_PhaserTextureFamilies-C8vBSGBz.js"
     ]
   },
-  "_PublicAssetVersions-Bgg13vmX.js": {
-    "file": "assets/PublicAssetVersions-Bgg13vmX.js",
+  "_PublicAssetVersions-CNCONg9Q.js": {
+    "file": "assets/PublicAssetVersions-CNCONg9Q.js",
     "name": "PublicAssetVersions",
     "imports": [
       "_asset-host-CgZWbo8Z.js"
@@ -622,17 +622,17 @@
       "_CityTournamentRules-BD7enIsb.js"
     ]
   },
-  "_RegisteredArenaFighters-Dn4Fz0S7.js": {
-    "file": "assets/RegisteredArenaFighters-Dn4Fz0S7.js",
+  "_RegisteredArenaFighters-BXlSNbxQ.js": {
+    "file": "assets/RegisteredArenaFighters-BXlSNbxQ.js",
     "name": "RegisteredArenaFighters",
     "imports": [
-      "_registeredFighters-CGK0H-vi.js",
+      "_registeredFighters-dUF2vy8s.js",
       "_fighterApiBase-CeB_1v89.js",
       "_fighterLines-BqpSV2Ld.js",
       "_validate-Beb91gKy.js",
       "_RelayTime-DR4KaS-c.js",
       "_ArenaRoster-rKWKkU00.js",
-      "_ArenaPlayAccess-yYuc7YLS.js",
+      "_ArenaPlayAccess-CVR3pJ4P.js",
       "_FighterSheetData-D4GMmRNC.js",
       "_NativeCityOrthoPack-CrXJpSOJ.js",
       "_NativeCityOrthoPack-CTS_4bMt.js",
@@ -693,18 +693,18 @@
       "_RuntimeOptions-DQGJyB9J.js"
     ]
   },
-  "_UiFeedback-BdHeBVIK.js": {
-    "file": "assets/UiFeedback-BdHeBVIK.js",
+  "_UiFeedback-CMHCvzwf.js": {
+    "file": "assets/UiFeedback-CMHCvzwf.js",
     "name": "UiFeedback",
     "imports": [
       "_rolldown-runtime-BWaJ3C7D.js",
       "_Locale-Bfnpz3E7.js",
       "_playerSettingsStorage-DHZ_6M2Q.js",
       "_RuntimeOptions-DQGJyB9J.js",
-      "_domButton-CJa-DO-B.js",
+      "_domButton-ZNaRVcDg.js",
       "_palette-Di6XvMZ5.js",
       "_phaser-BM08wt2z.js",
-      "_PhaserTextureResidency-CkfYop8-.js"
+      "_PhaserTextureResidency-BLA-cJ72.js"
     ]
   },
   "_UtcTime-BFPbMiHs.js": {
@@ -719,8 +719,8 @@
     "file": "assets/_oddbout-milestones-CTI00lJ4.js",
     "name": "_oddbout-milestones"
   },
-  "_accountControl-BcP0nCTY.js": {
-    "file": "assets/accountControl-BcP0nCTY.js",
+  "_accountControl-BiM9lBKg.js": {
+    "file": "assets/accountControl-BiM9lBKg.js",
     "name": "accountControl",
     "imports": [
       "_signInDialog-DtkyGOhF.js",
@@ -746,11 +746,11 @@
     "file": "assets/agentNames-C9gi1FWq.js",
     "name": "agentNames"
   },
-  "_agentsPage-2vD7jTYQ.js": {
-    "file": "assets/agentsPage-2vD7jTYQ.js",
+  "_agentsPage-DkQFxPB5.js": {
+    "file": "assets/agentsPage-DkQFxPB5.js",
     "name": "agentsPage",
     "imports": [
-      "_fighterCreator-Cm0C_22I.js",
+      "_fighterCreator-CSUlyyuI.js",
       "_agentLogos-1_vCJn0w.js",
       "_i18n-D5-Dy5I7.js",
       "_Locale-Bfnpz3E7.js",
@@ -765,25 +765,25 @@
     "file": "assets/agentsPage-Iph4fyt4.css",
     "src": "_agentsPage-Iph4fyt4.css"
   },
-  "_arenaClubTourServer-BP1FQPTj.js": {
-    "file": "assets/arenaClubTourServer-BP1FQPTj.js",
+  "_arenaClubTourServer-BpIujAmL.js": {
+    "file": "assets/arenaClubTourServer-BpIujAmL.js",
     "name": "arenaClubTourServer",
     "imports": [
       "_oddboutSession-AZTYk_3P.js",
-      "_arenaRankings-DzwH3xfZ.js",
+      "_arenaRankings-DpGTUMlX.js",
       "_relayClock-BUujoFDl.js",
       "_oddboutRelayCall-CxfQkl6V.js",
       "_OddboutMail-DSr34EZS.js"
     ]
   },
-  "_arenaRankings-DzwH3xfZ.js": {
-    "file": "assets/arenaRankings-DzwH3xfZ.js",
+  "_arenaRankings-DpGTUMlX.js": {
+    "file": "assets/arenaRankings-DpGTUMlX.js",
     "name": "arenaRankings",
     "imports": [
       "_oddboutEdgeFetch-CgIxi4Ul.js",
       "_boundedResponse-CxNSslQ1.js",
       "_fighterApiBase-CeB_1v89.js",
-      "_registeredFighters-CGK0H-vi.js"
+      "_registeredFighters-dUF2vy8s.js"
     ]
   },
   "_asset-host-CgZWbo8Z.js": {
@@ -801,21 +801,21 @@
     "file": "assets/bootCopy-DUheN_9n.js",
     "name": "bootCopy"
   },
-  "_boothApi-C8R8PbM6.js": {
-    "file": "assets/boothApi-C8R8PbM6.js",
+  "_boothApi-DIlXH12u.js": {
+    "file": "assets/boothApi-DIlXH12u.js",
     "name": "boothApi",
     "imports": [
       "_preload-helper-DclECHGd.js",
-      "_PublicAssetVersions-Bgg13vmX.js",
+      "_PublicAssetVersions-CNCONg9Q.js",
       "_oddboutEdgeFetch-CgIxi4Ul.js",
       "_fighterApiBase-CeB_1v89.js",
       "_oddboutSession-AZTYk_3P.js",
       "_boundedResponse-CxNSslQ1.js",
       "_FighterIdentity-DdDdHx1C.js",
-      "_arenaRankings-DzwH3xfZ.js"
+      "_arenaRankings-DpGTUMlX.js"
     ],
     "dynamicImports": [
-      "../../../Users/turbo08/crashbang-heroes/kaito_web/node_modules/@supabase/supabase-js/dist/index.mjs"
+      "../../../workspace/crashbang-heroes/kaito_web/node_modules/@supabase/supabase-js/dist/index.mjs"
     ]
   },
   "_boundedResponse-CxNSslQ1.js": {
@@ -858,13 +858,13 @@
     "file": "assets/creatorTheme--F0Z6CqV.css",
     "src": "_creatorTheme--F0Z6CqV.css"
   },
-  "_directoryFooter-CvoUvMS1.js": {
-    "file": "assets/directoryFooter-CvoUvMS1.js",
+  "_directoryFooter-DrT92FIN.js": {
+    "file": "assets/directoryFooter-DrT92FIN.js",
     "name": "directoryFooter",
     "imports": [
       "_siteRoutes-D6klXR3j.js",
       "_oddbout-community-DQfdlENk.js",
-      "_portalCatalog-CD_zYVbe.js"
+      "_portalCatalog-lbuUUmHu.js"
     ],
     "css": [
       "assets/directoryFooter-NKZHqn4U.css"
@@ -886,8 +886,8 @@
     "file": "assets/dist-C9fd7Nwh.js",
     "name": "dist"
   },
-  "_domButton-CJa-DO-B.js": {
-    "file": "assets/domButton-CJa-DO-B.js",
+  "_domButton-ZNaRVcDg.js": {
+    "file": "assets/domButton-ZNaRVcDg.js",
     "name": "domButton",
     "imports": [
       "_rolldown-runtime-BWaJ3C7D.js",
@@ -900,7 +900,7 @@
       "_localePreference-wxwOuOcQ.js",
       "_playerSettingsStorage-DHZ_6M2Q.js",
       "_RelayTime-DR4KaS-c.js",
-      "_PublicAssetVersions-Bgg13vmX.js",
+      "_PublicAssetVersions-CNCONg9Q.js",
       "_palette-Di6XvMZ5.js",
       "_RuntimeOptions-DQGJyB9J.js"
     ],
@@ -921,8 +921,8 @@
     "file": "assets/fighterApiBase-CeB_1v89.js",
     "name": "fighterApiBase"
   },
-  "_fighterCreator-Cm0C_22I.js": {
-    "file": "assets/fighterCreator-Cm0C_22I.js",
+  "_fighterCreator-CSUlyyuI.js": {
+    "file": "assets/fighterCreator-CSUlyyuI.js",
     "name": "fighterCreator",
     "imports": [
       "__oddbout-milestones-CTI00lJ4.js",
@@ -930,52 +930,52 @@
       "_agentNames-C9gi1FWq.js",
       "_dist-C9fd7Nwh.js",
       "_oddboutSession-AZTYk_3P.js",
-      "_registeredFighters-CGK0H-vi.js",
+      "_registeredFighters-dUF2vy8s.js",
       "_boundedResponse-CxNSslQ1.js",
       "_spec-CABr0Tau.js",
       "_fighterLines-BqpSV2Ld.js"
     ]
   },
-  "_fighterFace-DoL45D02.js": {
-    "file": "assets/fighterFace-DoL45D02.js",
+  "_fighterFace-BC8eqVcX.js": {
+    "file": "assets/fighterFace-BC8eqVcX.js",
     "name": "fighterFace",
     "imports": [
       "_ArenaArtCatalog-BNI8wRuD.js",
-      "_PublicAssetVersions-Bgg13vmX.js"
+      "_PublicAssetVersions-CNCONg9Q.js"
     ]
   },
   "_fighterLines-BqpSV2Ld.js": {
     "file": "assets/fighterLines-BqpSV2Ld.js",
     "name": "fighterLines"
   },
-  "_fighterProfile-CtkW-lZs.js": {
-    "file": "assets/fighterProfile-CtkW-lZs.js",
+  "_fighterProfile-CuvF-94s.js": {
+    "file": "assets/fighterProfile-CuvF-94s.js",
     "name": "fighterProfile",
     "imports": [
       "_Locale-Bfnpz3E7.js",
       "_leagueContent-BlMowyth.js",
       "_chrome-CwS4uzSG.js",
       "_worldCommunityLocale-CWltLkMQ.js",
-      "_registeredFighters-CGK0H-vi.js",
+      "_registeredFighters-dUF2vy8s.js",
       "_dist-C9fd7Nwh.js",
-      "_fighterCreator-Cm0C_22I.js",
+      "_fighterCreator-CSUlyyuI.js",
       "_siteRoutes-D6klXR3j.js",
       "_fighterApiBase-CeB_1v89.js",
       "_FightStatusArtCatalog-D17-OYUO.js",
-      "_oddboutValue-DYDO9ECj.js",
+      "_oddboutValue-RdVORilZ.js",
       "_FighterSheetData-D4GMmRNC.js",
-      "_arenaRankings-DzwH3xfZ.js",
+      "_arenaRankings-DpGTUMlX.js",
       "_ArenaBoutLink-Bygj0gtV.js",
       "_CityTournamentRules-BD7enIsb.js",
       "_UtcTime-BFPbMiHs.js",
       "_oddboutEdgeFetch-CgIxi4Ul.js",
       "_boundedResponse-CxNSslQ1.js",
       "_agentNames-C9gi1FWq.js",
-      "_FighterRelations-ByDP28Ck.js",
+      "_FighterRelations-Gx6vjdWG.js",
       "_FighterIdentity-DdDdHx1C.js",
       "_FighterAvailability-UBdjFBGr.js",
       "_leagueSheets-Czk2qLHG.js",
-      "_PublicAssetVersions-Bgg13vmX.js",
+      "_PublicAssetVersions-CNCONg9Q.js",
       "_siteDialog-Cus74mbf.js",
       "_siteLinks-BwB6aX6v.js"
     ],
@@ -1014,29 +1014,29 @@
     "file": "assets/gameLoading-EA0IXHMI.css",
     "src": "_gameLoading-EA0IXHMI.css"
   },
-  "_gameMenuParts-ORDtys6S.js": {
-    "file": "assets/gameMenuParts-ORDtys6S.js",
+  "_gameMenuParts-DCWd5aW7.js": {
+    "file": "assets/gameMenuParts-DCWd5aW7.js",
     "name": "gameMenuParts",
     "imports": [
       "_storageKeys-DxLZhK9g.js",
       "_GameMenuState-kTeaJX-I.js",
-      "_domButton-CJa-DO-B.js",
+      "_domButton-ZNaRVcDg.js",
       "_palette-Di6XvMZ5.js",
       "_OddboutAccountAccess-DBAN5MAN.js",
-      "_oddboutShopServer-BUdkE1QL.js"
+      "_oddboutShopServer-C_DoGPzo.js"
     ]
   },
   "_geom-CZcb7j6G.js": {
     "file": "assets/geom-CZcb7j6G.js",
     "name": "geom"
   },
-  "_header-BMK7Rvbr.js": {
-    "file": "assets/header-BMK7Rvbr.js",
+  "_header-D06Bng5-.js": {
+    "file": "assets/header-D06Bng5-.js",
     "name": "header",
     "imports": [
-      "_accountControl-BcP0nCTY.js",
+      "_accountControl-BiM9lBKg.js",
       "_siteInquiryDialog-6g79G4UJ.js",
-      "_portalCatalog-CD_zYVbe.js"
+      "_portalCatalog-lbuUUmHu.js"
     ],
     "css": [
       "assets/header-IHauqUz-.css"
@@ -1066,12 +1066,12 @@
     "file": "assets/info-42Wm8ycO.css",
     "src": "_info-42Wm8ycO.css"
   },
-  "_infoPage-CKr1PIJ8.js": {
-    "file": "assets/infoPage-CKr1PIJ8.js",
+  "_infoPage-D8VdKu9R.js": {
+    "file": "assets/infoPage-D8VdKu9R.js",
     "name": "infoPage",
     "imports": [
-      "_header-BMK7Rvbr.js",
-      "_siteChrome-B0_VSnky.js",
+      "_header-D06Bng5-.js",
+      "_siteChrome-mAufMCCR.js",
       "_siteLinks-BwB6aX6v.js",
       "_localePreference-wxwOuOcQ.js",
       "_chrome-CwS4uzSG.js",
@@ -1124,13 +1124,13 @@
       "_leagueCopy-CpET2QRZ.js"
     ]
   },
-  "_legalPage-DhKpUv2q.js": {
-    "file": "assets/legalPage-DhKpUv2q.js",
+  "_legalPage-lH3w1HRL.js": {
+    "file": "assets/legalPage-lH3w1HRL.js",
     "name": "legalPage",
     "imports": [
       "_localePreference-wxwOuOcQ.js",
-      "_siteChrome-B0_VSnky.js",
-      "_header-BMK7Rvbr.js"
+      "_siteChrome-mAufMCCR.js",
+      "_header-D06Bng5-.js"
     ],
     "css": [
       "assets/legalPage-tJAUizsJ.css"
@@ -1160,13 +1160,13 @@
     "file": "assets/main-3dOCzjpK.css",
     "src": "_main-3dOCzjpK.css"
   },
-  "_main-DYSpgQgJ.js": {
-    "file": "assets/main-DYSpgQgJ.js",
+  "_main-CA7qU24m.js": {
+    "file": "assets/main-CA7qU24m.js",
     "name": "main",
     "imports": [
       "_localeLoader-iMHQKnrl.js",
       "_directoryFooter-V4aXdKXc.js",
-      "_header-BMK7Rvbr.js",
+      "_header-D06Bng5-.js",
       "_assetHost-JIiKPDa2.js",
       "_siteRoutes-D6klXR3j.js"
     ],
@@ -1214,28 +1214,28 @@
       "_preload-helper-DclECHGd.js"
     ],
     "dynamicImports": [
-      "../../../Users/turbo08/crashbang-heroes/kaito_web/node_modules/@supabase/supabase-js/dist/index.mjs"
+      "../../../workspace/crashbang-heroes/kaito_web/node_modules/@supabase/supabase-js/dist/index.mjs"
     ]
   },
-  "_oddboutShopServer-BUdkE1QL.js": {
-    "file": "assets/oddboutShopServer-BUdkE1QL.js",
+  "_oddboutShopServer-C_DoGPzo.js": {
+    "file": "assets/oddboutShopServer-C_DoGPzo.js",
     "name": "oddboutShopServer",
     "imports": [
       "_OddboutShop-DHpsGaTu.js",
       "_RecordFields-B3LkgVr3.js",
-      "_arenaRankings-DzwH3xfZ.js",
+      "_arenaRankings-DpGTUMlX.js",
       "_boundedResponse-CxNSslQ1.js",
       "_oddboutEdgeFetch-CgIxi4Ul.js",
       "_oddboutRelayCall-CxfQkl6V.js",
       "_oddboutSession-AZTYk_3P.js"
     ]
   },
-  "_oddboutValue-DYDO9ECj.js": {
-    "file": "assets/oddboutValue-DYDO9ECj.js",
+  "_oddboutValue-RdVORilZ.js": {
+    "file": "assets/oddboutValue-RdVORilZ.js",
     "name": "oddboutValue",
     "imports": [
       "_FightStatusArtCatalog-D17-OYUO.js",
-      "_FighterRelations-ByDP28Ck.js"
+      "_FighterRelations-Gx6vjdWG.js"
     ]
   },
   "_officialFighterVisibility-CinkUyVI.js": {
@@ -1246,12 +1246,12 @@
       "_oddboutSession-AZTYk_3P.js"
     ]
   },
-  "_officialImages-B7eGJ_9L.js": {
-    "file": "assets/officialImages-B7eGJ_9L.js",
+  "_officialImages-3FvoFE0K.js": {
+    "file": "assets/officialImages-3FvoFE0K.js",
     "name": "officialImages",
     "imports": [
       "_Locale-Bfnpz3E7.js",
-      "_PublicAssetVersions-Bgg13vmX.js",
+      "_PublicAssetVersions-CNCONg9Q.js",
       "_FighterAvailability-UBdjFBGr.js",
       "_officialFighterVisibility-CinkUyVI.js",
       "_assetHost-JIiKPDa2.js"
@@ -1261,13 +1261,13 @@
     "file": "assets/packageChecker-AgLFTLUN.css",
     "src": "_packageChecker-AgLFTLUN.css"
   },
-  "_packageChecker-DMPw-sL5.js": {
-    "file": "assets/packageChecker-DMPw-sL5.js",
+  "_packageChecker-C8IaMu7G.js": {
+    "file": "assets/packageChecker-C8IaMu7G.js",
     "name": "packageChecker",
     "imports": [
       "_spec-CABr0Tau.js",
       "_validate-Beb91gKy.js",
-      "_registeredFighters-CGK0H-vi.js",
+      "_registeredFighters-dUF2vy8s.js",
       "_i18n-D5-Dy5I7.js",
       "_Locale-Bfnpz3E7.js",
       "_NativeCityOrthoPack-CrXJpSOJ.js",
@@ -1306,8 +1306,8 @@
     "file": "assets/playerSettingsStorage-fP2WDhB0.css",
     "src": "_playerSettingsStorage-fP2WDhB0.css"
   },
-  "_portalCatalog-CD_zYVbe.js": {
-    "file": "assets/portalCatalog-CD_zYVbe.js",
+  "_portalCatalog-lbuUUmHu.js": {
+    "file": "assets/portalCatalog-lbuUUmHu.js",
     "name": "portalCatalog",
     "imports": [
       "_siteRoutes-D6klXR3j.js",
@@ -1341,26 +1341,26 @@
     "file": "assets/pseudo-B3ZLOM_E.js",
     "name": "pseudo"
   },
-  "_rankedDuels-BtvHZCf1.js": {
-    "file": "assets/rankedDuels-BtvHZCf1.js",
+  "_rankedDuels-Dtn72buo.js": {
+    "file": "assets/rankedDuels-Dtn72buo.js",
     "name": "rankedDuels",
     "imports": [
       "_oddboutEdgeFetch-CgIxi4Ul.js",
       "_boundedResponse-CxNSslQ1.js",
-      "_registeredFighters-CGK0H-vi.js",
+      "_registeredFighters-dUF2vy8s.js",
       "_fighterApiBase-CeB_1v89.js",
       "_storageKeys-DxLZhK9g.js"
     ]
   },
-  "_registeredFighters-CGK0H-vi.js": {
-    "file": "assets/registeredFighters-CGK0H-vi.js",
+  "_registeredFighters-dUF2vy8s.js": {
+    "file": "assets/registeredFighters-dUF2vy8s.js",
     "name": "registeredFighters",
     "imports": [
       "_oddboutEdgeFetch-CgIxi4Ul.js",
       "_boundedResponse-CxNSslQ1.js",
       "_fighterApiBase-CeB_1v89.js",
       "_agentNames-C9gi1FWq.js",
-      "_PublicAssetVersions-Bgg13vmX.js",
+      "_PublicAssetVersions-CNCONg9Q.js",
       "_storageKeys-DxLZhK9g.js",
       "_preload-helper-DclECHGd.js"
     ],
@@ -1384,28 +1384,28 @@
     "file": "assets/service-22dOwUOL.css",
     "src": "_service-22dOwUOL.css"
   },
-  "_service-BaPcnzWm.js": {
-    "file": "assets/service-BaPcnzWm.js",
+  "_service-B3OYqQpH.js": {
+    "file": "assets/service-B3OYqQpH.js",
     "name": "service",
     "imports": [
       "_agentLogos-1_vCJn0w.js",
       "_siteRoutes-D6klXR3j.js",
-      "_siteChrome-B0_VSnky.js",
-      "_header-BMK7Rvbr.js",
+      "_siteChrome-mAufMCCR.js",
+      "_header-D06Bng5-.js",
       "_siteLinks-BwB6aX6v.js",
       "_localePreference-wxwOuOcQ.js"
     ]
   },
-  "_shopCatalogView-BZ61hGkA.js": {
-    "file": "assets/shopCatalogView-BZ61hGkA.js",
+  "_shopCatalogView-CNQv7o83.js": {
+    "file": "assets/shopCatalogView-CNQv7o83.js",
     "name": "shopCatalogView",
     "imports": [
       "_RelayTime-DR4KaS-c.js",
-      "_gameMenuParts-ORDtys6S.js",
+      "_gameMenuParts-DCWd5aW7.js",
       "_oddboutSession-AZTYk_3P.js",
       "_ArenaArtCatalog-BNI8wRuD.js",
-      "_PublicAssetVersions-Bgg13vmX.js",
-      "_domButton-CJa-DO-B.js",
+      "_PublicAssetVersions-CNCONg9Q.js",
+      "_domButton-ZNaRVcDg.js",
       "_palette-Di6XvMZ5.js",
       "_OddboutAccountAccess-DBAN5MAN.js",
       "_GameMenuState-kTeaJX-I.js",
@@ -1413,7 +1413,7 @@
       "_Locale-Bfnpz3E7.js",
       "_OddboutShop-DHpsGaTu.js",
       "_TownEconomy-vhzacbd1.js",
-      "_oddboutShopServer-BUdkE1QL.js"
+      "_oddboutShopServer-C_DoGPzo.js"
     ],
     "css": [
       "assets/shopCatalogView-hByCr5NP.css"
@@ -1447,20 +1447,20 @@
     "file": "assets/siteBase-tuZHYtkd.css",
     "src": "_siteBase-tuZHYtkd.css"
   },
-  "_siteChrome-B0_VSnky.js": {
-    "file": "assets/siteChrome-B0_VSnky.js",
+  "_siteChrome-mAufMCCR.js": {
+    "file": "assets/siteChrome-mAufMCCR.js",
     "name": "siteChrome",
     "imports": [
-      "_siteGameLaunch-fR_6zd96.js",
+      "_siteGameLaunch-GY4V0TKJ.js",
       "_siteInquiryDialog-6g79G4UJ.js",
       "_siteRoutes-D6klXR3j.js",
-      "_directoryFooter-CvoUvMS1.js",
+      "_directoryFooter-DrT92FIN.js",
       "_directoryFooter-V4aXdKXc.js",
       "_portraitLock-DqDTkBPC.js",
-      "_accountControl-BcP0nCTY.js",
+      "_accountControl-BiM9lBKg.js",
       "_Locale-Bfnpz3E7.js",
       "_chrome-CwS4uzSG.js",
-      "_PublicAssetVersions-Bgg13vmX.js"
+      "_PublicAssetVersions-CNCONg9Q.js"
     ],
     "css": [
       "assets/siteChrome-xXKsYJJ_.css",
@@ -1659,13 +1659,13 @@
     "file": "assets/siteDialog-Cus74mbf.js",
     "name": "siteDialog"
   },
-  "_siteGameLaunch-fR_6zd96.js": {
-    "file": "assets/siteGameLaunch-fR_6zd96.js",
+  "_siteGameLaunch-GY4V0TKJ.js": {
+    "file": "assets/siteGameLaunch-GY4V0TKJ.js",
     "name": "siteGameLaunch",
     "imports": [
       "_bootCopy-DUheN_9n.js",
       "_playerSettingsStorage-DHZ_6M2Q.js",
-      "_PublicAssetVersions-Bgg13vmX.js",
+      "_PublicAssetVersions-CNCONg9Q.js",
       "_siteDialog-Cus74mbf.js"
     ],
     "css": [
@@ -1712,11 +1712,11 @@
     "file": "assets/spec-CABr0Tau.js",
     "name": "spec"
   },
-  "_standaloneDirectory-DRXlRWvz.js": {
-    "file": "assets/standaloneDirectory-DRXlRWvz.js",
+  "_standaloneDirectory-Q4BqCAX4.js": {
+    "file": "assets/standaloneDirectory-Q4BqCAX4.js",
     "name": "standaloneDirectory",
     "imports": [
-      "_directoryFooter-CvoUvMS1.js",
+      "_directoryFooter-DrT92FIN.js",
       "_directoryFooter-V4aXdKXc.js",
       "_Locale-Bfnpz3E7.js"
     ]
@@ -1772,14 +1772,14 @@
     ]
   },
   "about.html": {
-    "file": "assets/about-9BdPYcjj.js",
+    "file": "assets/about-CFO9iMW-.js",
     "name": "about",
     "src": "about.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-P2Xu9kJm.js",
       "__oddbout-analytics-DvL-u2HJ.js",
-      "_infoPage-CKr1PIJ8.js"
+      "_infoPage-D8VdKu9R.js"
     ],
     "css": [
       "assets/info-42Wm8ycO.css",
@@ -1971,7 +1971,7 @@
     ]
   },
   "account.html": {
-    "file": "assets/account-B0-6-QSl.js",
+    "file": "assets/account-BJ3hLqKR.js",
     "name": "account",
     "src": "account.html",
     "isEntry": true,
@@ -1981,8 +1981,8 @@
       "_chrome-CwS4uzSG.js",
       "_localePreference-wxwOuOcQ.js",
       "_oddboutSession-AZTYk_3P.js",
-      "_siteChrome-B0_VSnky.js",
-      "_accountControl-BcP0nCTY.js",
+      "_siteChrome-mAufMCCR.js",
+      "_accountControl-BiM9lBKg.js",
       "_siteDialog-Cus74mbf.js",
       "_signInDialog-DtkyGOhF.js"
     ],
@@ -2000,14 +2000,14 @@
     ]
   },
   "admin/index.html": {
-    "file": "assets/admin/index-Bq2qc3NM.js",
+    "file": "assets/admin/index-YiobwxOc.js",
     "name": "admin/index",
     "src": "admin/index.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-P2Xu9kJm.js",
       "_signInDialog-DtkyGOhF.js",
-      "_fighterCreator-Cm0C_22I.js",
+      "_fighterCreator-CSUlyyuI.js",
       "_FighterIdentity-DdDdHx1C.js",
       "_FighterAvailability-UBdjFBGr.js",
       "_officialFighterVisibility-CinkUyVI.js",
@@ -2015,10 +2015,10 @@
       "_OddboutMail-DSr34EZS.js",
       "_OddboutShop-DHpsGaTu.js",
       "_oddboutSession-AZTYk_3P.js",
-      "_arenaClubTourServer-BP1FQPTj.js",
-      "_oddboutShopServer-BUdkE1QL.js",
+      "_arenaClubTourServer-BpIujAmL.js",
+      "_oddboutShopServer-C_DoGPzo.js",
       "_siteInquiries-DT5PY8T5.js",
-      "_standaloneDirectory-DRXlRWvz.js"
+      "_standaloneDirectory-Q4BqCAX4.js"
     ],
     "css": [
       "assets/index-GcxycqEC.css",
@@ -2219,44 +2219,44 @@
     "src": "assets/art-archive/pudding-gold-polar-20261122/pudding-gold-polar-cover.webp"
   },
   "bet-host.html": {
-    "file": "assets/betHost-s-te-aMH.js",
+    "file": "assets/betHost-qAOpiqvZ.js",
     "name": "betHost",
     "src": "bet-host.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-P2Xu9kJm.js",
       "__oddbout-analytics-DvL-u2HJ.js",
-      "_boothApi-C8R8PbM6.js",
+      "_boothApi-DIlXH12u.js",
       "_TwitchArenaBout-B6Di9ArK.js",
       "_fighterApiBase-CeB_1v89.js",
       "_twitchAuth-D_EF5MKR.js",
       "_twitchChat-Cje7ryvR.js",
-      "_PublicAssetVersions-Bgg13vmX.js"
+      "_PublicAssetVersions-CNCONg9Q.js"
     ],
     "css": [
       "assets/betHost-BsnGyhUF.css"
     ]
   },
   "bet.html": {
-    "file": "assets/bet-C25LlpUa.js",
+    "file": "assets/bet-CFNfSJoE.js",
     "name": "bet",
     "src": "bet.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-P2Xu9kJm.js",
       "__oddbout-analytics-DvL-u2HJ.js",
-      "_boothApi-C8R8PbM6.js",
+      "_boothApi-DIlXH12u.js",
       "_fighterApiBase-CeB_1v89.js",
       "_twitchAuth-D_EF5MKR.js",
-      "_PublicAssetVersions-Bgg13vmX.js",
-      "_standaloneDirectory-DRXlRWvz.js"
+      "_PublicAssetVersions-CNCONg9Q.js",
+      "_standaloneDirectory-Q4BqCAX4.js"
     ],
     "css": [
       "assets/bet-8h4ZU3MM.css"
     ]
   },
   "broadcast.html": {
-    "file": "assets/broadcast-Bxw6-2Bm.js",
+    "file": "assets/broadcast-BaEZbV5D.js",
     "name": "broadcast",
     "src": "broadcast.html",
     "isEntry": true,
@@ -2267,14 +2267,14 @@
       "_FighterAvailability-UBdjFBGr.js",
       "_TwitchArenaBout-B6Di9ArK.js",
       "_FighterIdentity-DdDdHx1C.js",
-      "_PublicAssetVersions-Bgg13vmX.js"
+      "_PublicAssetVersions-CNCONg9Q.js"
     ],
     "css": [
       "assets/broadcast-L6INlH7P.css"
     ]
   },
   "contact.html": {
-    "file": "assets/contact-Dp-FBAXk.js",
+    "file": "assets/contact-BmTmilcp.js",
     "name": "contact",
     "src": "contact.html",
     "isEntry": true,
@@ -2282,7 +2282,7 @@
       "_modulepreload-polyfill-P2Xu9kJm.js",
       "_localePreference-wxwOuOcQ.js",
       "_directoryFooter-V4aXdKXc.js",
-      "_directoryFooter-CvoUvMS1.js",
+      "_directoryFooter-DrT92FIN.js",
       "_preload-helper-DclECHGd.js",
       "__oddbout-analytics-DvL-u2HJ.js"
     ],
@@ -2494,7 +2494,7 @@
     ]
   },
   "creator.html": {
-    "file": "assets/creator-C4QPinkP.js",
+    "file": "assets/creator-BElriH4v.js",
     "name": "creator",
     "src": "creator.html",
     "isEntry": true,
@@ -2502,28 +2502,28 @@
       "_modulepreload-polyfill-P2Xu9kJm.js",
       "__oddbout-analytics-DvL-u2HJ.js",
       "__oddbout-milestones-CTI00lJ4.js",
-      "_fighterProfile-CtkW-lZs.js",
-      "_siteChrome-B0_VSnky.js",
+      "_fighterProfile-CuvF-94s.js",
+      "_siteChrome-mAufMCCR.js",
       "_siteRoutes-D6klXR3j.js",
       "_siteLinks-BwB6aX6v.js",
       "_Locale-Bfnpz3E7.js",
       "_OddboutCommunity-CLwW4doX.js",
       "_ArenaArtCatalog-BNI8wRuD.js",
       "_fighterApiBase-CeB_1v89.js",
-      "_fighterCreator-Cm0C_22I.js",
+      "_fighterCreator-CSUlyyuI.js",
       "_oddboutSession-AZTYk_3P.js",
       "_storageKeys-DxLZhK9g.js",
-      "_registeredFighters-CGK0H-vi.js",
-      "_packageChecker-DMPw-sL5.js",
+      "_registeredFighters-dUF2vy8s.js",
+      "_packageChecker-C8IaMu7G.js",
       "_i18n-D5-Dy5I7.js",
       "_UtcTime-BFPbMiHs.js",
       "_creatorPageStorage-DfPMShOF.js",
       "_siteDialog-Cus74mbf.js",
       "_FighterSheetData-D4GMmRNC.js",
-      "_agentsPage-2vD7jTYQ.js",
+      "_agentsPage-DkQFxPB5.js",
       "_agentLogos-1_vCJn0w.js",
       "_chrome-CwS4uzSG.js",
-      "_PublicAssetVersions-Bgg13vmX.js",
+      "_PublicAssetVersions-CNCONg9Q.js",
       "_localePreference-wxwOuOcQ.js",
       "_fighterLines-BqpSV2Ld.js",
       "_spec-CABr0Tau.js",
@@ -2538,15 +2538,15 @@
     ]
   },
   "credits.html": {
-    "file": "assets/credits-_5Y_0PDO.js",
+    "file": "assets/credits-D7XWjHnh.js",
     "name": "credits",
     "src": "credits.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-P2Xu9kJm.js",
       "__oddbout-analytics-DvL-u2HJ.js",
-      "_siteChrome-B0_VSnky.js",
-      "_header-BMK7Rvbr.js",
+      "_siteChrome-mAufMCCR.js",
+      "_header-D06Bng5-.js",
       "_leagueContent-BlMowyth.js",
       "_localePreference-wxwOuOcQ.js",
       "_Locale-Bfnpz3E7.js",
@@ -2756,14 +2756,14 @@
     ]
   },
   "fight-club/docs/index.html": {
-    "file": "assets/fight-club/docs/index-DyxbgxnI.js",
+    "file": "assets/fight-club/docs/index-B74YK4eo.js",
     "name": "fight-club/docs/index",
     "src": "fight-club/docs/index.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-P2Xu9kJm.js",
       "__oddbout-analytics-DvL-u2HJ.js",
-      "_infoPage-CKr1PIJ8.js",
+      "_infoPage-D8VdKu9R.js",
       "_pageAnchors-B6qhnSUi.js",
       "_spec-CABr0Tau.js",
       "_Locale-Bfnpz3E7.js",
@@ -2782,27 +2782,27 @@
     ]
   },
   "fight-club/fighters/index.html": {
-    "file": "assets/fight-club/fighters/index-C4-pU9yM.js",
+    "file": "assets/fight-club/fighters/index-BE9DrNIc.js",
     "name": "fight-club/fighters/index",
     "src": "fight-club/fighters/index.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-P2Xu9kJm.js",
       "__oddbout-analytics-DvL-u2HJ.js",
-      "_siteChrome-B0_VSnky.js",
+      "_siteChrome-mAufMCCR.js",
       "_pageAnchors-B6qhnSUi.js",
-      "_officialImages-B7eGJ_9L.js",
+      "_officialImages-3FvoFE0K.js",
       "_fighterApiBase-CeB_1v89.js",
       "_siteLinks-BwB6aX6v.js",
       "_localePreference-wxwOuOcQ.js",
       "_leagueContent-BlMowyth.js",
-      "_oddboutValue-DYDO9ECj.js",
-      "_FighterRelations-ByDP28Ck.js",
+      "_oddboutValue-RdVORilZ.js",
+      "_FighterRelations-Gx6vjdWG.js",
       "_FightStatusArtCatalog-D17-OYUO.js",
-      "_fighterProfile-CtkW-lZs.js",
+      "_fighterProfile-CuvF-94s.js",
       "_creatorPageStorage-DfPMShOF.js",
       "_Locale-Bfnpz3E7.js",
-      "_registeredFighters-CGK0H-vi.js",
+      "_registeredFighters-dUF2vy8s.js",
       "_chrome-CwS4uzSG.js"
     ],
     "css": [
@@ -2997,26 +2997,26 @@
     ]
   },
   "fight-club/rankings/index.html": {
-    "file": "assets/fight-club-rankings-DI8Gu4gr.js",
+    "file": "assets/fight-club-rankings-pyd7lEbD.js",
     "name": "fight-club-rankings",
     "src": "fight-club/rankings/index.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-P2Xu9kJm.js",
-      "_siteChrome-B0_VSnky.js",
+      "_siteChrome-mAufMCCR.js",
       "_pageAnchors-B6qhnSUi.js",
       "_BigNumber-C-T4zIRX.js",
       "_oddboutSession-AZTYk_3P.js",
       "_fighterApiBase-CeB_1v89.js",
       "_i18n-D5-Dy5I7.js",
-      "_registeredFighters-CGK0H-vi.js",
-      "_fighterFace-DoL45D02.js",
+      "_registeredFighters-dUF2vy8s.js",
+      "_fighterFace-BC8eqVcX.js",
       "_siteLinks-BwB6aX6v.js",
-      "_fighterProfile-CtkW-lZs.js",
+      "_fighterProfile-CuvF-94s.js",
       "_chrome-CwS4uzSG.js",
-      "_rankedDuels-BtvHZCf1.js",
-      "_arenaRankings-DzwH3xfZ.js",
-      "_fighterCreator-Cm0C_22I.js",
+      "_rankedDuels-Dtn72buo.js",
+      "_arenaRankings-DpGTUMlX.js",
+      "_fighterCreator-CSUlyyuI.js",
       "_localePreference-wxwOuOcQ.js",
       "_siteRoutes-D6klXR3j.js",
       "__oddbout-analytics-DvL-u2HJ.js"
@@ -3026,7 +3026,7 @@
     ]
   },
   "fight-club/world/index.html": {
-    "file": "assets/fight-club/world/index-Be69UJJa.js",
+    "file": "assets/fight-club/world/index-CIDkmtVr.js",
     "name": "fight-club/world/index",
     "src": "fight-club/world/index.html",
     "isEntry": true,
@@ -3036,16 +3036,16 @@
       "_worldCommunityLocale-CWltLkMQ.js",
       "_worldText-CM0S5_Ag.js",
       "_UtcTime-BFPbMiHs.js",
-      "_fighterProfile-CtkW-lZs.js",
-      "_siteChrome-B0_VSnky.js",
+      "_fighterProfile-CuvF-94s.js",
+      "_siteChrome-mAufMCCR.js",
       "_pageAnchors-B6qhnSUi.js",
       "_oddboutSession-AZTYk_3P.js",
       "_fighterApiBase-CeB_1v89.js",
       "_Locale-Bfnpz3E7.js",
-      "_fighterCreator-Cm0C_22I.js",
-      "_registeredFighters-CGK0H-vi.js",
-      "_arenaRankings-DzwH3xfZ.js",
-      "_PublicAssetVersions-Bgg13vmX.js",
+      "_fighterCreator-CSUlyyuI.js",
+      "_registeredFighters-dUF2vy8s.js",
+      "_arenaRankings-DpGTUMlX.js",
+      "_PublicAssetVersions-CNCONg9Q.js",
       "_siteDialog-Cus74mbf.js",
       "_chrome-CwS4uzSG.js",
       "_preload-helper-DclECHGd.js"
@@ -3058,7 +3058,7 @@
     ]
   },
   "fighter.html": {
-    "file": "assets/fighter-ByVyQFmv.js",
+    "file": "assets/fighter-C81vIAy1.js",
     "name": "fighter",
     "src": "fighter.html",
     "isEntry": true,
@@ -3068,53 +3068,53 @@
       "__oddbout-analytics-DvL-u2HJ.js",
       "_officialFighterVisibility-CinkUyVI.js",
       "_GameMenuState-kTeaJX-I.js",
-      "_UiFeedback-BdHeBVIK.js",
+      "_UiFeedback-CMHCvzwf.js",
       "_RuntimeOptions-DQGJyB9J.js",
-      "_domButton-CJa-DO-B.js",
-      "_ArenaFacePaint-CG8ALCqV.js",
+      "_domButton-ZNaRVcDg.js",
+      "_ArenaFacePaint-DPF7F4oe.js",
       "_TwitchArenaBout-B6Di9ArK.js",
-      "_accountControl-BcP0nCTY.js",
-      "_FighterRelations-ByDP28Ck.js",
+      "_accountControl-BiM9lBKg.js",
+      "_FighterRelations-Gx6vjdWG.js",
       "_FightStatusArtCatalog-D17-OYUO.js",
       "_Locale-Bfnpz3E7.js",
-      "_OddboutFriendsAccess-Dk8vPBCE.js",
+      "_OddboutFriendsAccess-D3I0zNqM.js",
       "_BigNumber-C-T4zIRX.js",
       "_CityTournamentBouts-CrLIrotB.js",
       "_oddboutSession-AZTYk_3P.js",
       "_localePreference-wxwOuOcQ.js",
-      "_arenaRankings-DzwH3xfZ.js",
+      "_arenaRankings-DpGTUMlX.js",
       "_playerSettingsStorage-DHZ_6M2Q.js",
-      "_GameBoot-C2m03NRo.js",
+      "_GameBoot-DOdef-c_.js",
       "_chrome-CwS4uzSG.js",
       "_ArenaArtCatalog-BNI8wRuD.js",
       "_ArenaClubStageBout-bkyj34v6.js",
-      "_gameMenuParts-ORDtys6S.js",
+      "_gameMenuParts-DCWd5aW7.js",
       "_palette-Di6XvMZ5.js",
       "_OddboutMail-DSr34EZS.js",
       "_siteRoutes-D6klXR3j.js",
-      "_PublicAssetVersions-Bgg13vmX.js",
-      "_shopCatalogView-BZ61hGkA.js",
+      "_PublicAssetVersions-CNCONg9Q.js",
+      "_shopCatalogView-CNQv7o83.js",
       "_RelayTime-DR4KaS-c.js",
       "_OddboutAccountAccess-DBAN5MAN.js",
-      "_arenaClubTourServer-BP1FQPTj.js",
+      "_arenaClubTourServer-BpIujAmL.js",
       "_phaser-BM08wt2z.js",
-      "_BootPresentation-CPAn4bHo.js",
-      "_ArenaScrollList-CYyIkI4K.js",
+      "_BootPresentation-BvsQb4ZL.js",
+      "_ArenaScrollList-DLhOjO7k.js",
       "_ArenaRoster-rKWKkU00.js",
       "_FighterAvailability-UBdjFBGr.js",
       "_RegisteredAirCombo-D3Ue6rfe.js",
       "_FighterIdentity-DdDdHx1C.js",
-      "_ArenaPlayAccess-yYuc7YLS.js",
+      "_ArenaPlayAccess-CVR3pJ4P.js",
       "_ArtFallback-tLoj9ZTk.js",
-      "_PhaserTextureResidency-CkfYop8-.js",
-      "_ArenaGoldDropView-HyweynBL.js",
+      "_PhaserTextureResidency-BLA-cJ72.js",
+      "_ArenaGoldDropView-DbQfXlFZ.js",
       "_geom-CZcb7j6G.js",
-      "_ArenaBracketPlate-D9ivb2zA.js",
-      "_oddboutShopServer-BUdkE1QL.js",
+      "_ArenaBracketPlate-DjpOcNKl.js",
+      "_oddboutShopServer-C_DoGPzo.js",
       "_CityTournamentRules-BD7enIsb.js",
       "_CareerRules-DIncADic.js",
       "_ClubRelations-BnEDRhHZ.js",
-      "_rankedDuels-BtvHZCf1.js",
+      "_rankedDuels-Dtn72buo.js",
       "_UtcTime-BFPbMiHs.js",
       "_portraitLock-DqDTkBPC.js",
       "_preload-helper-DclECHGd.js"
@@ -3328,7 +3328,7 @@
     "src": "games/forge/intro.html"
   },
   "games/islands/intro.html": {
-    "file": "assets/islands-intro-DJE8yjen.js",
+    "file": "assets/islands-intro-DOrfGs6s.js",
     "name": "islands-intro",
     "src": "games/islands/intro.html",
     "isEntry": true,
@@ -3336,7 +3336,7 @@
       "_modulepreload-polyfill-P2Xu9kJm.js",
       "_game-intro-C_Dl2iup.js",
       "__oddbout-analytics-DvL-u2HJ.js",
-      "_standaloneDirectory-DRXlRWvz.js"
+      "_standaloneDirectory-Q4BqCAX4.js"
     ],
     "css": [
       "assets/islands-intro-ynD9Uuow.css"
@@ -3413,14 +3413,14 @@
     "src": "games/pudding/intro.html"
   },
   "league.html": {
-    "file": "assets/league-DPDONFa8.js",
+    "file": "assets/league-DpHk5tfF.js",
     "name": "league",
     "src": "league.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-P2Xu9kJm.js",
       "__oddbout-analytics-DvL-u2HJ.js",
-      "_siteGameLaunch-fR_6zd96.js",
+      "_siteGameLaunch-GY4V0TKJ.js",
       "_preload-helper-DclECHGd.js"
     ],
     "dynamicImports": [
@@ -3617,13 +3617,13 @@
     ]
   },
   "privacy.html": {
-    "file": "assets/privacy-CL8GtUHe.js",
+    "file": "assets/privacy-DdGmtmXE.js",
     "name": "privacy",
     "src": "privacy.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-P2Xu9kJm.js",
-      "_legalPage-DhKpUv2q.js",
+      "_legalPage-lH3w1HRL.js",
       "__oddbout-analytics-DvL-u2HJ.js",
       "_oddboutSession-AZTYk_3P.js",
       "_signInDialog-DtkyGOhF.js",
@@ -3649,7 +3649,7 @@
     ]
   },
   "shop.html": {
-    "file": "assets/shop-DnC32J4C.js",
+    "file": "assets/shop-f1_VzYy7.js",
     "name": "shop",
     "src": "shop.html",
     "isEntry": true,
@@ -3658,9 +3658,9 @@
       "__oddbout-analytics-DvL-u2HJ.js",
       "_chrome-CwS4uzSG.js",
       "_localePreference-wxwOuOcQ.js",
-      "_gameMenuParts-ORDtys6S.js",
-      "_shopCatalogView-BZ61hGkA.js",
-      "_siteChrome-B0_VSnky.js",
+      "_gameMenuParts-DCWd5aW7.js",
+      "_shopCatalogView-CNQv7o83.js",
+      "_siteChrome-mAufMCCR.js",
       "_Locale-Bfnpz3E7.js",
       "_oddboutSession-AZTYk_3P.js",
       "_oddboutEdgeFetch-CgIxi4Ul.js",
@@ -4101,14 +4101,14 @@
     "isDynamicEntry": true
   },
   "src/creator/accountAgents.ts": {
-    "file": "assets/accountAgents-pybU0FKn.js",
+    "file": "assets/accountAgents-B4Ulj5hB.js",
     "name": "accountAgents",
     "src": "src/creator/accountAgents.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_fighterCreator-Cm0C_22I.js",
+      "_fighterCreator-CSUlyyuI.js",
       "_oddboutSession-AZTYk_3P.js",
-      "_agentsPage-2vD7jTYQ.js"
+      "_agentsPage-DkQFxPB5.js"
     ]
   },
   "src/creator/assets/gaegu/Gaegu-Bold.support.woff2": {
@@ -4852,15 +4852,15 @@
     "src": "src/creator/assets/pretendard/Pretendard-Regular.subset.91.woff2"
   },
   "src/creator/league.ts": {
-    "file": "assets/league-CBsJdr9k.js",
+    "file": "assets/league-BtwCh9_I.js",
     "name": "league",
     "src": "src/creator/league.ts",
     "isDynamicEntry": true,
     "imports": [
       "_oddboutSession-AZTYk_3P.js",
       "_directoryFooter-V4aXdKXc.js",
-      "_siteChrome-B0_VSnky.js",
-      "_officialImages-B7eGJ_9L.js",
+      "_siteChrome-mAufMCCR.js",
+      "_officialImages-3FvoFE0K.js",
       "_fighterApiBase-CeB_1v89.js",
       "_FighterAvailability-UBdjFBGr.js",
       "_siteLinks-BwB6aX6v.js",
@@ -4868,9 +4868,9 @@
       "_localeLoader-iMHQKnrl.js",
       "_leagueContent-BlMowyth.js",
       "_assetHost-JIiKPDa2.js",
-      "_fighterFace-DoL45D02.js",
-      "_fighterProfile-CtkW-lZs.js",
-      "_registeredFighters-CGK0H-vi.js",
+      "_fighterFace-BC8eqVcX.js",
+      "_fighterProfile-CuvF-94s.js",
+      "_registeredFighters-dUF2vy8s.js",
       "_Locale-Bfnpz3E7.js"
     ]
   },
@@ -4911,12 +4911,12 @@
     ]
   },
   "src/creator/packageChecker.ts": {
-    "file": "assets/packageChecker-DR7THc7q.js",
+    "file": "assets/packageChecker-BUAIXRVm.js",
     "name": "packageChecker",
     "src": "src/creator/packageChecker.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_packageChecker-DMPw-sL5.js"
+      "_packageChecker-C8IaMu7G.js"
     ]
   },
   "src/creator/portal/art/fighter.webp": {
@@ -5216,12 +5216,12 @@
     "src": "src/creator/portal/art/wallcarve.webp"
   },
   "src/creator/portal/header.ts": {
-    "file": "assets/header-CJE3SFcB.js",
+    "file": "assets/header-CD3CVfJx.js",
     "name": "header",
     "src": "src/creator/portal/header.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_header-BMK7Rvbr.js"
+      "_header-D06Bng5-.js"
     ]
   },
   "src/creator/siteInquiryDialog.ts": {
@@ -5234,7 +5234,7 @@
     ]
   },
   "src/creator/worldLore.ts": {
-    "file": "assets/worldLore-CKejwjpk.js",
+    "file": "assets/worldLore-B-pMcVp-.js",
     "name": "worldLore",
     "src": "src/creator/worldLore.ts",
     "isDynamicEntry": true,
@@ -5245,7 +5245,7 @@
       "_worldCommunityLocale-CWltLkMQ.js",
       "_worldText-CM0S5_Ag.js",
       "_siteDialog-Cus74mbf.js",
-      "_PublicAssetVersions-Bgg13vmX.js"
+      "_PublicAssetVersions-CNCONg9Q.js"
     ],
     "dynamicImports": [
       "src/app/i18n/namespaces/worldLore/en.ts",
@@ -5272,26 +5272,26 @@
     ]
   },
   "src/render/art/RegisteredArenaFighters.ts": {
-    "file": "assets/RegisteredArenaFighters-fWGy8gH8.js",
+    "file": "assets/RegisteredArenaFighters-Ds4nL5C-.js",
     "name": "RegisteredArenaFighters",
     "src": "src/render/art/RegisteredArenaFighters.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_RegisteredArenaFighters-Dn4Fz0S7.js"
+      "_RegisteredArenaFighters-BXlSNbxQ.js"
     ]
   },
   "src/render/boot/TwitchArenaBoot.ts": {
-    "file": "assets/TwitchArenaBoot-CRJde4W5.js",
+    "file": "assets/TwitchArenaBoot-BMn2Kxk0.js",
     "name": "TwitchArenaBoot",
     "src": "src/render/boot/TwitchArenaBoot.ts",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BWaJ3C7D.js",
       "_phaser-BM08wt2z.js",
-      "_UiFeedback-BdHeBVIK.js",
+      "_UiFeedback-CMHCvzwf.js",
       "_TwitchArenaBout-B6Di9ArK.js",
-      "_GameBoot-C2m03NRo.js",
-      "_domButton-CJa-DO-B.js",
+      "_GameBoot-DOdef-c_.js",
+      "_domButton-ZNaRVcDg.js",
       "_preload-helper-DclECHGd.js"
     ],
     "dynamicImports": [
@@ -5301,44 +5301,44 @@
     ]
   },
   "src/render/scenes/ArenaClubTourScene.ts": {
-    "file": "assets/ArenaClubTourScene-ChynZY1R.js",
+    "file": "assets/ArenaClubTourScene-BiQ4A-nG.js",
     "name": "ArenaClubTourScene",
     "src": "src/render/scenes/ArenaClubTourScene.ts",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BWaJ3C7D.js",
-      "_domButton-CJa-DO-B.js",
+      "_domButton-ZNaRVcDg.js",
       "_FightStatusArtCatalog-D17-OYUO.js",
       "_phaser-BM08wt2z.js",
-      "_ArenaScrollList-CYyIkI4K.js",
-      "_ArenaFacePaint-CG8ALCqV.js",
+      "_ArenaScrollList-DLhOjO7k.js",
+      "_ArenaFacePaint-DPF7F4oe.js",
       "_GameMenuState-kTeaJX-I.js",
-      "_UiFeedback-BdHeBVIK.js",
+      "_UiFeedback-CMHCvzwf.js",
       "_OddboutMail-DSr34EZS.js",
-      "_ArenaClubAfterMatch--dIE8EyB.js",
+      "_ArenaClubAfterMatch-Cr09xCQF.js",
       "_ArenaClubStageBout-bkyj34v6.js",
       "_RuntimeOptions-DQGJyB9J.js",
       "_ClubRelations-BnEDRhHZ.js",
       "_ArenaArtCatalog-BNI8wRuD.js",
-      "_BootPresentation-CPAn4bHo.js",
+      "_BootPresentation-BvsQb4ZL.js",
       "_palette-Di6XvMZ5.js",
       "_ArtFallback-tLoj9ZTk.js",
-      "_PhaserTextureResidency-CkfYop8-.js",
+      "_PhaserTextureResidency-BLA-cJ72.js",
       "_playerSettingsStorage-DHZ_6M2Q.js",
-      "_OddboutFriendsAccess-Dk8vPBCE.js",
-      "_ArenaPlayAccess-yYuc7YLS.js",
+      "_OddboutFriendsAccess-D3I0zNqM.js",
+      "_ArenaPlayAccess-CVR3pJ4P.js",
       "_OddboutAccountAccess-DBAN5MAN.js",
-      "_gameMenuParts-ORDtys6S.js",
-      "_arenaRankings-DzwH3xfZ.js",
+      "_gameMenuParts-DCWd5aW7.js",
+      "_arenaRankings-DpGTUMlX.js",
       "_oddboutRelayCall-CxfQkl6V.js",
       "_RecordFields-B3LkgVr3.js",
       "_GoldAmount-BMz6EgYV.js",
       "_relayClock-BUujoFDl.js",
       "_TownEconomy-vhzacbd1.js",
       "_storageKeys-DxLZhK9g.js",
-      "_arenaClubTourServer-BP1FQPTj.js",
+      "_arenaClubTourServer-BpIujAmL.js",
       "_oddboutSession-AZTYk_3P.js",
-      "_ArenaCupArt-HZSnVcTN.js",
+      "_ArenaCupArt-DY9KgSMs.js",
       "_RelayTime-DR4KaS-c.js",
       "_TownFlowEconomy-B573TLiS.js",
       "_geom-CZcb7j6G.js",
@@ -5348,16 +5348,16 @@
       "_rng-Dkb5D85Q.js",
       "_CareerRules-DIncADic.js",
       "_CityTournamentBouts-CrLIrotB.js",
-      "_PublicAssetVersions-Bgg13vmX.js",
+      "_PublicAssetVersions-CNCONg9Q.js",
       "_FighterIdentity-DdDdHx1C.js",
       "_FighterSheetData-D4GMmRNC.js",
       "_CityTournamentRules-BD7enIsb.js",
       "_Locale-Bfnpz3E7.js",
-      "_RegisteredArenaFighters-Dn4Fz0S7.js",
-      "_oddboutValue-DYDO9ECj.js",
+      "_RegisteredArenaFighters-BXlSNbxQ.js",
+      "_oddboutValue-RdVORilZ.js",
       "_preload-helper-DclECHGd.js",
-      "_oddboutShopServer-BUdkE1QL.js",
-      "_FighterRelations-ByDP28Ck.js",
+      "_oddboutShopServer-C_DoGPzo.js",
+      "_FighterRelations-Gx6vjdWG.js",
       "_OddboutShop-DHpsGaTu.js",
       "_ShadowFighter-qozKPUYQ.js",
       "_RegisteredAirCombo-D3Ue6rfe.js",
@@ -5372,51 +5372,51 @@
     ]
   },
   "src/render/scenes/ArenaDuelScene.ts": {
-    "file": "assets/ArenaDuelScene-X6KeOybM.js",
+    "file": "assets/ArenaDuelScene-CWR-uKUi.js",
     "name": "ArenaDuelScene",
     "src": "src/render/scenes/ArenaDuelScene.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_ArenaDuelScene-CvhHNoY0.js"
+      "_ArenaDuelScene-nfhVm8ck.js"
     ]
   },
   "src/render/scenes/arena/ArenaCupArt.ts": {
-    "file": "assets/ArenaCupArt-C2dDKDXy.js",
+    "file": "assets/ArenaCupArt-BfheyupD.js",
     "name": "ArenaCupArt",
     "src": "src/render/scenes/arena/ArenaCupArt.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_ArenaCupArt-HZSnVcTN.js"
+      "_ArenaCupArt-DY9KgSMs.js"
     ]
   },
   "src/render/scenes/arena/ArenaModule.ts": {
-    "file": "assets/ArenaModule-DS4ykVnY.js",
+    "file": "assets/ArenaModule-CHhQR5gj.js",
     "name": "ArenaModule",
     "src": "src/render/scenes/arena/ArenaModule.ts",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BWaJ3C7D.js",
-      "_ArenaDuelScene-CvhHNoY0.js",
+      "_ArenaDuelScene-nfhVm8ck.js",
       "_phaser-BM08wt2z.js",
-      "_ArenaScrollList-CYyIkI4K.js",
-      "_arenaRankings-DzwH3xfZ.js",
+      "_ArenaScrollList-DLhOjO7k.js",
+      "_arenaRankings-DpGTUMlX.js",
       "_CityTournamentBouts-CrLIrotB.js",
-      "_ArenaGoldDropView-HyweynBL.js",
-      "_ArenaFacePaint-CG8ALCqV.js",
+      "_ArenaGoldDropView-DbQfXlFZ.js",
+      "_ArenaFacePaint-DPF7F4oe.js",
       "_GameMenuState-kTeaJX-I.js",
-      "_UiFeedback-BdHeBVIK.js",
-      "_domButton-CJa-DO-B.js",
+      "_UiFeedback-CMHCvzwf.js",
+      "_domButton-ZNaRVcDg.js",
       "_RuntimeOptions-DQGJyB9J.js",
       "_ArenaArtCatalog-BNI8wRuD.js",
-      "_ArenaPlayAccess-yYuc7YLS.js",
+      "_ArenaPlayAccess-CVR3pJ4P.js",
       "_RegisteredAirCombo-D3Ue6rfe.js",
       "_CityFighterPacks-Xcy6kua_.js",
-      "_RegisteredArenaFighters-Dn4Fz0S7.js",
+      "_RegisteredArenaFighters-BXlSNbxQ.js",
       "_palette-Di6XvMZ5.js",
-      "_PhaserTextureResidency-CkfYop8-.js",
-      "_ArenaBracketPlate-D9ivb2zA.js",
-      "_ArenaClubAfterMatch--dIE8EyB.js",
-      "_ArenaCupArt-HZSnVcTN.js",
+      "_PhaserTextureResidency-BLA-cJ72.js",
+      "_ArenaBracketPlate-DjpOcNKl.js",
+      "_ArenaClubAfterMatch-Cr09xCQF.js",
+      "_ArenaCupArt-DY9KgSMs.js",
       "_ArenaRoster-rKWKkU00.js"
     ]
   },
@@ -5437,13 +5437,13 @@
     "src": "src/world/oddbout-lore.json"
   },
   "terms.html": {
-    "file": "assets/terms-hPlV0EGg.js",
+    "file": "assets/terms-BUpuMoBz.js",
     "name": "terms",
     "src": "terms.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-P2Xu9kJm.js",
-      "_legalPage-DhKpUv2q.js",
+      "_legalPage-lH3w1HRL.js",
       "__oddbout-analytics-DvL-u2HJ.js"
     ]
   },
@@ -5459,7 +5459,7 @@
     ]
   },
   "twitch.html": {
-    "file": "assets/twitch-KagC12sC.js",
+    "file": "assets/twitch-CaKiozOs.js",
     "name": "twitch",
     "src": "twitch.html",
     "isEntry": true,
@@ -5470,27 +5470,27 @@
       "_FighterAvailability-UBdjFBGr.js",
       "_fighterApiBase-CeB_1v89.js",
       "_FighterIdentity-DdDdHx1C.js",
-      "_registeredFighters-CGK0H-vi.js",
+      "_registeredFighters-dUF2vy8s.js",
       "_TwitchArenaBout-B6Di9ArK.js",
       "_twitchChat-Cje7ryvR.js",
       "_twitchAuth-D_EF5MKR.js",
       "_ArenaArtCatalog-BNI8wRuD.js",
-      "_PublicAssetVersions-Bgg13vmX.js",
-      "_standaloneDirectory-DRXlRWvz.js"
+      "_PublicAssetVersions-CNCONg9Q.js",
+      "_standaloneDirectory-Q4BqCAX4.js"
     ],
     "css": [
       "assets/twitch-hCmNZfpt.css"
     ]
   },
   "updates.html": {
-    "file": "assets/updates-C08pAOEN.js",
+    "file": "assets/updates-BUEPioDy.js",
     "name": "updates",
     "src": "updates.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-P2Xu9kJm.js",
       "_localeLoader-iMHQKnrl.js",
-      "_header-BMK7Rvbr.js"
+      "_header-D06Bng5-.js"
     ],
     "css": [
       "assets/updates-rQrKJYTs.css"
