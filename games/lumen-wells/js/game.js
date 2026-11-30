@@ -971,7 +971,7 @@
   }
 
   function bind() {
-    LWFx.makeTitleMark($("title-mark"));
+    const mark = $("title-mark"); if (mark) LWFx.makeTitleMark(mark);
     LWFx.particles($("fx"));
     buildWells();
     buildPulse();

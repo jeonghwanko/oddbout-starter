@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ion Relay">
+  <rect width="64" height="64" rx="12" fill="#0a1228"/>
+  <g fill="none" stroke="#7adfc4" stroke-opacity=".35" stroke-width=".8">
+    <circle cx="32" cy="33" r="12"/>
+    <circle cx="32" cy="33" r="20"/>
+  </g>
+  <g transform="translate(32,34) rotate(-18)">
+    <path d="M18 0 L-4 -8 L-1 -2 L-11 0 L-1 2 L-4 8 Z" fill="#a1ffe0"/>
+    <path d="M6 0 L-3 -2.4 L-3 2.4 Z" fill="#1a2d52"/>
+    <path d="M5 0 L-1.2 -1.2 L-1.2 1.2 Z" fill="#e9fff7"/>
+  </g>
+  <path d="M10 14 L14 12.5 L12.5 17 Z" fill="#ff5a3a"/>
+</svg>

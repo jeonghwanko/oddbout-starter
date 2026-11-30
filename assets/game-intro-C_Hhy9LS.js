@@ -1,0 +1,1 @@
+var e=new URLSearchParams(location.search).get(`lang`);if(e===`ja`||e===`en`){document.documentElement.lang=e;for(let t of document.querySelectorAll(`[data-en]`))t.textContent=t.dataset[e]??t.textContent;let t=document.querySelector(`h1`),n=t?.querySelector(`img`)?.getAttribute(`alt`)||t?.textContent?.trim()||``;n&&(document.title=n+` · ODDBOUT`)}

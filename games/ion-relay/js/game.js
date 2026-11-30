@@ -204,7 +204,11 @@ $.reset = function() {
 		x: 0,
 		y: 0,
 		level: 0,
-		decay: 0.4
+		decay: 0.72
+	};
+	$.nudgeRumble = function(n) {
+		if (!$.rumble) return;
+		$.rumble.level = Math.max($.rumble.level, n);
 	};	
 
 	$.mouse.down = 0;
@@ -261,7 +265,7 @@ $.renderBackground1 = function() {
   for(let i=0;i<520;i++){
     const bright=i%7===0;
     c.fillStyle=bright?'#c9dff5':(i%3===0?'#7692b2':'#344561');
-    c.globalAlpha=bright?0.9:0.7;
+    c.globalAlpha=bright?0.45:0.28;
     c.fillRect(Math.floor(dots()*w),Math.floor(dots()*h),bright?2:1,bright?2:1);
   }
   c.globalAlpha=1;
@@ -271,13 +275,13 @@ $.artRandom = function(seed) {
 };
 $.renderBackground2 = function() {
   const c=$.ctxbg2,w=$.cbg2._lw,h=$.cbg2._lh;
-  c.strokeStyle='#6f8ab628'; c.lineWidth=1;
+  c.strokeStyle='#6f8ab618'; c.lineWidth=1;
   for(const r of [90,150,210,280,360,450,545]){
     c.beginPath();c.arc(w*.62,h*.42,r,0,$.twopi);c.stroke();
   }
-  c.strokeStyle='#93e5dd18'; c.lineWidth=5;
+  c.strokeStyle='#93e5dd10'; c.lineWidth=3;
   c.beginPath(); c.arc(w*.62,h*.42,236,-0.9,0.55); c.stroke();
-  c.lineWidth=1; c.setLineDash([3,14]); c.strokeStyle='#7c97c228';
+  c.lineWidth=1; c.setLineDash([3,14]); c.strokeStyle='#7c97c216';
   c.beginPath();c.moveTo(w*.62,0); c.lineTo(w*.62,h);
   c.moveTo(0,h*.42);c.lineTo(w,h*.42);c.stroke();c.setLineDash([]);
 };
@@ -285,7 +289,7 @@ $.renderBackground3 = function() {
   const c=$.ctxbg3,w=$.cbg3._lw,h=$.cbg3._lh,dots=$.artRandom(451);
   for(let i=0;i<36;i++){
     const x=Math.floor(dots()*w),y=Math.floor(dots()*h);
-    c.fillStyle=i%5===0?'#ec8da780':'#8ecbdf66';
+    c.fillStyle=i%5===0?'#ec8da740':'#8ecbdf33';
     c.fillRect(x-3,y,7,1); c.fillRect(x,y-3,1,7);
     if(i%5===0){ c.fillStyle='#ec8da730'; c.beginPath(); c.arc(x,y,6,0,Math.PI*2); c.fill(); }
   }
@@ -642,7 +646,7 @@ $.setupStates = function() {
 
 			if( !$.gameoverExplosion ) {
 				$.audio.play( 'death' );
-				$.rumble.level = 25;
+				$.nudgeRumble(32);
 				$.explosions.push( new $.Explosion( {
 					x: $.hero.x + $.util.rand( -10, 10 ),
 					y: $.hero.y + $.util.rand( -10, 10 ),

@@ -54,16 +54,18 @@ $.Powerup.prototype.update = function( i ) {
 		$.particleEmitters.push( new $.ParticleEmitter( {
 			x: this.x + this.width / 2,
 			y: this.y + this.height / 2,
-			count: 15,
+			count: 28,
 			spawnRange: 0,
 			friction: 0.85,
 			minSpeed: 2,
-			maxSpeed: 15,
+			maxSpeed: 18,
 			minDirection: 0,
 			maxDirection: $.twopi,
-			hue: 0,
-			saturation: 0
+			hue: this.hue || 0,
+			saturation: this.saturation || 0
 		} ) );
+		if ($.nudgeRumble) $.nudgeRumble(11);
+		$.announce = { text: (this.title || 'BOOST'), tick: 0, tickMax: 90, hue: this.hue || 160 };
 		$.powerups.splice( i, 1 );
 		$.powerupsCollected++;
 	}

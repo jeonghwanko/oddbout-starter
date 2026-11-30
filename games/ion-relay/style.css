@@ -35,6 +35,9 @@ body[data-state="play"] .arena{cursor:crosshair}
 body[data-state="pause"] .panel,body[data-state="gameover"] .panel{background:radial-gradient(ellipse at 50% 42%,#0a1029b8 0%,#070c1eeb 72%)}
 body[data-state="menu"] .hud{visibility:hidden}
 h1{text-wrap:balance}
+.title-logo{width:min(82vw,20.5rem);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 0 16px #a1ffe066)}
+h1.is-logo{font-size:0;line-height:0;text-shadow:none}
+h1.is-logo::after{display:none}
 h1::after{content:"";display:block;width:min(42%,9.5rem);height:2px;margin:.28em auto 0;background:linear-gradient(90deg,transparent,#a1ffe0,transparent)}
 .panel-inner{max-width:100%;padding:2px}
 .status{display:inline-flex;gap:.55em;align-items:center;color:var(--mint);font-size:clamp(.6rem,1.2vw,.76rem);font-weight:700}

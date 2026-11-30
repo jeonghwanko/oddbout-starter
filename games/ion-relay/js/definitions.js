@@ -11,7 +11,7 @@ $.definitions.enemies = [
 		value: 5,
 		speed: 1.5,
 		life: 1,
-		radius: 15,
+		radius: 21,
 		hue: 180,
 		lockBounds: 1,
 		setup: function() {
@@ -39,7 +39,7 @@ $.definitions.enemies = [
 		value: 10,
 		speed: 1.5,
 		life: 2,
-		radius: 15,
+		radius: 21,
 		hue: 120,
 		lockBounds: 1,
 		setup: function() {
@@ -68,7 +68,7 @@ $.definitions.enemies = [
 		value: 15,
 		speed: 1.5,
 		life: 2,
-		radius: 20,
+		radius: 28,
 		hue: 330,
 		behavior: function() {
 			var speed = this.speed;
@@ -87,7 +87,7 @@ $.definitions.enemies = [
 		value: 20,
 		speed: 0.5,
 		life: 3,
-		radius: 50,
+		radius: 70,
 		hue: 210,
 		canSpawn: 1,
 		behavior: function() {
@@ -131,7 +131,7 @@ $.definitions.enemies = [
 		value: 25,
 		speed: 2,
 		life: 4,
-		radius: 20,
+		radius: 28,
 		hue: 30,
 		lockBounds: 1,
 		setup: function() {
@@ -160,7 +160,7 @@ $.definitions.enemies = [
 		value: 30,
 		speed: 1,
 		life: 3,
-		radius: 20,
+		radius: 28,
 		hue: 0,
 		saturation: 0,
 		lightness: 30,
@@ -181,7 +181,7 @@ $.definitions.enemies = [
 		value: 35,
 		speed: 0.25,
 		life: 8,
-		radius: 80,
+		radius: 112,
 		hue: 150,
 		behavior: function() {
 			var speed = this.speed;
@@ -200,7 +200,7 @@ $.definitions.enemies = [
 		value: 40,
 		speed: 2.5,
 		life: 1,
-		radius: 15,
+		radius: 21,
 		hue: 300,
 		behavior: function() {
 			var speed = this.speed;
@@ -221,7 +221,7 @@ $.definitions.enemies = [
 		speed: 1.5,
 		growth: 0.1,
 		life: 6,
-		radius: 20,
+		radius: 28,
 		hue: 0,
 		saturation: 0,
 		lightness: 100,
@@ -258,7 +258,7 @@ $.definitions.enemies = [
 		speed: 0.5,
 		angleSpeed: 0.015,
 		life: 2,
-		radius: 20,
+		radius: 28,
 		hue: 60,
 		setup: function() {
 			var dx = this.x - $.hero.x,
@@ -288,7 +288,7 @@ $.definitions.enemies = [
 		value: 55,
 		speed: 1,
 		life: 3,
-		radius: 45,
+		radius: 63,
 		hue: 0,
 		canSpawn: 1,
 		spawnTick: 0,
@@ -328,7 +328,7 @@ $.definitions.enemies = [
 		value: 60,
 		speed: 1.5,
 		life: 10,
-		radius: 30,
+		radius: 42,
 		hue: 90,		
 		setup: function(){
 			this.xTarget = $.util.rand( 50, $.ww - 50 );
@@ -355,7 +355,7 @@ $.definitions.enemies = [
 		value: 65,
 		speed: 6,
 		life: 1,
-		radius: 5,
+		radius: 7,
 		hue: 0,
 		lockBounds: 1,
 		setup: function() {

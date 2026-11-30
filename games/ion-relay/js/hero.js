@@ -10,7 +10,7 @@ $.Hero = function() {
 	this.vmax = 6;
 	this.direction = 0;
 	this.accel = 0.5;
-	this.radius = 10;
+	this.radius = 14;
 	this.life = 1;
 	this.takingDamage = 0;
 	this.fillStyle = '#a1ffe0';
@@ -104,7 +104,7 @@ $.Hero.prototype.update = function() {
 				}
 
 				this.weapon.fireRateTick = this.weapon.fireRateTick - this.weapon.fireRate;
-				this.weapon.fireFlag = 6;
+				this.weapon.fireFlag = 10;
 
 				if( this.weapon.count > 1 ) {
 					var spreadStart = -this.weapon.spread / 2;
@@ -116,6 +116,13 @@ $.Hero.prototype.update = function() {
 
 				var gunX = this.x + Math.cos( this.direction ) * ( this.radius + this.weapon.bullet.size );
 				var gunY = this.y + Math.sin( this.direction ) * ( this.radius + this.weapon.bullet.size );
+				if ($.nudgeRumble) $.nudgeRumble(4);
+				$.muzzle = { x: gunX, y: gunY, tick: 8, dir: this.direction };
+				$.particleEmitters.push( new $.ParticleEmitter( {
+					x: gunX, y: gunY, count: 4, spawnRange: 2, friction: 0.78,
+					minSpeed: 3, maxSpeed: 9, minDirection: this.direction - 0.4, maxDirection: this.direction + 0.4,
+					hue: 160, saturation: 80
+				} ) );
 
 				for( var i = 0; i < this.weapon.count; i++ ) {
 					$.bulletsFired++;
@@ -153,7 +160,7 @@ $.Hero.prototype.update = function() {
 				$.particleEmitters.push( new $.ParticleEmitter( {
 					x: this.x,
 					y: this.y,
-					count: 2,
+					count: 6,
 					spawnRange: 0,
 					friction: 0.85,
 					minSpeed: 2,
@@ -165,7 +172,7 @@ $.Hero.prototype.update = function() {
 				} ) );
 				this.takingDamage = 1;
 				this.life -= 0.0075;
-				$.rumble.level = 3;
+				if ($.nudgeRumble) $.nudgeRumble(9);
 				if( Math.floor( $.tick ) % 5 == 0 ){
 					$.audio.play( 'takingDamage' );
 				}

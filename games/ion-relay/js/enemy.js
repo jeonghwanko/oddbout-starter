@@ -75,7 +75,11 @@ $.Enemy.prototype.receiveDamage = function( i, val ) {
 		$.audio.play( 'hit' );		
 	}
 	this.life -= val;
-	this.hitFlag = 10;
+	this.hitFlag = 12;
+		if (this.inView) {
+			$.particleEmitters.push( new $.ParticleEmitter( { x: this.x, y: this.y, count: 5, spawnRange: this.radius * 0.3, friction: 0.8, minSpeed: 3, maxSpeed: 11, minDirection: 0, maxDirection: $.twopi, hue: this.hue, saturation: 100 } ) );
+			if ($.nudgeRumble) $.nudgeRumble(5);
+		}
 	if( this.life <= 0 ) {
 		if( this.inView ) {						
 			$.explosions.push( new $.Explosion( {
@@ -106,7 +110,7 @@ $.Enemy.prototype.receiveDamage = function( i, val ) {
 				saturation: this.saturation,
 				lightness: 60
 			} ) );			
-			$.rumble.level = 6;
+			if ($.nudgeRumble) $.nudgeRumble(14);
 		}
 		this.death();
 		$.spawnPowerup( this.x, this.y );

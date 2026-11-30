@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lumen Wells">
+  <rect width="64" height="64" rx="14" fill="#0b1020"/>
+  <path d="M30 6h4l4 34h-12Z" fill="#f0c35a" opacity=".55"/>
+  <path d="M32 4l1.8 4.6L38 10l-4.2 1.4L32 16l-1.8-4.6L26 10l4.2-1.4Z" fill="#fff6c8"/>
+  <ellipse cx="32" cy="42" rx="14" ry="5" fill="#1a1630" stroke="#f0c35a" stroke-width="1.6"/>
+  <ellipse cx="32" cy="42" rx="8" ry="2.6" fill="#f0c35a"/>
+  <path d="M18 42v6c0 6 6 10 14 10s14-4 14-10v-6" fill="none" stroke="#f0c35a" stroke-width="1.6"/>
+</svg>

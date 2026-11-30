@@ -124,7 +124,7 @@
         'wrap','move','aim','panel','status','prompt','summary','primary','secondary','pause',
         'sound','health','progress','wave','score','best','boosts','lifetime','save-status'
       ].map(id=>[id,el(id)]));
-      refs.inner=el('wrap-inner');refs.title=el('panel-title');
+      refs.inner=el('wrap-inner');refs.title=el('panel-title');refs.logo=el('panel-logo');
       new ResizeObserver(resize).observe(refs.wrap);
       addEventListener('orientationchange',()=>setTimeout(resize,60));
       if(window.visualViewport){
@@ -255,7 +255,14 @@
         panelState=registered[state];
         refs.status.hidden=!panelState[0];
         if(panelState[0])refs.status.lastChild.nodeValue=' '+panelState[0];
-        refs.title.textContent=panelState[1];refs.prompt.textContent=panelState[2];
+        if(state==='menu'){
+          refs.title.classList.add('is-logo');
+          refs.title.replaceChildren(refs.logo);
+        }else{
+          refs.title.classList.remove('is-logo');
+          refs.title.textContent=panelState[1];
+        }
+        refs.prompt.textContent=panelState[2];
         refs.prompt.hidden=!panelState[2];
         refs.primary.textContent=panelState[3];refs.primary.disabled=false;
         refs.secondary.hidden=state==='menu';

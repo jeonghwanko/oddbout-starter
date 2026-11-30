@@ -146,17 +146,16 @@ button:focus-visible {
   margin: 0;
 }
 .wordmark {
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 700;
-  font-size: clamp(2.6rem, 10vw, 3.6rem);
-  letter-spacing: -0.03em;
   margin: 0.15rem 0 0.2rem;
-  line-height: 0.95;
-  background: linear-gradient(180deg, #fff8ea 0%, #f0c35a 55%, #c9a0ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: none;
+  font-size: 0;
+  line-height: 0;
+}
+.title-logo {
+  width: min(86vw, 22rem);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 0 22px rgba(240, 195, 90, 0.35));
 }
 .tagline {
   color: var(--mute);
@@ -208,19 +207,13 @@ button:focus-visible {
 .brand-mini {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--ivory);
-  opacity: 0.88;
+  min-width: 0;
 }
-.brand-glyph {
-  width: 1.05rem;
-  height: 1.05rem;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff6c8, #f0c35a 45%, #5b3a12);
-  box-shadow: 0 0 10px rgba(240, 195, 90, 0.7);
+.brand-logo {
+  height: 1.85rem;
+  width: auto;
+  max-width: 11.5rem;
+  display: block;
 }
 .hud-tools { display: flex; gap: 0.2rem; }
 .icon-btn {
