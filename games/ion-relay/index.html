@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="index, follow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Ion Relay | ODDBOUT Arcade</title>
+  <meta name="description" content="Dodge drone swarms, grab power-ups, and keep the signal alive. Ion Relay is a free twin-stick arena shooter for desktop and mobile.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ODDBOUT Arcade">
+  <meta property="og:title" content="Ion Relay | ODDBOUT Arcade">
+  <meta property="og:description" content="Keep the signal alive in a free twin-stick arena shooter. Play with mouse and keys or two thumbs.">
+  <link rel="canonical" href="https://oddbout.com/games/ion-relay/">
+  <meta property="og:url" content="https://oddbout.com/games/ion-relay/">
+  <meta property="og:image" content="https://oddbout.com/games/ion-relay/media/ion-relay-cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ion Relay: a mint-colored spacecraft crosses a deep blue radar field pursued by coral-colored drones.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://oddbout.com/games/ion-relay/media/ion-relay-cover.webp">
+  <link rel="icon" href="./media/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>ODDBOUT <b>ARCADE</b></span></div>
+      <div class="options"><button type="button" id="sound" aria-pressed="false">Sound off</button><button type="button" id="pause" hidden>Pause</button></div>
+    </header>
+    <section class="console" aria-label="Ion Relay game">
+      <div class="hud" aria-label="Game statistics">
+        <div><span>HULL</span><meter id="health" min="0" max="1" value="1" aria-label="Hull health"></meter></div>
+        <div><span>WAVE</span><strong id="wave">01</strong><meter id="progress" min="0" max="1" value="0" aria-label="Wave progress"></meter></div>
+        <div><span>SCORE</span><strong id="score">00000</strong></div>
+        <div><span>BEST</span><strong id="best">00000</strong></div>
+      </div>
+      <div class="console-grid">
+        <div id="wrap" class="arena">
+          <div id="wrap-inner" aria-hidden="true">
+            <canvas id="cbg1"></canvas><canvas id="cbg2"></canvas><canvas id="cbg3"></canvas>
+            <canvas id="cbg4"></canvas><canvas id="cmg"></canvas><canvas id="cfg"></canvas>
+          </div>
+          <div id="boosts" class="boosts" aria-label="Active power-ups" hidden></div>
+          <section id="panel" class="panel" aria-labelledby="panel-title">
+            <div class="panel-inner">
+              <span id="status" class="status" hidden><i></i> </span>
+              <h1 id="panel-title">ION RELAY</h1>
+              <p id="prompt">Dodge the swarm. Keep the signal alive.</p>
+              <p id="summary" hidden></p>
+              <div class="panel-actions">
+                <button type="button" id="primary" class="primary" disabled>Start run</button>
+                <button type="button" id="secondary" hidden>Menu</button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div id="move" class="pad move" aria-label="Left thumb: move"><span>MOVE</span><b class="knob"></b></div>
+        <div id="aim" class="pad aim" aria-label="Right thumb: aim"><span>AIM</span><b class="knob"></b></div>
+      </div>
+      <div class="controls"><span class="desktop-hint"><kbd>WASD</kbd> / <kbd>ARROWS</kbd> Move · <kbd>MOUSE</kbd> Aim &amp; fire · <kbd>F</kbd> Autofire · <kbd>P</kbd> Pause</span><span class="touch-hint">Left stick moves · Shots fire on their own · Right stick aims</span><span class="local">BEST SAVED ON THIS DEVICE</span></div>
+    </section>
+    <p id="save-status" class="save-status" role="status" hidden>Local record is read-only in this tab. You can still play.</p>
+    <footer><details><summary>How to play &amp; credits</summary><p>Move out of the drones’ path and shoot to advance waves. Collect upgrades as they drop. On a phone, the left stick moves and shots fire automatically. Use the right stick to aim. There are 13 drone types and five power-ups.</p><p>Based on <a href="https://github.com/jackrugile/radius-raid-js13k/tree/361ab5166570cfc8a29a4fc15c9afba566117b66">Radius Raid (2013) by Jack Rugile</a>. Original source: © 2014 Jack Rugile, <a href="./LICENSE.txt">MIT license</a>. Ion Relay artwork, UI, touch controls, and synthesized audio are new. <a href="./credits.html">Attribution and asset provenance</a>.</p><p id="lifetime"></p></details><a href="https://oddbout.com/">ODDBOUT</a></footer>
+    <noscript>Ion Relay requires JavaScript to play.</noscript>
+  </main>
+  <script defer src="./js/bootstrap.js"></script>
+  <script defer src="./js/util.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/definitions.js"></script>
+  <script defer src="./js/audio.js"></script>
+  <script defer src="./js/text.js"></script>
+  <script defer src="./js/hero.js"></script>
+  <script defer src="./js/enemy.js"></script>
+  <script defer src="./js/bullet.js"></script>
+  <script defer src="./js/explosion.js"></script>
+  <script defer src="./js/powerup.js"></script>
+  <script defer src="./js/particle.js"></script>
+  <script defer src="./js/particleemitter.js"></script>
+  <script defer src="./js/textpop.js"></script>
+  <script defer src="./js/levelpop.js"></script>
+  <script defer src="./js/game.js"></script>
+  <script defer src="./js/cabinet.js"></script>
+  <script defer src="./js/art.js"></script>
+</body>
+</html>
