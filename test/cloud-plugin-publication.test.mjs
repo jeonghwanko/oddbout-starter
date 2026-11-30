@@ -124,6 +124,8 @@ test('the connector pages cover every connected app, and the Claude page links i
     for (const file of ['index', 'privacy', 'terms', 'support', 'claude'].flatMap(key => [`${key}.html`, `${key}.ko.html`])) {
       const html = await page(file);
       assert.match(html, /ODDBOUT CONNECTOR/, file);
+      // The top nav leads back to the main site first, in every language (2026-12-01).
+      assert.match(html, /<nav><a href="https:\/\/oddbout\.com\/">ODDBOUT<\/a><a href="\.\/index/, file);
       assert.doesNotMatch(html, /\]\(https?:/, file);
       // No blanket "no liability at all": the FTC has had exactly that rewritten, and it would be void.
       assert.doesNotMatch(html, /일체의? 책임|any responsibility at all|under no circumstances/i, file);
