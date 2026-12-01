@@ -58,6 +58,15 @@ export const webGames = [
     votes: 0,
   },
   {
+    id: 'ripple-chamber',
+    title: 'Ripple Chamber',
+    url: 'https://oddbout.com/games/ripple-chamber/',
+    studio: 'ODDBOUT',
+    tags: ['incremental', 'idle', 'clicker', 'guest-play'],
+    description: '챔버를 두드려 궤적을 모으고, 보이지 않는 입자들의 역사를 펼칩니다.',
+    votes: 0,
+  },
+  {
     id: 'subway-surfers',
     title: 'Subway Surfers',
     url: 'https://poki.com/en/g/subway-surfers',

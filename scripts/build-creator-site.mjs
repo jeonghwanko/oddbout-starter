@@ -149,7 +149,7 @@ if (!fightClub) {
     await writeFile(join(output, path), html);
   }
 }
-// Super Jelly Merge and Ion Relay are served under /games/<name>/ (relative-asset packages). Older game sources have no embed helper.
+// Super Jelly Merge, Ion Relay, Lumen Wells and Ripple Chamber are served under /games/<name>/ (relative-asset packages). Older game sources have no embed helper.
 const embedMergeModule = join(source, 'tools/ai-fighter/embed-merge-game.mjs');
 if (existsSync(embedMergeModule) && existsSync(join(output, 'games/merge/intro.html'))) {
   const { embedMergeGame } = await import(pathToFileURL(embedMergeModule).href);
@@ -164,6 +164,11 @@ const embedLumenWellsModule = join(source, 'tools/ai-fighter/embed-lumen-wells-g
 if (existsSync(embedLumenWellsModule) && existsSync(join(output, 'games/lumen-wells/intro.html'))) {
   const { embedLumenWellsGame } = await import(pathToFileURL(embedLumenWellsModule).href);
   await embedLumenWellsGame(output);
+}
+const embedRippleChamberModule = join(source, 'tools/ai-fighter/embed-ripple-chamber-game.mjs');
+if (existsSync(embedRippleChamberModule) && existsSync(join(output, 'games/ripple-chamber/intro.html'))) {
+  const { embedRippleChamberGame } = await import(pathToFileURL(embedRippleChamberModule).href);
+  await embedRippleChamberGame(output);
 }
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');

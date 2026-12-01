@@ -51,7 +51,7 @@ function launcherHarness() {
     removeAttribute() {}
     remove() {}
   }
-  for (const id of ['stage', 'start', 'reload', 'back', 'full', 'message', 'arcade', 'pudding', 'forge', 'bounce', 'merge', 'ion-relay', 'lumen-wells'])
+  for (const id of ['stage', 'start', 'reload', 'back', 'full', 'message', 'arcade', 'pudding', 'forge', 'bounce', 'merge', 'ion-relay', 'lumen-wells', 'ripple-chamber'])
     ids.set(id, new Element());
   ids.get('stage').style.display = 'none';
   const parent = { postMessage() {} };
@@ -133,6 +133,7 @@ test('each arcade game opens its play page and returns to the picker without a p
     ['merge', 'https://oddbout.com/games/merge/'],
     ['ion-relay', 'https://oddbout.com/games/ion-relay/'],
     ['lumen-wells', 'https://oddbout.com/games/lumen-wells/'],
+    ['ripple-chamber', 'https://oddbout.com/games/ripple-chamber/'],
   ]) {
     h.ids.get(id).click();
     assert.equal(h.ids.get('stage').children[0].src, url);
@@ -552,7 +553,7 @@ test('Cloud exposes the grant only to the app and only in result metadata', asyn
 test('curated catalog keeps popularity evidence and respects all constraints across follow-ups', async () => {
   const { recommendGames } = await import('../mcp/cloud/recommend-games.mjs');
   const { webGames } = await import('../mcp/cloud/web-game-catalog.mjs');
-  assert.equal(webGames.length, 33);
+  assert.equal(webGames.length, 34);
   assert.equal(new Set(webGames.map(g => g.url)).size, 33);
   assert.equal(webGames.filter(g => g.studio === 'ODDBOUT').length, 6);
   assert.ok(webGames.filter(g => g.studio !== 'ODDBOUT').every(g => g.votes > 0 && new URL(g.url).origin === 'https://poki.com'));
