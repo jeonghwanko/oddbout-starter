@@ -1,0 +1,37 @@
+Third-party notices for Ashlar Drop
+===================================
+
+Ashlar Drop is an ODDBOUT reskin. Play code comes from the MIT-licensed
+Blockrain.js project. All original marks, demo images, theme textures,
+and the Game Boy palette were replaced. This game is not Tetris and is
+not affiliated with The Tetris Company.
+
+Blockrain.js (play code)
+------------------------
+Copyright (c) 2015 Aerolab
+License: MIT (see LICENSE.txt and BR-SOURCE-LICENSE.txt)
+https://github.com/Aerolab/blockrain.js
+
+jQuery 1.11.3
+-------------
+Copyright 2014 jQuery Foundation and other contributors
+License: MIT (see licenses/MIT-jQuery-1.11.3.txt)
+https://github.com/jquery/jquery
+
+jQuery UI widget factory (bundled with Blockrain.js)
+----------------------------------------------------
+Copyright jQuery Foundation and other contributors
+License: MIT (see licenses/MIT-jQuery-UI-1.11.4.txt)
+https://github.com/jquery/jquery-ui
+
+Fraunces (display type, subset)
+-------------------------------
+Copyright 2019 The Fraunces Project Authors
+License: SIL Open Font License 1.1 (see licenses/OFL-Fraunces.txt)
+https://github.com/undercasetype/Fraunces
+
+IBM Plex Sans (interface type, subset)
+--------------------------------------
+Copyright 2017 IBM Corp. All rights reserved.
+License: SIL Open Font License 1.1 (see licenses/OFL-IBM-Plex-Sans.txt)
+https://github.com/IBM/plex
