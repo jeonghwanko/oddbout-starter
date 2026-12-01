@@ -69,6 +69,7 @@ function launcherHarness() {
     'silt-tray',
     'nacre-court',
     'ashlar-drop',
+    'mica-screen',
   ])
     ids.set(id, new Element());
   ids.get('stage').style.display = 'none';
@@ -155,6 +156,7 @@ test('each arcade game opens its play page and returns to the picker without a p
     ['silt-tray', 'https://oddbout.com/games/silt-tray/'],
     ['nacre-court', 'https://oddbout.com/games/nacre-court/'],
     ['ashlar-drop', 'https://oddbout.com/games/ashlar-drop/'],
+    ['mica-screen', 'https://oddbout.com/games/mica-screen/'],
   ]) {
     h.ids.get(id).click();
     assert.equal(h.ids.get('stage').children[0].src, url);
@@ -574,9 +576,9 @@ test('Cloud exposes the grant only to the app and only in result metadata', asyn
 test('curated catalog keeps popularity evidence and respects all constraints across follow-ups', async () => {
   const { recommendGames } = await import('../mcp/cloud/recommend-games.mjs');
   const { webGames } = await import('../mcp/cloud/web-game-catalog.mjs');
-  assert.equal(webGames.length, 37);
-  assert.equal(new Set(webGames.map(g => g.url)).size, 37);
-  assert.equal(webGames.filter(g => g.studio === 'ODDBOUT').length, 10);
+  assert.equal(webGames.length, 38);
+  assert.equal(new Set(webGames.map(g => g.url)).size, 38);
+  assert.equal(webGames.filter(g => g.studio === 'ODDBOUT').length, 11);
   assert.ok(webGames.filter(g => g.studio !== 'ODDBOUT').every(g => g.votes > 0 && new URL(g.url).origin === 'https://poki.com'));
   const two = recommendGames({ required: ['shared-keyboard', 'popular'] });
   assert.deepEqual(new Set(two.games.map(g => g.id)), new Set(['tag', 'basketball-stars']));
