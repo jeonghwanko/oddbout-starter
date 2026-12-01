@@ -1,0 +1,35 @@
+Ochre Rise third-party notices
+==============================
+
+This package includes code adapted from:
+
+  Alien Invasion
+  Copyright (c) 2011 Cykod LLC, http://coderdeck.com/
+  License: MIT (see CYKOD-SOURCE-LICENSE.txt and LICENSE.txt).
+  The repository also includes GPL-LICENSE.txt, and the README
+  states the game is released under both the GPL and MIT licenses.
+  This package takes the MIT grant.
+  https://github.com/cykod/AlienInvasion
+  Source revision: d208e3c803c826999aa0592993c3c934dfcc5613
+
+The original repository also bundled:
+
+  * images/sprites.png, with no separate asset license beyond the
+    dual MIT/GPL grant on the sample game. That sheet is not included.
+    Pictures in this package were drawn for Ochre Rise.
+  * A link to the Bangers typeface on Google Fonts. That typeface is
+    not included.
+
+Fonts:
+
+  Fraunces (display type, subset)
+  Copyright 2019 The Fraunces Project Authors
+  License: SIL Open Font License 1.1 (see licenses/OFL-Fraunces.txt)
+  https://github.com/undercasetype/Fraunces
+
+  IBM Plex Sans (interface type, subset)
+  Copyright 2017 IBM Corp. and the IBM Plex project authors
+  License: SIL Open Font License 1.1 (see licenses/OFL-IBM-Plex-Sans.txt)
+  https://github.com/IBM/plex
+
+Ochre Rise is not Alien Invasion, is not Space Invaders, and is not affiliated with Taito.
