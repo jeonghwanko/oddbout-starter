@@ -1,0 +1,37 @@
+Floe Field third-party notices
+==============================
+
+This package includes code adapted from:
+
+  HTML5-Asteroids
+  Copyright (c) 2010 Doug McInnes
+  License: MIT (see DM-SOURCE-LICENSE.txt and LICENSE.txt)
+  https://github.com/dmcinnes/HTML5-Asteroids
+  Source revision: 930301cbda83ed3b120f64b801d937d077ee2da0
+
+The original repository also bundled:
+
+  * jQuery 1.4.1 (John Resig, MIT). First-hand MIT-LICENSE.txt was confirmed
+    on the official jQuery 1.4.1 tag. That library is not included here;
+    this package uses the platform DOM APIs instead.
+  * A Vector Battle typeface converted at typeface.neocracy.org, with no
+    first-hand allowed font license in the repository. That file is not
+    included. Interface type uses IBM Plex Sans.
+  * Sounds from The Freesound Project: 39459 (CC BY 3.0) and 51467
+    (CC BY 4.0; the Freesound page also mentions CC BY-SA 3.0). Those
+    sounds are not included. Short feedback tones, when enabled, are
+    generated in this package.
+
+Fonts:
+
+  Fraunces (display type, subset)
+  Copyright 2019 The Fraunces Project Authors
+  License: SIL Open Font License 1.1 (see licenses/OFL-Fraunces.txt)
+  https://github.com/undercasetype/Fraunces
+
+  IBM Plex Sans (interface type, subset)
+  Copyright 2017 IBM Corp. and the IBM Plex project authors
+  License: SIL Open Font License 1.1 (see licenses/OFL-IBM-Plex-Sans.txt)
+  https://github.com/IBM/plex
+
+Floe Field is not Asteroids and is not affiliated with Atari.
