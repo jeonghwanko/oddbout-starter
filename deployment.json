@@ -1,11 +1,11 @@
 {
-  "buildId": "4de84ad1-9d6d-4f6a-ba68-bc4ef1407cad",
+  "buildId": "b3b517db-b606-4c62-9a16-f4cf96ef79ef",
   "siteUrl": "https://oddbout.com/creator.html",
-  "builtAt": "2026-12-01T00:33:02.844Z",
-  "sourceCommit": "7fde030fbc4f1e0ad8f1e5049fa654623a09eff2",
+  "builtAt": "2026-12-01T01:20:56.115Z",
+  "sourceCommit": "de9adbdc52097e8abe08e6fbefedcba8f35fad3c",
   "hostingCommit": "65a9ef9ff65520d5cd0aa0adda8b68da21a13e7d",
   "dirty": false,
-  "digest": "f80c155d8316c92dc5c9dc00b9b0c42792ac5f153a1c831bc2034fe198e56a1b",
+  "digest": "25685ad862c6274a2417c6fc98b7468f14227a948198042631cfac85dafbdb6f",
   "files": 11880,
-  "bytes": 444555112
+  "bytes": 444900956
 }

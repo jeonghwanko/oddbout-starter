@@ -1,13 +1,4 @@
 {
-  "../../../prod-kw-deps/node_modules/@supabase/supabase-js/dist/index.mjs": {
-    "file": "assets/dist-Dr_VjXuP.js",
-    "name": "dist",
-    "src": "../../../prod-kw-deps/node_modules/@supabase/supabase-js/dist/index.mjs",
-    "isDynamicEntry": true,
-    "imports": [
-      "_dist-C9fd7Nwh.js"
-    ]
-  },
   "_ArenaArtCatalog-BNI8wRuD.js": {
     "file": "assets/ArenaArtCatalog-BNI8wRuD.js",
     "name": "ArenaArtCatalog",
@@ -815,7 +806,7 @@
       "_arenaRankings-Co1xZRMR.js"
     ],
     "dynamicImports": [
-      "../../../prod-kw-deps/node_modules/@supabase/supabase-js/dist/index.mjs"
+      "node_modules/@supabase/supabase-js/dist/index.mjs"
     ]
   },
   "_boundedResponse-CxNSslQ1.js": {
@@ -1157,8 +1148,12 @@
       "_storageKeys-DxLZhK9g.js"
     ]
   },
-  "_main-Bi4lzAhG.js": {
-    "file": "assets/main-Bi4lzAhG.js",
+  "_main-IgrL1A1a.css": {
+    "file": "assets/main-IgrL1A1a.css",
+    "src": "_main-IgrL1A1a.css"
+  },
+  "_main-JXH_YVRS.js": {
+    "file": "assets/main-JXH_YVRS.js",
     "name": "main",
     "imports": [
       "_localeLoader-iMHQKnrl.js",
@@ -1168,12 +1163,8 @@
       "_siteRoutes-DQ7ovelj.js"
     ],
     "css": [
-      "assets/main-WVXoHamV.css"
+      "assets/main-IgrL1A1a.css"
     ]
-  },
-  "_main-WVXoHamV.css": {
-    "file": "assets/main-WVXoHamV.css",
-    "src": "_main-WVXoHamV.css"
   },
   "_modulepreload-polyfill-P2Xu9kJm.js": {
     "file": "assets/modulepreload-polyfill-P2Xu9kJm.js",
@@ -1215,7 +1206,7 @@
       "_preload-helper-DclECHGd.js"
     ],
     "dynamicImports": [
-      "../../../prod-kw-deps/node_modules/@supabase/supabase-js/dist/index.mjs"
+      "node_modules/@supabase/supabase-js/dist/index.mjs"
     ]
   },
   "_oddboutShopServer-D7InfyZ-.js": {
@@ -3617,6 +3608,15 @@
       "assets/g-logo-CpxN0HWb.png"
     ]
   },
+  "node_modules/@supabase/supabase-js/dist/index.mjs": {
+    "file": "assets/dist-Dr_VjXuP.js",
+    "name": "dist",
+    "src": "node_modules/@supabase/supabase-js/dist/index.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "_dist-C9fd7Nwh.js"
+    ]
+  },
   "privacy.html": {
     "file": "assets/privacy-C6HturFL.js",
     "name": "privacy",
@@ -4925,7 +4925,7 @@
     "src": "src/creator/portal/art/fighter.webp"
   },
   "src/creator/portal/art/forge.webp": {
-    "file": "assets/forge-CMVf27nb.webp",
+    "file": "assets/forge-ui-FjjZK.webp",
     "src": "src/creator/portal/art/forge.webp"
   },
   "src/creator/portal/art/ion-relay.webp": {
