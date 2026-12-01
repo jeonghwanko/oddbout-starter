@@ -51,7 +51,22 @@ function launcherHarness() {
     removeAttribute() {}
     remove() {}
   }
-  for (const id of ['stage', 'start', 'reload', 'back', 'full', 'message', 'arcade', 'pudding', 'forge', 'bounce', 'merge', 'ion-relay', 'lumen-wells', 'ripple-chamber'])
+  for (const id of [
+    'stage',
+    'start',
+    'reload',
+    'back',
+    'full',
+    'message',
+    'arcade',
+    'pudding',
+    'forge',
+    'bounce',
+    'merge',
+    'ion-relay',
+    'lumen-wells',
+    'ripple-chamber',
+  ])
     ids.set(id, new Element());
   ids.get('stage').style.display = 'none';
   const parent = { postMessage() {} };
