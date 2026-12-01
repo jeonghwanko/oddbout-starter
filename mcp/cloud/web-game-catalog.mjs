@@ -67,6 +67,15 @@ export const webGames = [
     votes: 0,
   },
   {
+    id: 'silt-tray',
+    title: 'Silt Tray',
+    url: 'https://oddbout.com/games/silt-tray/',
+    studio: 'ODDBOUT',
+    tags: ['sandbox', 'falling-sand', 'guest-play'],
+    description: '쟁반에 가루를 그리고 바람으로 섞으며, 실트와 물과 씨앗과 불이 제 습관을 찾게 합니다.',
+    votes: 0,
+  },
+  {
     id: 'subway-surfers',
     title: 'Subway Surfers',
     url: 'https://poki.com/en/g/subway-surfers',
