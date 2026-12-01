@@ -1,0 +1,23 @@
+/* Original UI icons as CSS masks, loaded as same-origin SVG files. */
+.icon{display:inline-block;width:1em;height:1em;vertical-align:-0.12em;background:currentColor;
+-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;}
+.icon-cogs{--i:url('icons/cogs.svg');}
+.icon-users{--i:url('icons/users.svg');}
+.icon-group{--i:url('icons/group.svg');}
+.icon-user{--i:url('icons/user.svg');}
+.icon-wrench{--i:url('icons/wrench.svg');}
+.icon-grant{--i:url('icons/grant.svg');}
+.icon-click{--i:url('icons/click.svg');}
+.icon-data{--i:url('icons/data.svg');}
+.icon-drive{--i:url('icons/drive.svg');}
+.icon-trophy{--i:url('icons/trophy.svg');}
+.icon-chart{--i:url('icons/chart.svg');}
+.icon-save{--i:url('icons/save.svg');}
+.icon-refresh{--i:url('icons/refresh.svg');}
+.icon-info{--i:url('icons/info.svg');}
+.icon-exclamation{--i:url('icons/exclamation.svg');}
+.icon-coffee{--i:url('icons/coffee.svg');}
+.icon-bolt{--i:url('icons/bolt.svg');}
+.icon-bullseye{--i:url('icons/bullseye.svg');}
+.icon-ring{--i:url('icons/ring.svg');}
+.icon-news{--i:url('icons/news.svg');}

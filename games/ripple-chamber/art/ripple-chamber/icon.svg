@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="36" fill="#07090F"/>
+  <g transform="translate(16,16)">
+    <circle cx="80" cy="80" r="6.2" fill="#E8C47A"/>
+<circle cx="80" cy="80" r="17.2" fill="none" stroke="#3d4a6a" stroke-width="1.38" opacity="0.95"/>
+<circle cx="80" cy="80" r="29.6" fill="none" stroke="#79E4D8" stroke-width="1.84" opacity="0.95"/>
+<circle cx="80" cy="80" r="42.9" fill="none" stroke="#E8C47A" stroke-width="2.30" opacity="0.95"/>
+<circle cx="80" cy="80" r="56.2" fill="none" stroke="#c45c3e" stroke-width="2.53" opacity="0.95"/>
+<circle cx="80" cy="80" r="70.2" fill="none" stroke="#5ee0ff" stroke-width="2.99" opacity="0.95"/>
+<path d="M 80 80 C 95.6 33.2, 134.6 56.6, 151.76 76.1" fill="none" stroke="#79E4D8" stroke-width="2.53" stroke-linecap="round" opacity="0.95"/>
+<path d="M 80 80 C 68.3 122.9, 29.299999999999997 115.1, 9.799999999999997 91.7" fill="none" stroke="#E8C47A" stroke-width="2.53" stroke-linecap="round" opacity="0.95"/>
+<path d="M 80 80 C 119.0 107.3, 122.9 134.6, 99.5 151.76" fill="none" stroke="#E07AFF" stroke-width="2.53" stroke-linecap="round" opacity="0.95"/>
+  </g>
+</svg>
