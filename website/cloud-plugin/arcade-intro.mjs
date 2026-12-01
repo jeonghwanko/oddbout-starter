@@ -5,6 +5,31 @@ export const arcadeIntro = {
     cost: '본인의 ChatGPT 구독으로 로그인해 ODDBOUT을 사용하면, 구독에 포함된 GPT 작업에는 별도 OpenAI API 비용이 들지 않습니다.',
     costDetail:
       '사용 가능한 기능과 한도는 구독을 따릅니다. oddbout.com에서 제작을 맡길 수도 있습니다. 가입 시 무료로 받는 50만 제작 토큰으로 시작하며, 제작한 만큼 차감됩니다.',
+    startsTitle: '어디서든 시작할 수 있습니다',
+    starts: [
+      [
+        'ChatGPT',
+        'ChatGPT 웹이나 앱에서 @ODDBOUT을 고르고 만들고 싶은 캐릭터나 하고 싶은 게임을 말하세요.',
+        'ChatGPT에서 열기',
+        'https://chatgpt.com/plugins/plugin_asdk_app_6adc695de1bc8191a604b42bbaa178af',
+        '',
+      ],
+      ['Claude', 'Claude 대화에서 게임 기록을 읽고, 스파링하고, 컵에 나가고, 선수를 다듬으세요.', 'Claude에 연결하기', './claude.ko.html', ''],
+      [
+        '코딩 에이전트',
+        'Claude Code · Codex · Gemini CLI에 붙여 넣으세요. 호스팅 ODDBOUT MCP를 추가하고 브라우저에서 Google 로그인을 한 번 승인하면 연결됩니다.',
+        '연결 방식 보기',
+        'https://github.com/jeonghwanko/oddbout-starter/blob/main/README.ko.md#코딩-에이전트-연결하기',
+        'npx -y oddbout@latest connect',
+      ],
+      [
+        '오픈소스 제작 키트',
+        '이 키트를 내려받아 AI와 대화하며 설명이나 참고 그림을 원화와 애니메이션으로 만들고, 게임에 쓸 선수 패키지로 완성하세요.',
+        'GitHub에서 보기',
+        'https://github.com/jeonghwanko/oddbout-starter',
+        '',
+      ],
+    ],
     fighterTitle: '“앞치마를 두른 너구리 대장장이를 격투가로 만들고 싶어.”',
     fighterSteps: [
       [
@@ -20,7 +45,7 @@ export const arcadeIntro = {
         '등록한 캐릭터는 같은 계정의 ‘내 격투가’에서 만납니다. 연습 경기에서 움직임을 보고, 필수 동작 11개를 확인하세요. 정면 이미지 심사를 통과하고 출전을 선택하면 다른 사람도 컵과 랭크 대전에서 내 캐릭터를 만날 수 있습니다. 직접 조작하거나 AI에 전투를 맡길 수 있습니다.',
       ],
     ],
-    clip: '실제 ODDBOUT 경기 · 10초. 두 격투가가 경기장에서 맞붙는 장면입니다. 위 너구리 설정은 처음 요청할 때 써볼 수 있는 예시입니다.',
+    clip: 'oddbout-starter 소개 영상 · 48초. 예시 캐릭터의 실제 스프라이트 동작과 실제 ODDBOUT 경기 장면이 나옵니다.',
     arcadeLead:
       '지금 한 판 하고 싶다면 ChatGPT 웹이나 앱에서 원하는 조건을 말해 보세요. 게임 런처가 검수한 웹게임 30개에서 조건에 맞는 게임을 찾아 두세 장의 카드로 추천합니다. ODDBOUT 오리지널은 채팅에서 바로 즐기고, 외부 게임은 Poki에서 플레이하세요.',
     arcadeTitle: 'ChatGPT 웹과 앱에서 오늘 할 게임 고르기',
@@ -69,6 +94,31 @@ export const arcadeIntro = {
     cost: 'When you use ODDBOUT with your ChatGPT subscription, GPT work included in your plan incurs no separate OpenAI API charges.',
     costDetail:
       'Available generation features and limits depend on your plan. Asking ODDBOUT to produce a fighter on its servers uses ODDBOUT creation tokens.',
+    startsTitle: 'Start wherever you already work',
+    starts: [
+      [
+        'ChatGPT',
+        'Pick @ODDBOUT on ChatGPT web or mobile and describe the fighter you want, or the game you feel like playing.',
+        'Open in ChatGPT',
+        'https://chatgpt.com/plugins/plugin_asdk_app_6adc695de1bc8191a604b42bbaa178af',
+        '',
+      ],
+      ['Claude', 'Read the game, spar, enter cups and tune your fighters from a Claude chat.', 'Connect Claude', './claude.html', ''],
+      [
+        'Coding agents',
+        'Paste this into Claude Code, Codex or Gemini CLI. It adds the hosted ODDBOUT MCP and connects after one Google sign-in in your browser.',
+        'How it connects',
+        'https://github.com/jeonghwanko/oddbout-starter#connect-your-coding-agent',
+        'npx -y oddbout@latest connect',
+      ],
+      [
+        'Open-source creator kit',
+        'Clone the kit and talk with your AI to turn a description or reference picture into artwork, animation and a fighter package for the game.',
+        'View on GitHub',
+        'https://github.com/jeonghwanko/oddbout-starter',
+        '',
+      ],
+    ],
     fighterTitle: '“Make me a raccoon blacksmith who fights in a scorched apron.”',
     fighterSteps: [
       [
@@ -84,7 +134,7 @@ export const arcadeIntro = {
         'Open My fighters with the account you registered with. Try a practice bout and check all 11 required motions. Once the front image passes review and you enter the fighter, other players can meet it in cups and ranked duels. Control your fighter yourself or let the AI fight.',
       ],
     ],
-    clip: 'Actual ODDBOUT gameplay · 10 seconds. Two fighters meet in the arena. The raccoon above is a sample creation prompt.',
+    clip: 'The oddbout-starter intro · 48 seconds. It shows a sample fighter’s real sprite motions and actual ODDBOUT gameplay.',
     arcadeLead:
       'Looking for something to play? Tell the game launcher on ChatGPT web or mobile what you have in mind. It recommends two or three matches from 30 curated web games when enough titles fit. Play ODDBOUT originals in chat or open an external game on Poki.',
     arcadeTitle: 'Find a game on ChatGPT web or in the app',
