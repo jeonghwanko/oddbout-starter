@@ -569,8 +569,8 @@ test('curated catalog keeps popularity evidence and respects all constraints acr
   const { recommendGames } = await import('../mcp/cloud/recommend-games.mjs');
   const { webGames } = await import('../mcp/cloud/web-game-catalog.mjs');
   assert.equal(webGames.length, 34);
-  assert.equal(new Set(webGames.map(g => g.url)).size, 33);
-  assert.equal(webGames.filter(g => g.studio === 'ODDBOUT').length, 6);
+  assert.equal(new Set(webGames.map(g => g.url)).size, 34);
+  assert.equal(webGames.filter(g => g.studio === 'ODDBOUT').length, 7);
   assert.ok(webGames.filter(g => g.studio !== 'ODDBOUT').every(g => g.votes > 0 && new URL(g.url).origin === 'https://poki.com'));
   const two = recommendGames({ required: ['shared-keyboard', 'popular'] });
   assert.deepEqual(new Set(two.games.map(g => g.id)), new Set(['tag', 'basketball-stars']));
