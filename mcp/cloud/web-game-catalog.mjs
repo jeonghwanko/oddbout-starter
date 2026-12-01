@@ -121,6 +121,15 @@ export const webGames = [
     votes: 0,
   },
   {
+    id: 'ochre-rise',
+    title: 'Ochre Rise',
+    url: 'https://oddbout.com/games/ochre-rise/',
+    studio: 'ODDBOUT',
+    tags: ['arcade', 'shooter', 'guest-play'],
+    description: '고요한 황토 우물을 오르며 떨어지는 항아리와 씨앗을 불꽃으로 가릅니다.',
+    votes: 0,
+  },
+  {
     id: 'subway-surfers',
     title: 'Subway Surfers',
     url: 'https://poki.com/en/g/subway-surfers',
