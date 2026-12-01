@@ -174,12 +174,11 @@ const embedSiltTrayModule = join(source, 'tools/ai-fighter/embed-silt-tray-game.
 if (existsSync(embedSiltTrayModule) && existsSync(join(output, 'games/silt-tray/intro.html'))) {
   const { embedSiltTrayGame } = await import(pathToFileURL(embedSiltTrayModule).href);
   await embedSiltTrayGame(output);
-
-  const embedNacreCourtModule = join(source, 'tools/ai-fighter/embed-nacre-court-game.mjs');
-  if (existsSync(embedNacreCourtModule) && existsSync(join(output, 'games/nacre-court/intro.html'))) {
-    const { embedNacreCourtGame } = await import(pathToFileURL(embedNacreCourtModule).href);
-    await embedNacreCourtGame(output);
-  }
+}
+const embedNacreCourtModule = join(source, 'tools/ai-fighter/embed-nacre-court-game.mjs');
+if (existsSync(embedNacreCourtModule) && existsSync(join(output, 'games/nacre-court/intro.html'))) {
+  const { embedNacreCourtGame } = await import(pathToFileURL(embedNacreCourtModule).href);
+  await embedNacreCourtGame(output);
 }
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
