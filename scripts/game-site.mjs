@@ -1,6 +1,6 @@
 // @ts-check
 // Game sites (docs/CREATOR-HOSTING.md#game-sites): Legendary Forge at forge.oddbout.com, Pudding Escape at pudding.oddbout.com and
-// Bounce Ball at bounce.oddbout.com, Super Jelly Merge on oddbout.com/games/merge (the oddbout-merge project remains), Ion Relay on oddbout.com/games/ion-relay, Lumen Wells on oddbout.com/games/lumen-wells, Ripple Chamber on oddbout.com/games/ripple-chamber, Silt Tray on oddbout.com/games/silt-tray, Nacre Court on oddbout.com/games/nacre-court, Ashlar Drop on oddbout.com/games/ashlar-drop, and Mica Screen on oddbout.com/games/mica-screen, each its
+// Bounce Ball at bounce.oddbout.com, Super Jelly Merge on oddbout.com/games/merge (the oddbout-merge project remains), Ion Relay on oddbout.com/games/ion-relay, Lumen Wells on oddbout.com/games/lumen-wells, Ripple Chamber on oddbout.com/games/ripple-chamber, Silt Tray on oddbout.com/games/silt-tray, Nacre Court on oddbout.com/games/nacre-court, Ashlar Drop on oddbout.com/games/ashlar-drop, Mica Screen on oddbout.com/games/mica-screen, and Floe Field on oddbout.com/games/floe-field, each its
 // own Cloudflare Pages project, built and published apart from the ODDBOUT site. The game repository owns the package
 // (kaito_web/tools/deploy/game-package.mjs, `buildGamePackage`) and the guards before a publish (`npm run publish:game`); this repository
 // owns what a game site adds to the package (Analytics, deployment.json), the upload and its checks.

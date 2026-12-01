@@ -103,6 +103,15 @@ export const webGames = [
     votes: 0,
   },
   {
+    id: 'floe-field',
+    title: 'Floe Field',
+    url: 'https://oddbout.com/games/floe-field/',
+    studio: 'ODDBOUT',
+    tags: ['arcade', 'voyage', 'guest-play'],
+    description: '고요한 황혼 물 위에서 스키프를 몰고 떠 있는 유빙을 가릅니다.',
+    votes: 0,
+  },
+  {
     id: 'subway-surfers',
     title: 'Subway Surfers',
     url: 'https://poki.com/en/g/subway-surfers',
