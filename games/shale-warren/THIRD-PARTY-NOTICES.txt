@@ -1,0 +1,50 @@
+Shale Warren third-party notices
+================================
+
+This package includes code adapted from:
+
+  Hauberk
+  Copyright (c) 2000-2014 Bob Nystrom
+  License: MIT (see HAUBERK-SOURCE-LICENSE.txt and LICENSE.txt).
+  https://github.com/munificent/hauberk
+  Source revision: 6c5c684c91082742857972f5c93607d52c189929
+
+  The Hauberk repository also includes the terminal glyph PNG sheets
+  used at runtime (web/font_*.png) and Photoshop sources for those
+  sheets. This package ships only the PNGs, under the same MIT grant.
+  No separate third-party typeface credit appears in the Hauberk
+  repository. The Photoshop documents are not included.
+
+Runtime libraries compiled into js/main.dart.js:
+
+  malison
+  Copyright (c) 2014 Robert Nystrom
+  License: MIT (see licenses/MIT-malison.txt).
+  The LICENSE file in malison begins with the line
+  “Piecemeal uses the MIT License” (a copy-paste heading) and then
+  grants the MIT permission for this package.
+  https://github.com/munificent/malison
+
+  piecemeal
+  Copyright (c) 2014 Robert Nystrom
+  License: MIT (see licenses/MIT-piecemeal.txt).
+  https://github.com/munificent/piecemeal
+
+  markdown, meta, path, web, and args
+  Copyright the Dart project authors
+  License: BSD-3-Clause (see licenses/BSD-3-*.txt).
+  markdown lists args and meta as runtime dependencies.
+
+Interface typefaces:
+
+  Fraunces
+  SIL Open Font License 1.1 (see licenses/OFL-Fraunces.txt)
+
+  IBM Plex Sans
+  SIL Open Font License 1.1 (see licenses/OFL-IBM-Plex-Sans.txt)
+
+The original Hauberk page loaded the Buenard typeface from Google
+Fonts. That face is not included.
+
+The Dart SDK was used only as a compiler and is not distributed
+in this package.
