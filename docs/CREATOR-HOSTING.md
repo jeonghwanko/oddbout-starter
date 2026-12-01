@@ -439,7 +439,7 @@ Publication still rejects any change made after this final build fingerprint.
 
 Legendary Forge, Pudding Escape and Bounce Ball have their own sites, built and
 published apart from the ODDBOUT site. Publishing one of those games changes neither the ODDBOUT
-site nor the other games. Super Jelly Merge is played at `https://oddbout.com/games/merge/`, Ion Relay at `https://oddbout.com/games/ion-relay/`, Lumen Wells at `https://oddbout.com/games/lumen-wells/`, Ripple Chamber at `https://oddbout.com/games/ripple-chamber/`, Silt Tray at `https://oddbout.com/games/silt-tray/`, Nacre Court at `https://oddbout.com/games/nacre-court/`, Ashlar Drop at `https://oddbout.com/games/ashlar-drop/`, Mica Screen at `https://oddbout.com/games/mica-screen/`, Floe Field at `https://oddbout.com/games/floe-field/`,
+site nor the other games. Super Jelly Merge is played at `https://oddbout.com/games/merge/`, Ion Relay at `https://oddbout.com/games/ion-relay/`, Lumen Wells at `https://oddbout.com/games/lumen-wells/`, Ripple Chamber at `https://oddbout.com/games/ripple-chamber/`, Silt Tray at `https://oddbout.com/games/silt-tray/`, Nacre Court at `https://oddbout.com/games/nacre-court/`, Ashlar Drop at `https://oddbout.com/games/ashlar-drop/`, Mica Screen at `https://oddbout.com/games/mica-screen/`, Floe Field at `https://oddbout.com/games/floe-field/`, Ember Ring at `https://oddbout.com/games/ember-ring/`,
 embedded in the ODDBOUT site build (`embedMergeGame`). The `oddbout-merge` Pages project remains
 for the standalone package only.
 
