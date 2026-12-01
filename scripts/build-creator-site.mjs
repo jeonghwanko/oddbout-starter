@@ -201,6 +201,11 @@ if (existsSync(embedEmberRingModule) && existsSync(join(output, 'games/ember-rin
   const { embedEmberRingGame } = await import(pathToFileURL(embedEmberRingModule).href);
   await embedEmberRingGame(output);
 }
+const embedOchreRiseModule = join(source, 'tools/ai-fighter/embed-ochre-rise-game.mjs');
+if (existsSync(embedOchreRiseModule) && existsSync(join(output, 'games/ochre-rise/intro.html'))) {
+  const { embedOchreRiseGame } = await import(pathToFileURL(embedOchreRiseModule).href);
+  await embedOchreRiseGame(output);
+}
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
   const homepage = await readFile(homePath, 'utf8');
