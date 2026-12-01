@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Nacre Court</title>
+  <meta name="twitter:image" content="https://oddbout.com/games/nacre-court/media/nacre-court-cover.webp">
+  <meta property="og:url" content="https://oddbout.com/games/nacre-court/">
+    <link rel="canonical" href="https://oddbout.com/games/nacre-court/">
+    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="Slide matching grades together on a quiet nacre court until a new tile appears.">
+    <meta property="og:title" content="Nacre Court">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Slide matching grades together on a quiet nacre court until a new tile appears.">
+    <meta property="og:image" content="https://oddbout.com/games/nacre-court/media/nacre-court-cover.webp">
+    <meta name="theme-color" content="#e8eef1">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="apple-touch-icon" href="./favicon.svg">
+    <link rel="stylesheet" href="./style/main.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  </head>
+  <body>
+    <div class="container">
+      <div class="heading">
+        <h1 class="title"><img src="./media/logo.svg" width="1020" height="230" alt="Nacre Court"></h1>
+        <div class="scores-container">
+          <div class="score-container">0</div>
+          <div class="best-container">0</div>
+        </div>
+      </div>
+
+      <div class="above-game">
+        <p class="game-intro">Slide matching grades together until a <strong>nacre tile</strong> appears.</p>
+        <a class="restart-button">New Game</a>
+      </div>
+
+      <div class="game-container">
+        <div class="game-message">
+          <p></p>
+          <div class="lower">
+            <a class="keep-playing-button">Keep going</a>
+            <a class="retry-button">Try again</a>
+          </div>
+        </div>
+
+        <div class="grid-container">
+          <div class="grid-row">
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+          </div>
+          <div class="grid-row">
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+          </div>
+          <div class="grid-row">
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+          </div>
+          <div class="grid-row">
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+          </div>
+        </div>
+
+        <div class="tile-container"></div>
+      </div>
+
+      <p class="game-explanation">
+        <strong class="important">How to play:</strong> Use your <strong>arrow keys</strong> or swipe to move the tiles. When two tiles of the same grade touch, they <strong>merge into one</strong>.
+      </p>
+      <hr>
+      <p class="game-credit">
+        Nacre Court is adapted from open-source code by <a href="https://gabrielecirulli.com/">Gabriele Cirulli</a> (MIT). It is not the original 2048 game. See <a href="./credits.html">credits</a> and <a href="./THIRD-PARTY-NOTICES.txt">third-party notices</a>.
+      </p>
+    </div>
+
+    <script src="js/bind_polyfill.js"></script>
+    <script src="js/classlist_polyfill.js"></script>
+    <script src="js/animframe_polyfill.js"></script>
+    <script src="js/keyboard_input_manager.js"></script>
+    <script src="js/html_actuator.js"></script>
+    <script src="js/grid.js"></script>
+    <script src="js/tile.js"></script>
+    <script src="js/local_storage_manager.js"></script>
+    <script src="js/game_manager.js"></script>
+    <script src="js/application.js"></script>
+  </body>
+</html>

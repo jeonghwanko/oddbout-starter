@@ -1,0 +1,24 @@
+Third-party notices for Nacre Court
+===================================
+
+Nacre Court is an ODDBOUT reskin. Play code comes from the MIT-licensed
+2048 project. All original marks, bitmap icons, and bundled Clear Sans
+files were replaced.
+
+2048 (play code)
+----------------
+Copyright (c) 2014 Gabriele Cirulli
+License: MIT (see LICENSE.txt and GC-SOURCE-LICENSE.txt)
+https://github.com/gabrielecirulli/2048
+
+Fraunces (display type, subset)
+-------------------------------
+Copyright 2019 The Fraunces Project Authors
+License: SIL Open Font License 1.1 (see licenses/OFL-Fraunces.txt)
+https://github.com/undercasetype/Fraunces
+
+IBM Plex Sans (interface type, subset)
+--------------------------------------
+Copyright 2017 IBM Corp. All rights reserved.
+License: SIL Open Font License 1.1 (see licenses/OFL-IBM-Plex-Sans.txt)
+https://github.com/IBM/plex
