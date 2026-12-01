@@ -185,6 +185,11 @@ if (existsSync(embedAshlarDropModule) && existsSync(join(output, 'games/ashlar-d
   const { embedAshlarDropGame } = await import(pathToFileURL(embedAshlarDropModule).href);
   await embedAshlarDropGame(output);
 }
+const embedMicaScreenModule = join(source, 'tools/ai-fighter/embed-mica-screen-game.mjs');
+if (existsSync(embedMicaScreenModule) && existsSync(join(output, 'games/mica-screen/intro.html'))) {
+  const { embedMicaScreenGame } = await import(pathToFileURL(embedMicaScreenModule).href);
+  await embedMicaScreenGame(output);
+}
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
   const homepage = await readFile(homePath, 'utf8');

@@ -94,6 +94,15 @@ export const webGames = [
     votes: 0,
   },
   {
+    id: 'mica-screen',
+    title: 'Mica Screen',
+    url: 'https://oddbout.com/games/mica-screen/',
+    studio: 'ODDBOUT',
+    tags: ['arcade', 'puzzle', 'guest-play'],
+    description: '고요한 마이카 스크린에 조각을 띄워 한 켜의 판을 떨어뜨립니다.',
+    votes: 0,
+  },
+  {
     id: 'subway-surfers',
     title: 'Subway Surfers',
     url: 'https://poki.com/en/g/subway-surfers',
