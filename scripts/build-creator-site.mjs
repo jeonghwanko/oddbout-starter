@@ -196,6 +196,11 @@ if (existsSync(embedFloeFieldModule) && existsSync(join(output, 'games/floe-fiel
   const { embedFloeFieldGame } = await import(pathToFileURL(embedFloeFieldModule).href);
   await embedFloeFieldGame(output);
 }
+const embedEmberRingModule = join(source, 'tools/ai-fighter/embed-ember-ring-game.mjs');
+if (existsSync(embedEmberRingModule) && existsSync(join(output, 'games/ember-ring/intro.html'))) {
+  const { embedEmberRingGame } = await import(pathToFileURL(embedEmberRingModule).href);
+  await embedEmberRingGame(output);
+}
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
   const homepage = await readFile(homePath, 'utf8');

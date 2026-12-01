@@ -112,6 +112,15 @@ export const webGames = [
     votes: 0,
   },
   {
+    id: 'ember-ring',
+    title: 'Ember Ring',
+    url: 'https://oddbout.com/games/ember-ring/',
+    studio: 'ODDBOUT',
+    tags: ['arcade', 'shooter', 'guest-play'],
+    description: '따뜻한 우물에서 고리를 지키며 다가오는 잔여를 가릅니다.',
+    votes: 0,
+  },
+  {
     id: 'subway-surfers',
     title: 'Subway Surfers',
     url: 'https://poki.com/en/g/subway-surfers',
