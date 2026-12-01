@@ -1,0 +1,66 @@
+Silt Tray third-party notices
+=============================
+
+This game adapts gameplay and simulation code from Sandspiel
+https://github.com/MaxBittker/sandspiel
+Copyright (c) 2018 Max Bittker
+Licensed under the MIT License. The original license text is in
+SS-SOURCE-LICENSE.txt.
+
+The name “Sandspiel” appears here only to credit the original work.
+No original Sandspiel art, fonts, audio, logos, or branding
+(including sandspiel.club marks, SSStudio artwork, App Store badges,
+Pangram Pangram typefaces, or ChiKareGo2) are used in this build.
+This game is not affiliated with Sandspiel, sandspiel.club, or Max Bittker
+except as a licensee of the MIT-licensed source.
+
+Fluid simulation
+----------------
+Portions of the wind / fluid step are adapted from
+WebGL Fluid Simulation
+https://github.com/PavelDoGreat/WebGL-Fluid-Simulation
+Copyright (c) 2017 Pavel Dobryakov
+Licensed under the MIT License. The original license text is in
+WFS-SOURCE-LICENSE.txt.
+
+Fonts
+-----
+Fraunces (SIL Open Font License 1.1)
+Copyright 2018 The Fraunces Project Authors
+https://github.com/undercasetype/Fraunces
+See licenses/OFL-Fraunces.txt
+
+IBM Plex Sans (SIL Open Font License 1.1)
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+https://github.com/IBM/plex
+See licenses/OFL-IBM-Plex-Sans.txt
+
+Bundled runtime libraries
+-------------------------
+regl (MIT)
+Copyright (c) 2016 Mikola Lysenko
+https://github.com/regl-project/regl
+See licenses/MIT-regl.txt
+Note: regl compiles draw commands with the JavaScript Function constructor,
+so this build’s Content-Security-Policy allows 'unsafe-eval' in script-src.
+'wasm-unsafe-eval' is also required for the WebAssembly simulation.
+
+glsl-noise (MIT)
+Copyright (C) 2011 Ashima Arts (Simplex noise)
+Copyright (C) 2011 Stefan Gustavson (Classic noise)
+https://github.com/ashima/webgl-noise
+See licenses/MIT-glsl-noise.txt
+
+glsl-random (BSD-3-Clause)
+Copyright (c) 2014, Matt DesLauriers
+https://github.com/mattdesl/glsl-random
+See licenses/BSD-glsl-random.txt
+
+React and ReactDOM 16 (MIT)
+Copyright (c) Facebook, Inc. and its affiliates
+
+glslify and webpack 5 (MIT) are used at build time; webpack’s runtime
+is present in the generated JavaScript. The original Sandspiel shader
+imported hughsk/glsl-hsv2rgb, which has no license file; that package
+is not bundled here. A short local HSV-to-RGB helper lives in the sand
+shader instead.

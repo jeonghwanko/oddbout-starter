@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Silt Tray</title>
+  <meta name="twitter:image" content="https://oddbout.com/games/silt-tray/media/silt-tray-cover.webp">
+  <meta property="og:url" content="https://oddbout.com/games/silt-tray/">
+    <link rel="canonical" href="https://oddbout.com/games/silt-tray/">
+    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="Paint a tray of powders, stir it with wind, and watch silt, water, seed, and fire find their habits.">
+    <meta property="og:title" content="Silt Tray">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Paint a tray of powders, stir it with wind, and watch silt, water, seed, and fire find their habits.">
+    <meta property="og:image" content="https://oddbout.com/games/silt-tray/media/silt-tray-cover.webp">
+    <meta name="theme-color" content="#efe6d8">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="apple-touch-icon" href="./favicon.svg">
+    <link rel="stylesheet" href="./styles.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  </head>
+  <body>
+    <div id="background">
+      <header class="mast">
+        <a class="wordmark" href="./" aria-label="Silt Tray">
+          <img src="./media/logo.svg" width="42" height="42" alt="">
+          <span>Silt Tray</span>
+        </a>
+      </header>
+      <div id="ui"></div>
+      <div id="fps" hidden></div>
+      <canvas id="sand-canvas"></canvas>
+      <canvas id="fluid-canvas"></canvas>
+    </div>
+    <script defer src="./main.js"></script>
+  </body>
+</html>
