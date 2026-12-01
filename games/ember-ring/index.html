@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Ember Ring</title>
+  <meta name="twitter:image" content="https://oddbout.com/games/ember-ring/media/ember-ring-cover.webp">
+  <meta property="og:url" content="https://oddbout.com/games/ember-ring/">
+    <link rel="canonical" href="https://oddbout.com/games/ember-ring/">
+    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="Guard a quiet ember ring, move through the well, and clear the drifting remnants.">
+    <meta property="og:title" content="Ember Ring">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Guard a quiet ember ring, move through the well, and clear the drifting remnants.">
+    <meta property="og:image" content="https://oddbout.com/games/ember-ring/media/ember-ring-cover.webp">
+    <meta name="theme-color" content="#e9e2d6">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="apple-touch-icon" href="./favicon.svg">
+    <link rel="stylesheet" href="./style/main.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; media-src 'self'">
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="title"><img src="./media/logo.svg" width="1020" height="230" alt="Ember Ring"></h1>
+      <p class="game-intro">Guard a quiet ember ring, move through the well, and clear the drifting remnants.</p>
+      <div class="court-wrap">
+        <div id="wrap">
+          <div id="wrap-inner">
+            <canvas id="cbg1"></canvas>
+            <canvas id="cbg2"></canvas>
+            <canvas id="cbg3"></canvas>
+            <canvas id="cbg4"></canvas>
+            <canvas id="cmg">
+              <div class="unsupported">This well needs a browser that can draw on a canvas.</div>
+            </canvas>
+            <canvas id="cfg"></canvas>
+          </div>
+        </div>
+      </div>
+      <p class="game-explanation">
+        <strong class="important">How to play:</strong> Move with the arrow keys or WASD. Aim and fire with the mouse (or by touching the well). F holds autofire, P pauses, and M toggles sound. Gather tinctures to mend, slow, or widen your spark.
+      </p>
+      <hr>
+      <p class="game-credit">
+        Ember Ring is adapted from open-source code by <a href="https://github.com/jackrugile/radius-raid-js13k">Jack Rugile</a> (MIT, 2014), written for js13kGames 2013. It is not affiliated with Atari, and it is not Radius Raid. See <a href="./credits.html">credits</a> and <a href="./THIRD-PARTY-NOTICES.txt">third-party notices</a>.
+      </p>
+    </div>
+    <script src="js/boot.js"></script>
+    <script src="js/jsfxr.js"></script>
+    <script src="js/util.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/definitions.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/text.js"></script>
+    <script src="js/hero.js"></script>
+    <script src="js/enemy.js"></script>
+    <script src="js/bullet.js"></script>
+    <script src="js/explosion.js"></script>
+    <script src="js/powerup.js"></script>
+    <script src="js/particle.js"></script>
+    <script src="js/particleemitter.js"></script>
+    <script src="js/textpop.js"></script>
+    <script src="js/levelpop.js"></script>
+    <script src="js/button.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>

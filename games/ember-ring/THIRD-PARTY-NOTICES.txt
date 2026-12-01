@@ -1,0 +1,32 @@
+Ember Ring third-party notices
+==============================
+
+This package includes code adapted from:
+
+  Radius Raid
+  Copyright (c) 2014 Jack Rugile
+  License: MIT (see JR-SOURCE-LICENSE.txt and LICENSE.txt)
+  https://github.com/jackrugile/radius-raid-js13k
+  Source revision: 361ab5166570cfc8a29a4fc15c9afba566117b66
+
+  JSFXR
+  Copyright Markus Neubrand
+  License: Apache License 2.0 (see licenses/Apache-2.0-jsfxr.txt)
+  https://github.com/mneubrand/jsfxr
+  The bundled js/jsfxr.js is the copy shipped with Radius Raid.
+  This package plays the generated tones through the Web Audio API
+  instead of data: audio URLs.
+
+Fonts:
+
+  Fraunces (display type, subset)
+  Copyright 2019 The Fraunces Project Authors
+  License: SIL Open Font License 1.1 (see licenses/OFL-Fraunces.txt)
+  https://github.com/undercasetype/Fraunces
+
+  IBM Plex Sans (interface type, subset)
+  Copyright 2017 IBM Corp. and the IBM Plex project authors
+  License: SIL Open Font License 1.1 (see licenses/OFL-IBM-Plex-Sans.txt)
+  https://github.com/IBM/plex
+
+Ember Ring is not Radius Raid, is not Asteroids, and is not affiliated with Atari.
