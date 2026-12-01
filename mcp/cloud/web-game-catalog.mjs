@@ -76,6 +76,15 @@ export const webGames = [
     votes: 0,
   },
   {
+    id: 'nacre-court',
+    title: 'Nacre Court',
+    url: 'https://oddbout.com/games/nacre-court/',
+    studio: 'ODDBOUT',
+    tags: ['puzzle', 'sliding', 'guest-play'],
+    description: '같은 등급을 밀어 붙여 하나로 만들고, 진주층 타일이 나타날 때까지 고요한 코트를 지킵니다.',
+    votes: 0,
+  },
+  {
     id: 'subway-surfers',
     title: 'Subway Surfers',
     url: 'https://poki.com/en/g/subway-surfers',
