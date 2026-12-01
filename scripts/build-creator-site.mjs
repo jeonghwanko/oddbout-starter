@@ -190,6 +190,12 @@ if (existsSync(embedMicaScreenModule) && existsSync(join(output, 'games/mica-scr
   const { embedMicaScreenGame } = await import(pathToFileURL(embedMicaScreenModule).href);
   await embedMicaScreenGame(output);
 }
+
+const embedFloeFieldModule = join(source, 'tools/ai-fighter/embed-floe-field-game.mjs');
+if (existsSync(embedFloeFieldModule) && existsSync(join(output, 'games/floe-field/intro.html'))) {
+  const { embedFloeFieldGame } = await import(pathToFileURL(embedFloeFieldModule).href);
+  await embedFloeFieldGame(output);
+}
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
   const homepage = await readFile(homePath, 'utf8');

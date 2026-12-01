@@ -13,6 +13,7 @@ export const gameArt = {
   'nacre-court': 'https://oddbout.com/games/nacre-court/media/nacre-court-cover.webp',
   'ashlar-drop': 'https://oddbout.com/games/ashlar-drop/media/ashlar-drop-cover.webp',
   'mica-screen': 'https://oddbout.com/games/mica-screen/media/mica-screen-cover.webp',
+  'floe-field': 'https://oddbout.com/games/floe-field/media/floe-field-cover.webp',
   'subway-surfers':
     'https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=720,height=720,fit=cover,f=webp/51546e43d8d4e544f5a4fa0341d958d3/subway-surfers-logo.png',
   'retro-bowl':
