@@ -180,6 +180,11 @@ if (existsSync(embedNacreCourtModule) && existsSync(join(output, 'games/nacre-co
   const { embedNacreCourtGame } = await import(pathToFileURL(embedNacreCourtModule).href);
   await embedNacreCourtGame(output);
 }
+const embedAshlarDropModule = join(source, 'tools/ai-fighter/embed-ashlar-drop-game.mjs');
+if (existsSync(embedAshlarDropModule) && existsSync(join(output, 'games/ashlar-drop/intro.html'))) {
+  const { embedAshlarDropGame } = await import(pathToFileURL(embedAshlarDropModule).href);
+  await embedAshlarDropGame(output);
+}
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
   const homepage = await readFile(homePath, 'utf8');

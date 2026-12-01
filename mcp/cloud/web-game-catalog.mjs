@@ -85,6 +85,15 @@ export const webGames = [
     votes: 0,
   },
   {
+    id: 'ashlar-drop',
+    title: 'Ashlar Drop',
+    url: 'https://oddbout.com/games/ashlar-drop/',
+    studio: 'ODDBOUT',
+    tags: ['puzzle', 'falling-block', 'guest-play'],
+    description: '다듬은 돌을 내려 자리를 잡고, 고요한 애슐러 벽에서 한 켜를 비웁니다.',
+    votes: 0,
+  },
+  {
     id: 'subway-surfers',
     title: 'Subway Surfers',
     url: 'https://poki.com/en/g/subway-surfers',
