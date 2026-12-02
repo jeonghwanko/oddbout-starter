@@ -1,4 +1,13 @@
 {
+  "../../st-work/crashbang-heroes/kaito_web/node_modules/@supabase/supabase-js/dist/index.mjs": {
+    "file": "assets/dist-Dr_VjXuP.js",
+    "name": "dist",
+    "src": "../../st-work/crashbang-heroes/kaito_web/node_modules/@supabase/supabase-js/dist/index.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "_dist-C9fd7Nwh.js"
+    ]
+  },
   "_ArenaArtCatalog-BNI8wRuD.js": {
     "file": "assets/ArenaArtCatalog-BNI8wRuD.js",
     "name": "ArenaArtCatalog",
@@ -806,7 +815,7 @@
       "_arenaRankings-Dewxwyy0.js"
     ],
     "dynamicImports": [
-      "node_modules/@supabase/supabase-js/dist/index.mjs"
+      "../../st-work/crashbang-heroes/kaito_web/node_modules/@supabase/supabase-js/dist/index.mjs"
     ]
   },
   "_boundedResponse-CxNSslQ1.js": {
@@ -1206,7 +1215,7 @@
       "_preload-helper-DclECHGd.js"
     ],
     "dynamicImports": [
-      "node_modules/@supabase/supabase-js/dist/index.mjs"
+      "../../st-work/crashbang-heroes/kaito_web/node_modules/@supabase/supabase-js/dist/index.mjs"
     ]
   },
   "_oddboutShopServer-NXjjFv1B.js": {
@@ -3608,15 +3617,6 @@
       "assets/g-logo-CpxN0HWb.png"
     ]
   },
-  "node_modules/@supabase/supabase-js/dist/index.mjs": {
-    "file": "assets/dist-Dr_VjXuP.js",
-    "name": "dist",
-    "src": "node_modules/@supabase/supabase-js/dist/index.mjs",
-    "isDynamicEntry": true,
-    "imports": [
-      "_dist-C9fd7Nwh.js"
-    ]
-  },
   "privacy.html": {
     "file": "assets/privacy-DoFLMX_b.js",
     "name": "privacy",
@@ -5349,7 +5349,7 @@
     "src": "src/creator/portal/art/shots/shale-warren.webp"
   },
   "src/creator/portal/art/shots/silt-tray.webp": {
-    "file": "assets/silt-tray-DhA_gmI1.webp",
+    "file": "assets/silt-tray-5ykAjoVf.webp",
     "src": "src/creator/portal/art/shots/silt-tray.webp"
   },
   "src/creator/portal/art/silt-tray-logo.svg": {
@@ -5357,7 +5357,7 @@
     "src": "src/creator/portal/art/silt-tray-logo.svg"
   },
   "src/creator/portal/art/silt-tray.webp": {
-    "file": "assets/silt-tray-BkLH72l5.webp",
+    "file": "assets/silt-tray-iulZceZL.webp",
     "src": "src/creator/portal/art/silt-tray.webp"
   },
   "src/creator/portal/art/wallcarve-first-bank.webp": {
