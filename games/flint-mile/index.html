@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Flint Mile</title>
+  <meta name="twitter:image" content="https://oddbout.com/games/flint-mile/media/flint-mile-cover.webp">
+  <meta property="og:url" content="https://oddbout.com/games/flint-mile/">
+    <link rel="canonical" href="https://oddbout.com/games/flint-mile/">
+    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="Hold the line on a dusk flint road, pass the quiet traffic, and chase a cleaner lap.">
+    <meta property="og:title" content="Flint Mile">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Hold the line on a dusk flint road, pass the quiet traffic, and chase a cleaner lap.">
+    <meta property="og:image" content="https://oddbout.com/games/flint-mile/media/flint-mile-cover.webp">
+    <meta name="theme-color" content="#e7e2d8">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="apple-touch-icon" href="./favicon.svg">
+    <link rel="stylesheet" href="./style/main.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; media-src 'self'">
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="title"><img src="./media/logo.svg" width="1020" height="230" alt="Flint Mile"></h1>
+      <p class="game-intro">Hold the line on a dusk flint road, pass the quiet traffic, and chase a cleaner lap.</p>
+      <div class="court-wrap">
+        <div id="racer">
+          <div id="hud">
+            <span id="speed" class="hud"><span id="speed_value" class="value">0</span> mph</span>
+            <span id="current_lap_time" class="hud">Time <span id="current_lap_time_value" class="value">0.0</span></span>
+            <span id="last_lap_time" class="hud is-hidden">Last <span id="last_lap_time_value" class="value">0.0</span></span>
+            <span id="fast_lap_time" class="hud">Best <span id="fast_lap_time_value" class="value">0.0</span></span>
+          </div>
+          <canvas id="canvas" width="1024" height="768">This road needs a browser that can draw on a canvas.</canvas>
+          <p id="loading">Loading the mile…</p>
+          <div class="pads" aria-hidden="true">
+            <button type="button" id="pad-left">Left</button>
+            <button type="button" id="pad-brake">Brake</button>
+            <button type="button" id="pad-go">Drive</button>
+            <button type="button" id="pad-right">Right</button>
+          </div>
+        </div>
+      </div>
+      <p class="game-explanation">
+        <strong class="important">How to play:</strong> Drive with the arrow keys or WASD. Up or W accelerates, Down or S brakes, and Left, Right, A, or D steers. On a phone, use the pads under the road. Chase a cleaner lap.
+      </p>
+      <hr>
+      <p class="game-credit">
+        Flint Mile is adapted from open-source code by <a href="https://github.com/jakesgordon/javascript-racer">Jake Gordon</a> (MIT, 2012–2016). The original sprite sheet — placeholder art borrowed from the old Genesis version of OutRun — and the Lucky Lion Studios music, which is licensed only for that project, are not included. Pictures in this package were drawn for Flint Mile. This is not OutRun, and it is not affiliated with Sega. See <a href="./credits.html">credits</a> and <a href="./THIRD-PARTY-NOTICES.txt">third-party notices</a>.
+      </p>
+    </div>
+    <script src="js/common.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+Flint Mile third-party notices
+==============================
+
+This package includes code adapted from:
+
+  Javascript Racer
+  Copyright (c) 2012, 2013, 2014, 2015, 2016 Jake Gordon and contributors
+  License: MIT (see JAKESGORDON-SOURCE-LICENSE.txt and LICENSE.txt).
+  https://github.com/jakesgordon/javascript-racer
+  Source revision: 3e8a060b5900755db27f899612a74a77427c853e
+
+The original repository also bundled:
+
+  * images/sprites.png and images/background.png. The README describes
+    the sprite graphics as placeholder art borrowed from the old Genesis
+    version of OutRun. Those pictures are not included. Pictures in this
+    package were drawn for Flint Mile.
+  * music/racer.ogg and music/racer.mp3 from Lucky Lion Studios, licensed
+    only for the original Javascript Racer project and not to be
+    reproduced. That music is not included, and this package has no
+    soundtrack.
+  * stats.js, a FPS counter by mr.doob. It is not included.
+
+Fonts:
+
+  Fraunces (display type, subset)
+  Copyright 2019 The Fraunces Project Authors
+  License: SIL Open Font License 1.1 (see licenses/OFL-Fraunces.txt)
+  https://github.com/undercasetype/Fraunces
+
+  IBM Plex Sans (interface type, subset)
+  Copyright 2017 IBM Corp. and the IBM Plex project authors
+  License: SIL Open Font License 1.1 (see licenses/OFL-IBM-Plex-Sans.txt)
+  https://github.com/IBM/plex
+
+Flint Mile is not Javascript Racer, is not OutRun, and is not affiliated with Sega.
