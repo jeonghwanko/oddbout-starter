@@ -211,6 +211,12 @@ if (existsSync(embedShaleWarrenModule) && existsSync(join(output, 'games/shale-w
   const { embedShaleWarrenGame } = await import(pathToFileURL(embedShaleWarrenModule).href);
   await embedShaleWarrenGame(output);
 }
+
+const embedFlintMileModule = join(source, 'tools/ai-fighter/embed-flint-mile-game.mjs');
+if (existsSync(embedFlintMileModule) && existsSync(join(output, 'games/flint-mile/intro.html'))) {
+  const { embedFlintMileGame } = await import(pathToFileURL(embedFlintMileModule).href);
+  await embedFlintMileGame(output);
+}
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
   const homepage = await readFile(homePath, 'utf8');
