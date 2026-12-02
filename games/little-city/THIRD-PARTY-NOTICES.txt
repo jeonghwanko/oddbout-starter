@@ -1,0 +1,44 @@
+Little City third-party notices
+===============================
+
+This folder is a built copy of Little City, unchanged except for the build
+flags below, hosted at https://oddbout.com/games/little-city/.
+
+  Little City
+  Copyright (c) 2026 Derek Yao and contributors
+  License: MIT (see LC-SOURCE-LICENSE.txt)
+  https://github.com/yaoderek/littlecity.io
+  Source revision: b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4
+  Play the original at https://littlecity.io/
+
+How this copy was built (on the source revision above):
+
+  npm ci --ignore-scripts
+  VITE_POSTHOG_KEY= VITE_FORUM_URL= npx vite build --base ./
+
+  - VITE_POSTHOG_KEY is empty, so this copy sends no analytics.
+  - VITE_FORUM_URL is empty, so this copy has no town forum and makes no
+    requests to towns.littlecity.io.
+  - From the build output, the standalone-site files were left out:
+    preview.mp4, og.jpg, the PNG/ICO icons, manifest.webmanifest, gallery/,
+    move.html, robots.txt, llms.txt and the search-engine key file.
+    index.html lost only the <link> tags for those files, and its two
+    site links (/about/, /guide/) now point at https://littlecity.io/.
+  - The page keeps its canonical address https://littlecity.io/ and its
+    links back to littlecity.io.
+
+Inside the build:
+
+  - Town art: drawn in code by the game; there are no art files for the town.
+  - Background music (music/*.mp3): written by the Little City authors in
+    tools/music of the source repository and played with FreePats'
+    "Upright Piano KW" SoundFont (CC0).
+  - Guide clips and stills (guide/): recorded from the game by its authors.
+  - oddbout.com's cover and card images for this game (public/art/little-city,
+    src/creator/portal/art/little-city.webp and shots/little-city.webp) are cut
+    from the source repository's docs/readme/welcome.jpg.
+
+three.js
+  Copyright (c) 2010-2026 three.js authors
+  License: MIT (see licenses/MIT-three.js.txt)
+  https://github.com/mrdoob/three.js
