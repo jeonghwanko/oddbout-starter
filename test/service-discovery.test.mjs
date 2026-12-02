@@ -156,5 +156,7 @@ test('the site build hands the sitemap every published page, not a list of its o
   const builder = await readFile(new URL('../scripts/build-creator-site.mjs', import.meta.url), 'utf8');
   assert.match(builder, /const publishedPages = await publishedHtmlPages\(output\);/);
   assert.match(builder, /writeSiteDiscovery\(output, config\.siteUrl, publishedPages, \{/);
-  assert.match(builder, /otherHosts: Object\.values\(gameSites\)/);
+  // The games' own domains, plus the original's host of an unmodified copy whose page names the original as canonical (Little City).
+  assert.match(builder, /otherHosts: \[\.\.\.Object\.values\(gameSites\)\.map\(site => site\.origin\), \.\.\.copiedOriginHosts\]/);
+  assert.match(builder, /copiedOriginHosts\.push\(LITTLE_CITY_ORIGINAL\)/);
 });
