@@ -71,8 +71,8 @@ export const webGames = [
     title: 'Silt Tray',
     url: 'https://oddbout.com/games/silt-tray/',
     studio: 'ODDBOUT',
-    tags: ['sandbox', 'falling-sand', 'guest-play'],
-    description: '쟁반에 가루를 그리고 바람으로 섞으며, 실트와 물과 씨앗과 불이 제 습관을 찾게 합니다.',
+    tags: ['puzzle', 'falling-sand', 'guest-play'],
+    description: '정해진 모래와 물, 불로 물길을 내고 용암을 식히는 낙하 모래 퍼즐 10단계입니다.',
     votes: 0,
   },
   {
