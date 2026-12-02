@@ -217,6 +217,12 @@ if (existsSync(embedFlintMileModule) && existsSync(join(output, 'games/flint-mil
   const { embedFlintMileGame } = await import(pathToFileURL(embedFlintMileModule).href);
   await embedFlintMileGame(output);
 }
+
+const embedLittleCityModule = join(source, 'tools/ai-fighter/embed-little-city-game.mjs');
+if (existsSync(embedLittleCityModule) && existsSync(join(output, 'games/little-city/intro.html'))) {
+  const { embedLittleCityGame } = await import(pathToFileURL(embedLittleCityModule).href);
+  await embedLittleCityGame(output);
+}
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
   const homepage = await readFile(homePath, 'utf8');
