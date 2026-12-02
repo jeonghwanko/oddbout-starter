@@ -219,9 +219,14 @@ if (existsSync(embedFlintMileModule) && existsSync(join(output, 'games/flint-mil
 }
 
 const embedLittleCityModule = join(source, 'tools/ai-fighter/embed-little-city-game.mjs');
+// Little City is an unmodified copy whose game page names the original (littlecity.io) as canonical. That host owns the copy,
+// so the sitemap leaves the page out instead of stopping the build (writeSiteDiscovery otherHosts).
+/** @type {string[]} */
+const copiedOriginHosts = [];
 if (existsSync(embedLittleCityModule) && existsSync(join(output, 'games/little-city/intro.html'))) {
-  const { embedLittleCityGame } = await import(pathToFileURL(embedLittleCityModule).href);
+  const { embedLittleCityGame, LITTLE_CITY_ORIGINAL } = await import(pathToFileURL(embedLittleCityModule).href);
   await embedLittleCityGame(output);
+  copiedOriginHosts.push(LITTLE_CITY_ORIGINAL);
 }
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
@@ -242,7 +247,7 @@ const gameSites = await readFile(join(source, 'src/platform/game-sites.json'), '
   () => ({}),
 );
 await writeSiteDiscovery(output, config.siteUrl, publishedPages, {
-  otherHosts: Object.values(gameSites).map(site => site.origin),
+  otherHosts: [...Object.values(gameSites).map(site => site.origin), ...copiedOriginHosts],
   required: ['index.html', ...policyFiles.filter(file => file.endsWith('.html')), ...updatesOutput.pages],
 });
 // The game's public 404 belongs to another site and links to the domain root, which is not ours.
