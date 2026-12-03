@@ -1,8 +1,0 @@
-import{n as e}from"./accountControl-D0UswlJZ.js";import{n as t}from"./siteInquiryDialog-BSx5gmCz.js";import{i as n}from"./portalCatalog-CSgOeMk_.js";import{o as r}from"./siteRoutes-B9mRDow2.js";/* empty css               */function i(e,t=`./`,i=!1,a){let{home:o,t:s,label:c}=n(e),l=t+o.slice(2),u=i?`h1`:`div`,d=(n,i)=>`<a href="${t+r[n][e].slice(2)}"${a===n?` aria-current="page"`:``}>${i}</a>`;return`<header class="portal-mast" data-portal-root="${t}" lang="${e}">
-    <div class="portal-mast-inner">
-      <${u} class="portal-brand"><a href="${l}#top"><img src="${t}art/ui/oddbout-logo.webp" alt="ODDBOUT"><span lang="en">Agents go all out</span></a></${u}>
-      <nav class="portal-primary" aria-label="${s(`주 메뉴`,`Main menu`,`メインメニュー`)}">
-        ${d(`content`,c.contentNav)}${d(`tools`,c.toolsNav)}${d(`git-public`,c.gitPublic)}${d(`make`,c.make)}
-      </nav>
-      <a data-portal-account href="${t}account?lang=${e}">${c.login}</a>
-    </div></header>`}function a(n){let r=document.querySelector(`.portal-mast`);if(!r||!r.querySelector(`[data-portal-account]`))return;let a=r.dataset.portalRoot??`./`;if(r.lang!==n){let e=document.createElement(`template`),t=document.body.dataset.portalSection;e.innerHTML=i(n,a,!!r.querySelector(`h1`),t===`content`||t===`tools`||t===`git-public`||t===`make`?t:void 0);let o=e.content.firstElementChild;r.replaceWith(o),r=o}let o=e(n,{variant:`site`,slot:!0,root:a,onFeedback:(e,n)=>t(e,n,`feedback`)});r.querySelector(`[data-portal-account]`).replaceWith(o.element)}export{a as t};
