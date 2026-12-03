@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Floe Field</title>
+  <meta name="twitter:image" content="https://oddbout.com/games/floe-field/media/floe-field-cover.webp">
+  <meta property="og:url" content="https://oddbout.com/games/floe-field/">
+    <link rel="canonical" href="https://oddbout.com/games/floe-field/">
+    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="Steer a small skiff through a quiet dusk field and split drifting ice floes.">
+    <meta property="og:title" content="Floe Field">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Steer a small skiff through a quiet dusk field and split drifting ice floes.">
+    <meta property="og:image" content="https://oddbout.com/games/floe-field/media/floe-field-cover.webp">
+    <meta name="theme-color" content="#e6ecf0">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="apple-touch-icon" href="./favicon.svg">
+    <link rel="stylesheet" href="./style/main.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; media-src 'self'">
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="title"><img src="./media/logo.svg" width="1020" height="230" alt="Floe Field"></h1>
+      <p class="game-intro">Steer a small skiff through a quiet dusk field and split the drifting floes.</p>
+      <div class="court-wrap">
+        <div id="floe-field">
+          <canvas id="canvas" width="780" height="540">
+            <div class="unsupported">This field needs a browser that can draw on a canvas.</div>
+          </canvas>
+          <div id="controls">
+            <input id="sound" type="checkbox">
+            <label for="sound">sound</label>
+          </div>
+          <div id="touch-pads">
+            <button type="button" id="up" class="pad pad-up">push</button>
+            <button type="button" id="left" class="pad pad-left">turn</button>
+            <button type="button" id="right" class="pad pad-right">turn</button>
+            <button type="button" id="space" class="pad pad-send">send</button>
+          </div>
+        </div>
+      </div>
+      <p class="game-explanation">
+        <strong class="important">How to play:</strong> Press <strong>space</strong> (or touch the field) to begin. Turn with the arrow keys or A and D, push with up or W, and send a spark with space. Split every floe, and keep clear of the long raft that crosses the water. P pauses, M toggles sound.
+      </p>
+      <hr>
+      <p class="game-credit">
+        Floe Field is adapted from open-source code by <a href="https://github.com/dmcinnes/HTML5-Asteroids">Doug McInnes</a> (MIT, 2010). It is not Asteroids and is not affiliated with Atari. See <a href="./credits.html">credits</a> and <a href="./THIRD-PARTY-NOTICES.txt">third-party notices</a>.
+      </p>
+    </div>
+    <script src="js/game.js"></script>
+  </body>
+</html>

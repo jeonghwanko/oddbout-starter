@@ -1,72 +1,93 @@
 <!doctype html>
-<html lang="en">
-  <head>
-<script data-oddbout-consent-defaults>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};if(!window.oddboutConsentDefaultsSet){window.oddboutConsentDefaultsSet=true;window.gtag('consent','default',{"ad_storage":"denied","ad_user_data":"denied","ad_personalization":"denied","analytics_storage":"denied","region":["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"],"wait_for_update":500});}</script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Super Jelly Merge</title>
-    <meta name="description" content="Drop matching jellies to merge them into bigger ones. A free oddbout puzzle you can play in the browser, no login." />
-    <meta name="theme-color" content="#142b26" />
-    <link rel="icon" href="./art/merge/icon.svg?v=25fb2cec" type="image/svg+xml" />
-    <link rel="canonical" href="https://oddbout.com/games/merge/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Super Jelly Merge" />
-    <meta property="og:description" content="Drop matching jellies to merge them into bigger ones. Free in your browser, no login." />
-    <meta property="og:url" content="https://oddbout.com/games/merge/" />
-    <meta property="og:image" content="https://oddbout.com/games/merge/art/merge/og.webp" />
-    <meta property="og:image:type" content="image/webp" />
-    <meta property="og:image:width" content="2400" />
-    <meta property="og:image:height" content="1260" />
-    <meta property="og:image:alt" content="Super Jelly Merge title with a row of smiling oddbout jellies" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://oddbout.com/games/merge/art/merge/og.webp" />
-    <style>html,body{background:#142b26;margin:0}noscript{color:#fff0c5;padding:16px;font:16px system-ui,sans-serif;display:block}</style>
-    <script type="module" crossorigin src="./assets/merge-DzDsVXnQ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/merge-H_dh4CIP.css">
-      <link rel="icon" href="./favicon.ico" sizes="32x32" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-  </head>
-  <body>
-    <div id="app">
-      <section id="title-screen" class="screen">
-        <p class="brand">oddbout</p>
-        <h1 class="logo"><img class="title-logo" src="./art/merge/logo.svg?v=25fb2cec" width="740" height="250" alt="Super Jelly Merge"></h1>
-        <button type="button" id="play-btn" class="btn primary">Play</button>
-        <p class="hint">Drag to aim. Release to drop.<br>Match two of the same size.</p>
-        <p class="credit">Based on an MIT-licensed game by Sergio Soriano.</p>
-      </section>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super Jelly Merge</title>
+<meta name="description" content="Drop matching jellies to merge them into bigger ones. A free oddbout puzzle you can play in the browser, no login." />
+<link rel="icon" href="./art/merge/icon.svg?v=25fb2cec" type="image/svg+xml" />
+<link rel="canonical" href="https://oddbout.com/games/merge/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Super Jelly Merge" />
+<meta property="og:description" content="Drop matching jellies to merge them into bigger ones. Free in your browser, no login." />
+<meta property="og:url" content="https://oddbout.com/games/merge/" />
+<meta property="og:image" content="https://oddbout.com/games/merge/art/merge/og.webp" />
+<meta property="og:image:type" content="image/webp" />
+<meta property="og:image:width" content="2400" />
+<meta property="og:image:height" content="1260" />
+<meta property="og:image:alt" content="Super Jelly Merge title with a row of smiling oddbout jellies" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://oddbout.com/games/merge/art/merge/og.webp" />
+<link rel="icon" href="./favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<style>
+@font-face{font-family:Portal Pretendard;src:url(/fonts/Pretendard-Regular.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Portal Pretendard;src:url(/fonts/Pretendard-Bold.woff2);font-weight:700;font-display:swap}
+.portal-mast{border-bottom:1px solid #dbe0db;background:#fbfcf9;color:#18201d;font:16px/1.45 "Portal Pretendard",sans-serif}
+.portal-mast-inner{width:min(calc(100% - clamp(36px,8vw,112px)),1220px);margin-inline:auto;min-height:88px;display:flex;align-items:center;gap:clamp(18px,3vw,44px)}
+.portal-mast .portal-brand{margin:0 auto 0 0;line-height:0}
+.portal-brand a{display:inline-flex;flex-direction:column;align-items:center;color:var(--pal-oddbout-ink);text-decoration:none}
+.portal-brand img{width:clamp(112px,12vw,171px);height:auto;clip-path:polygon(0 0,100% 0,100% 100%,66% 100%,66% 72%,25% 72%,25% 100%,0 100%)}
+.portal-brand span{font:italic 700 clamp(9px,.8vw,12px)/1.25 "Portal Pretendard",sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.portal-primary{display:flex;align-items:center;gap:clamp(18px,2.6vw,38px);font-weight:700;letter-spacing:-.025em}
+.portal-primary a{padding-block:12px;color:inherit;text-decoration:none}
+.portal-primary a:hover{text-decoration:underline;text-underline-offset:4px}
+.portal-primary a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.portal-mast a:focus-visible,.portal-mast button:focus-visible{outline:3px solid #3d7960;outline-offset:3px}
+.portal-mast [data-portal-account],.portal-mast .oddbout-account.oddbout-account-slot .oddbout-account-button{display:inline-flex;align-items:center;gap:7px;box-sizing:border-box;min-height:38px;padding:0 15px;border:1px solid #bfc7c0;border-radius:30px;background:transparent;color:inherit;font:700 14px "Portal Pretendard",sans-serif;text-decoration:none;box-shadow:none}
+.portal-mast .oddbout-account-slot:not(.is-signed-in) .oddbout-account-button::before{content:"";width:16px;height:16px;background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318201d' stroke-width='1.6'%3E%3Ccircle cx='12' cy='8' r='3.5'/%3E%3Cpath d='M5 20v-1.5a7 7 0 0 1 14 0V20'/%3E%3C/svg%3E")}
+@media(max-width:760px){
+  .portal-mast-inner{min-height:72px;gap:18px}
+}
+@media(max-width:570px){
+  .portal-mast-inner{display:grid;grid-template-columns:1fr auto;gap:0;padding-top:14px}
+  .portal-mast .oddbout-account,.portal-mast [data-portal-account]{grid-column:2;grid-row:1}
+  .portal-primary{grid-column:1/-1;grid-row:2;gap:24px;margin-top:6px;font-size:14px}
+}
 
-      <section id="play-screen" class="screen" hidden>
-        <header class="hud">
-          <div class="stat">
-            <span class="label">Score</span>
-            <span id="score">0</span>
-          </div>
-          <div class="stat">
-            <span class="label">Best</span>
-            <span id="best">0</span>
-          </div>
-          <div class="next">
-            <span class="label">Next</span>
-            <canvas id="next-canvas" width="88" height="88"></canvas>
-          </div>
-          <div class="evo" aria-label="Merge order">
-            <canvas id="evo-canvas" width="660" height="88"></canvas>
-          </div>
-        </header>
-        <div class="bowl-wrap">
-          <canvas id="bowl"></canvas>
-        </div>
-        <div id="over-card" class="over-card" hidden>
-          <h2>Pile full</h2>
-          <p class="over-score"><span class="label">Score</span> <strong id="over-score">0</strong></p>
-          <p class="over-best"><span class="label">Best</span> <span id="over-best">0</span></p>
-          <button type="button" id="retry-btn" class="btn primary">Retry</button>
-        </div>
-      </section>
-    </div>
-    <noscript>Enable JavaScript to play Super Jelly Merge.</noscript>
-    <div data-directory-root="https://oddbout.com/"></div>
-  </body>
-</html>
+:root{--pal-oddbout-ink:#071923}
+html,body{height:100%;margin:0;background:#fbfcf9}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.portal-mast{flex:none}
+.portal-mast-inner{min-height:64px}
+.portal-brand img{width:clamp(104px,10vw,140px)}
+.game-frame{flex:1;display:block;width:100%;min-height:0;border:0;background:#000}
+@media(max-height:520px){
+  .portal-mast-inner{display:flex;min-height:44px;padding-top:0;gap:18px}
+  .portal-brand span,.portal-mast [data-portal-account]{display:none}
+  .portal-brand img{width:88px}
+  .portal-primary{margin-top:0;font-size:13px}
+}</style>
+</head>
+<body><header class="portal-mast" data-portal-root="/" lang="ko">
+    <div class="portal-mast-inner">
+      <div class="portal-brand"><a href="/#top"><img src="/art/ui/oddbout-logo.webp" alt="ODDBOUT"><span lang="en">Agents go all out</span></a></div>
+      <nav class="portal-primary" aria-label="주 메뉴">
+        <a href="/content/" aria-current="page">콘텐츠</a><a href="/tools/">툴</a><a href="/git-public/">Git Public</a><a href="/make/">만들기</a>
+      </nav>
+      <a data-portal-account href="/account?lang=ko">로그인</a>
+    </div></header>
+<template id="mast-en"><header class="portal-mast" data-portal-root="/" lang="en">
+    <div class="portal-mast-inner">
+      <div class="portal-brand"><a href="/home/en/#top"><img src="/art/ui/oddbout-logo.webp" alt="ODDBOUT"><span lang="en">Agents go all out</span></a></div>
+      <nav class="portal-primary" aria-label="Main menu">
+        <a href="/content/en/" aria-current="page">Content</a><a href="/tools/en/">Tools</a><a href="/git-public/en/">Git Public</a><a href="/make/en/">Make</a>
+      </nav>
+      <a data-portal-account href="/account?lang=en">Log in</a>
+    </div></header></template><template id="mast-ja"><header class="portal-mast" data-portal-root="/" lang="ja">
+    <div class="portal-mast-inner">
+      <div class="portal-brand"><a href="/home/ja/#top"><img src="/art/ui/oddbout-logo.webp" alt="ODDBOUT"><span lang="en">Agents go all out</span></a></div>
+      <nav class="portal-primary" aria-label="メインメニュー">
+        <a href="/content/ja/" aria-current="page">コンテンツ</a><a href="/tools/ja/">ツール</a><a href="/git-public/ja/">Git Public</a><a href="/make/ja/">つくる</a>
+      </nav>
+      <a data-portal-account href="/account?lang=ja">ログイン</a>
+    </div></header></template>
+<iframe class="game-frame" src="play.html" title="Super Jelly Merge" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+<script>(function(){
+var frame=document.querySelector(".game-frame");
+var lang=(navigator.language||"").slice(0,2);
+if(lang==="en"||lang==="ja"){var t=document.getElementById("mast-"+lang);var m=document.querySelector(".portal-mast");if(t&&m)m.replaceWith(t.content.firstElementChild);}
+if(location.search||location.hash)frame.src="play.html"+location.search+location.hash;
+frame.addEventListener("load",function(){try{frame.contentWindow.focus();}catch(e){}});
+frame.focus();
+})();</script>
+</body></html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b16" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="index, follow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>Lumen Wells | ODDBOUT Arcade</title>
+  <meta name="description" content="Pour light into light. Lumen Wells is a free incremental observatory of eight cascading wells." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ODDBOUT Arcade" />
+  <meta property="og:title" content="Lumen Wells | ODDBOUT Arcade" />
+  <meta property="og:description" content="Pour light into light. Eight wells cascade, pulse, and fold at dawn." />
+  <link rel="canonical" href="https://oddbout.com/games/lumen-wells/" />
+  <meta property="og:url" content="https://oddbout.com/games/lumen-wells/" />
+  <meta property="og:image" content="https://oddbout.com/games/lumen-wells/media/lumen-wells-cover.webp" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta property="og:image:alt" content="Lumen Wells: a gold well of light under a twilight sky of eight colored constellations." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://oddbout.com/games/lumen-wells/media/lumen-wells-cover.webp" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="vignette" aria-hidden="true"></div>
+
+  <section id="title-screen" class="screen">
+    <p class="eyebrow">An observatory of light</p>
+    <h1 class="wordmark"><img class="title-logo" src="./media/logo.svg" width="720" height="230" alt="Lumen Wells"></h1>
+    <p class="tagline">Pour light into light.</p>
+    <button type="button" class="cta" id="btn-begin">Open the wells</button>
+    <button type="button" class="text-btn" id="btn-credits-title">Credits</button>
+  </section>
+
+  <section id="game-screen" class="screen hidden" hidden>
+    <header class="hud">
+      <div class="hud-top">
+        <div class="brand-mini">
+          <img class="brand-logo" src="./media/logo.svg" width="720" height="230" alt="">
+        </div>
+        <div class="hud-tools">
+          <button type="button" class="icon-btn" id="btn-mute" aria-label="Mute sound" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path id="mute-icon" fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm13.5 3c0-1.8-1-3.3-2.5-4v8c1.5-.7 2.5-2.2 2.5-4zM16 5.1c2.9 1.2 5 4 5 6.9s-2.1 5.7-5 6.9v-2.1c1.8-.9 3-2.7 3-4.8s-1.2-3.9-3-4.8V5.1z"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-menu" aria-label="Menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M5 7h14v2H5V7zm0 4h14v2H5v-2zm0 4h14v2H5v-2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lumen-block">
+        <p class="lumen-label">Lumen</p>
+        <p class="lumen-value" id="lumen-value">10</p>
+        <p class="lumen-rate" id="lumen-rate">+0 /s</p>
+      </div>
+    </header>
+
+    <div class="prestige-dock" id="prestige-dock"></div>
+
+    <nav class="tabs hidden" id="tabs" hidden>
+      <button type="button" class="tab is-on" data-tab="wells">Wells</button>
+      <button type="button" class="tab" data-tab="dawn">Dawnlight</button>
+    </nav>
+
+    <main id="tab-wells" class="tab-panel">
+      <section class="pulse-card hidden" id="pulse-card" hidden></section>
+      <section class="well-list" id="well-list"></section>
+    </main>
+
+    <main id="tab-dawn" class="tab-panel hidden" hidden>
+      <section class="dawn-head">
+        <p class="eyebrow">After the first dawn</p>
+        <h2>Dawnlight <span id="ip-value">0</span></h2>
+        <p class="hint" id="dawn-count">No dawns yet.</p>
+      </section>
+      <section class="upgrade-grid" id="upgrade-grid"></section>
+      <section class="auto-block" id="auto-block"></section>
+    </main>
+  </section>
+
+  <div id="toast-layer" class="toast-layer" aria-live="polite"></div>
+  <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+  <div id="dawn-modal" class="modal hidden" hidden>
+    <div class="modal-bloom"></div>
+    <div class="modal-card dawn-card">
+      <p class="eyebrow" id="dawn-eyebrow">Dawn</p>
+      <h2 id="dawn-title">The wells overflow</h2>
+      <p class="dawn-ip" id="dawn-ip">+1 Dawnlight</p>
+      <p class="hint" id="dawn-sub">Light collapses into a single seed, then begins again.</p>
+      <button type="button" class="cta" id="btn-dawn-continue">Begin again</button>
+    </div>
+  </div>
+
+  <div id="menu-modal" class="modal hidden" hidden>
+    <div class="modal-card menu-card">
+      <h2>Observatory</h2>
+      <div class="menu-actions">
+        <button type="button" class="ghost-btn" id="btn-export">Copy save</button>
+        <button type="button" class="ghost-btn" id="btn-import">Paste save</button>
+        <button type="button" class="ghost-btn" id="btn-credits">Credits</button>
+        <button type="button" class="ghost-btn danger" id="btn-reset">Reset the observatory</button>
+      </div>
+      <button type="button" class="text-btn" id="btn-menu-close">Close</button>
+    </div>
+  </div>
+
+
+  <footer class="site-foot" id="site-foot">
+    <a href="./credits.html">Credits</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://oddbout.com/">ODDBOUT</a>
+  </footer>
+  <noscript>Lumen Wells needs JavaScript to pour the wells.</noscript>
+
+  <script src="./js/break_infinity.min.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/fx.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>

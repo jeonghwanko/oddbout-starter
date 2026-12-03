@@ -1,251 +1,87 @@
-<!DOCTYPE html>
-<html lang="en" ng-app="rippleChamber" ng-csp>
-  <head>
-    <meta charset="utf-8">
-    <title>Ripple Chamber</title>
-  <meta name="twitter:image" content="https://oddbout.com/games/ripple-chamber/media/ripple-chamber-cover.webp">
-  <meta property="og:url" content="https://oddbout.com/games/ripple-chamber/">
-    <link rel="canonical" href="https://oddbout.com/games/ripple-chamber/">
-    <meta name="robots" content="index, follow">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="description" content="Tap the chamber, gather tracks, and unfold the history of the invisible.">
-    <meta property="og:title" content="Ripple Chamber">
-    <meta property="og:type" content="website">
-    <meta property="og:description" content="Tap the chamber, gather tracks, and unfold the history of the invisible.">
-    <meta property="og:image" content="https://oddbout.com/games/ripple-chamber/media/ripple-chamber-cover.webp">
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-    <link rel="apple-touch-icon" href="./favicon.svg">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#07090F">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <link rel="stylesheet" href="./css/angular-csp.css">
-    <link rel="stylesheet" href="./css/icons.css">
-    <link rel="stylesheet" href="./css/style.css">
-  </head>
-  <body>
-    <nav class="navbar" role="navigation">
-      <div class="container-fluid">
-        <div class="navbar-header">
-          <a class="navbar-brand" href="#" data-toggle="modal" data-target="#myModal" title="About Ripple Chamber">
-            <img src="./media/logo.svg" width="900" height="230" alt="Ripple Chamber">
-          </a>
-          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse" aria-expanded="false" aria-label="Menu">
-            <span class="sr-only">Menu</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-        </div>
-        <div class="collapse navbar-collapse" id="navbar-collapse">
-          <ul class="nav navbar-nav">
-            <li><a href="#" data-toggle="modal" data-target="#achievements-modal"><span class="icon icon-trophy"></span> Records</a></li>
-            <li><a href="#" data-toggle="modal" data-target="#stats-modal"><span class="icon icon-chart"></span> Statistics</a></li>
-            <li class="dropdown" ng-controller="SaveController">
-              <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="icon icon-save"></span> Saved <span ng-cloak>{{ lastSaved | date : 'H:mm' }}</span> <span class="caret"></span></a>
-              <ul class="dropdown-menu" role="menu">
-                <li><a href="#" ng-click="saveNow()"><span class="icon icon-save"></span> Save now</a></li>
-                <li class="divider"></li>
-                <li><a href="#" ng-click="restart()"><span class="icon icon-refresh"></span> Restart</a></li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ripple Chamber</title>
+<meta name="twitter:image" content="https://oddbout.com/games/ripple-chamber/media/ripple-chamber-cover.webp">
+<meta property="og:url" content="https://oddbout.com/games/ripple-chamber/">
+<link rel="canonical" href="https://oddbout.com/games/ripple-chamber/">
+<meta name="robots" content="index, follow">
+<meta name="description" content="Tap the chamber, gather tracks, and unfold the history of the invisible.">
+<meta property="og:title" content="Ripple Chamber">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Tap the chamber, gather tracks, and unfold the history of the invisible.">
+<meta property="og:image" content="https://oddbout.com/games/ripple-chamber/media/ripple-chamber-cover.webp">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" href="./favicon.svg">
+<style>
+@font-face{font-family:Portal Pretendard;src:url(/fonts/Pretendard-Regular.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Portal Pretendard;src:url(/fonts/Pretendard-Bold.woff2);font-weight:700;font-display:swap}
+.portal-mast{border-bottom:1px solid #dbe0db;background:#fbfcf9;color:#18201d;font:16px/1.45 "Portal Pretendard",sans-serif}
+.portal-mast-inner{width:min(calc(100% - clamp(36px,8vw,112px)),1220px);margin-inline:auto;min-height:88px;display:flex;align-items:center;gap:clamp(18px,3vw,44px)}
+.portal-mast .portal-brand{margin:0 auto 0 0;line-height:0}
+.portal-brand a{display:inline-flex;flex-direction:column;align-items:center;color:var(--pal-oddbout-ink);text-decoration:none}
+.portal-brand img{width:clamp(112px,12vw,171px);height:auto;clip-path:polygon(0 0,100% 0,100% 100%,66% 100%,66% 72%,25% 72%,25% 100%,0 100%)}
+.portal-brand span{font:italic 700 clamp(9px,.8vw,12px)/1.25 "Portal Pretendard",sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.portal-primary{display:flex;align-items:center;gap:clamp(18px,2.6vw,38px);font-weight:700;letter-spacing:-.025em}
+.portal-primary a{padding-block:12px;color:inherit;text-decoration:none}
+.portal-primary a:hover{text-decoration:underline;text-underline-offset:4px}
+.portal-primary a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.portal-mast a:focus-visible,.portal-mast button:focus-visible{outline:3px solid #3d7960;outline-offset:3px}
+.portal-mast [data-portal-account],.portal-mast .oddbout-account.oddbout-account-slot .oddbout-account-button{display:inline-flex;align-items:center;gap:7px;box-sizing:border-box;min-height:38px;padding:0 15px;border:1px solid #bfc7c0;border-radius:30px;background:transparent;color:inherit;font:700 14px "Portal Pretendard",sans-serif;text-decoration:none;box-shadow:none}
+.portal-mast .oddbout-account-slot:not(.is-signed-in) .oddbout-account-button::before{content:"";width:16px;height:16px;background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318201d' stroke-width='1.6'%3E%3Ccircle cx='12' cy='8' r='3.5'/%3E%3Cpath d='M5 20v-1.5a7 7 0 0 1 14 0V20'/%3E%3C/svg%3E")}
+@media(max-width:760px){
+  .portal-mast-inner{min-height:72px;gap:18px}
+}
+@media(max-width:570px){
+  .portal-mast-inner{display:grid;grid-template-columns:1fr auto;gap:0;padding-top:14px}
+  .portal-mast .oddbout-account,.portal-mast [data-portal-account]{grid-column:2;grid-row:1}
+  .portal-primary{grid-column:1/-1;grid-row:2;gap:24px;margin-top:6px;font-size:14px}
+}
 
-    <div id="main-content" class="container-fluid col-no-padding">
-      <div class="col-md-3 col-md-3s col-lg-2 col-no-padding visible-md-block visible-lg-block">
-        <div class="panel">
-          <div class="panel-heading"><h2 class="panel-title"><span class="icon icon-cogs"></span> Research</h2></div>
-          <div class="panel-body scrollable large" id="researchLarge">
-            <div id="researchContent" ng-controller="ResearchController as rc">
-              <ul class="media-list" ng-cloak>
-                <li class="media" ng-repeat="r in rc.research" ng-show="rc.isVisible(r)">
-                  <img ng-show="r.state.level > 0" class="research-icon media-object" ng-src="./{{ r.image }}" alt="">
-                  <img ng-hide="r.state.level > 0" class="research-icon media-object" src="./media/icons/unknown.svg" alt="">
-                  <div class="media-body">
-                    <h3 class="media-heading">{{ r.state.level > 0 ? r.name : '?????' }} <span ng-show="r.state.level > 0" class="badge">Level {{ r.state.level }}</span></h3>
-                    <p ng-show="r.state.level > 0">{{ r.description }}</p>
-                    <p ng-show="r.state.level > 0" class="small">Yields <strong>{{ r.state.reputation | niceNumber }}</strong> standing.</p>
-                    <div class="btn-group">
-                      <button class="btn btn-primary" ng-disabled="!rc.isAvailable(r)" ng-click="rc.doResearch(r)"><span class="icon icon-cogs"></span> <small>{{ r.state.cost | niceNumber }} data</small></button>
-                      <button class="btn btn-info {{ r.state.interesting ? 'blink' : '' }}" ng-show="r.state.level > 0" ng-click="rc.showInfo(r)"><span class="icon {{ r.state.interesting ? 'icon-exclamation' : 'icon-info' }}"></span></button>
-                    </div>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="column-lab" class="col-xs-6 col-md-5 col-md-5s col-lg-6 col-no-padding-xs" ng-controller="LabController as lc">
-        <input id="labname" value="{{ lc.lab.state.name }}" ng-model="lc.lab.state.name" ng-cloak aria-label="Chamber name">
-        <div id="detector-holder">
-          <div id="detector" ng-controller="DetectorController as dc">
-            <canvas id="detector-core" width="400" height="400">Your chamber. Tap it to gather tracks.</canvas>
-            <canvas ng-click="dc.click()" id="detector-events" width="400" height="400" class="prevent-select">Your chamber. Tap it to gather tracks.</canvas>
-            <button id="detector-info" class="btn btn-info" type="button" ng-click="lc.showDetectorInfo()" aria-label="About the chamber"><span class="icon icon-info"></span></button>
-          </div>
-        </div>
-        <div class="row status" ng-cloak>
-          <div class="col-xs-4 text-center col-no-padding-xs">
-            <strong>Data</strong>
-            {{ lc.lab.state.data | niceNumber }}
-            <div class="update-value" id="update-data"></div>
-          </div>
-          <div class="col-xs-4 text-center col-no-padding-xs">
-            <strong>Standing</strong>
-            {{ lc.lab.state.reputation | niceNumber }}
-            <div class="update-value" id="update-reputation"></div>
-          </div>
-          <div class="col-xs-4 text-center col-no-padding-xs">
-            <strong>Funding</strong>
-            {{ lc.lab.state.money | currency }}
-            <div class="update-value" id="update-funding"></div>
-          </div>
-        </div>
-      </div>
-
-      <div id="column-side-right" class="visible-md-block visible-lg-block">
-      <div class="col-md-3 col-md-3s col-lg-2 col-no-padding">
-        <div class="panel">
-          <div class="panel-heading"><h2 class="panel-title"><span class="icon icon-users"></span> Staff</h2></div>
-          <div class="panel-body scrollable large" id="hrLarge">
-            <div id="hrContent" ng-controller="HRController as hrc">
-              <ul class="media-list" ng-cloak>
-                <li class="media" ng-repeat="w in hrc.workers" ng-show="hrc.isVisible(w)">
-                  <div class="media-body">
-                    <h3 class="media-heading">{{ w.name }} <span ng-show="w.state.hired > 0" class="badge">{{ w.state.hired | niceNumber }}</span></h3>
-                    <p ng-show="w.state.hired > 0">{{ w.description }}</p>
-                    <p ng-show="w.state.hired > 0" class="small">Produce <strong>{{ w.state.rate | niceNumber }}</strong> data per second.</p>
-                    <button class="btn btn-primary" ng-disabled="!hrc.isAvailable(w)" ng-click="hrc.hire(w)"><span class="icon icon-user"></span> <small>{{ w.state.cost | currency }}</small></button>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-3 col-md-3s col-lg-2 col-no-padding">
-        <div class="panel hidden-xs hidden-sm">
-          <div class="panel-heading"><h2 class="panel-title"><span class="icon icon-wrench"></span> Upgrades</h2></div>
-          <div class="panel-body scrollable large" id="upgradesLarge">
-            <div id="upgradesContent" ng-controller="UpgradesController as uc">
-              <ul class="media-list media-list-no-margin" ng-cloak>
-                <li class="media" ng-show="false"></li>
-                <li class="media" ng-repeat="u in uc.upgrades" ng-show="uc.isVisible(u)">
-                  <div class="media-body">
-                    <h3 class="media-heading"><span class="icon {{ u.icon }} media-object"></span> {{ u.name }}</h3>
-                    <p>{{ u.description }}</p>
-                    <p class="small">{{ u.effect }}</p>
-                    <button class="btn btn-primary" ng-disabled="!uc.isAvailable(u)" ng-click="uc.upgrade(u)"><span class="icon icon-grant"></span> <small>{{ u.cost | currency }}</small></button>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      </div>
-
-      <div id="column-tabs" class="col-xs-6 visible-xs-block visible-sm-block col-no-padding">
-        <ul id="TabList" class="nav nav-tabs" role="tablist">
-          <li class="active"><a href="#research" role="tab" data-toggle="tab"><span class="icon icon-cogs"></span> Research</a></li>
-          <li><a href="#hr" role="tab" data-toggle="tab"><span class="icon icon-users"></span> Staff</a></li>
-          <li><a href="#upgrades" role="tab" data-toggle="tab"><span class="icon icon-wrench"></span> Upgrades</a></li>
-        </ul>
-        <div id="TabContent" class="tab-content">
-          <div class="tab-pane active scrollable" id="research"></div>
-          <div class="tab-pane scrollable" id="hr"></div>
-          <div class="tab-pane scrollable" id="upgrades"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="modal fade" id="infoBox" tabindex="-1" role="dialog" aria-labelledby="infoBoxLabel" aria-hidden="true">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h2 class="modal-title" id="infoBoxLabel"></h2>
-            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
-          </div>
-          <div class="modal-body"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="modal fade" id="achievements-modal" tabindex="-1" role="dialog" aria-labelledby="achievements-label" aria-hidden="true" ng-controller="AchievementsController">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h2 class="modal-title" id="achievements-label"><span class="icon icon-trophy"></span> Records</h2>
-            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
-          </div>
-          <div class="modal-body">
-            <p class="text-center">Progress <span class="label">{{ progress() }} / {{ achievements.length }}</span></p>
-            <ul class="list-group">
-              <li class="list-group-item" ng-repeat="a in achievements | orderBy:'state.timeAchieved' | reverse" ng-show="a.isAchieved()">
-                <span class="icon {{ a.icon }}"></span>
-                {{ a.description }}
-                <span class="badge">{{ a.state.timeAchieved | niceTime }}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="modal fade" id="stats-modal" tabindex="-1" role="dialog" aria-labelledby="stats-label" aria-hidden="true" ng-controller="StatsController">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h2 class="modal-title" id="stats-label"><span class="icon icon-chart"></span> Statistics</h2>
-            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
-          </div>
-          <div class="modal-body">
-            <ul class="list-group">
-              <li class="list-group-item"><span class="icon icon-click"></span> Taps: <strong>{{ lab.state.clicks | niceNumber }}</strong></li>
-              <li class="list-group-item"><span class="icon icon-data"></span> Data used {{ lab.state.dataSpent | niceNumber }} / collected {{ lab.state.dataCollected | niceNumber }}</li>
-              <li class="list-group-item"><span class="icon icon-grant"></span> Funding spent {{ lab.state.moneySpent | niceNumber }} / gathered {{ lab.state.moneyCollected | niceNumber }}</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="achievements-container"></div>
-    <div id="messages-container"></div>
-
-    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h2 class="modal-title" id="myModalLabel">About the chamber</h2>
-            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
-          </div>
-          <div class="modal-body">
-            <p>Ripple Chamber is an independent reskin of the incremental game Particle Clicker. You tap a quiet detector, hire a staff, and watch a history of invisible particles unfold. There is no affiliation with any laboratory or experiment.</p>
-            <p>Progress is stored only in this browser, under keys reserved for this game.</p>
-            <p><a href="./credits.html">Credits and licenses</a></p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <script src="./js/vendor/jquery.min.js"></script>
-    <script src="./js/vendor/angular.min.js"></script>
-    <script src="./js/vendor/bootstrap.min.js"></script>
-    <script src="./js/storage.js"></script>
-    <script src="./js/data.js"></script>
-    <script src="./js/helpers.js"></script>
-    <script src="./js/gameobjects.js"></script>
-    <script src="./js/event.js"></script>
-    <script src="./js/detector.js"></script>
-    <script src="./js/ui.js"></script>
-    <script src="./js/game.js"></script>
-    <script src="./js/app.js"></script>
-  </body>
-</html>
+:root{--pal-oddbout-ink:#071923}
+html,body{height:100%;margin:0;background:#fbfcf9}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.portal-mast{flex:none}
+.portal-mast-inner{min-height:64px}
+.portal-brand img{width:clamp(104px,10vw,140px)}
+.game-frame{flex:1;display:block;width:100%;min-height:0;border:0;background:#000}
+@media(max-height:520px){
+  .portal-mast-inner{display:flex;min-height:44px;padding-top:0;gap:18px}
+  .portal-brand span,.portal-mast [data-portal-account]{display:none}
+  .portal-brand img{width:88px}
+  .portal-primary{margin-top:0;font-size:13px}
+}</style>
+</head>
+<body><header class="portal-mast" data-portal-root="/" lang="ko">
+    <div class="portal-mast-inner">
+      <div class="portal-brand"><a href="/#top"><img src="/art/ui/oddbout-logo.webp" alt="ODDBOUT"><span lang="en">Agents go all out</span></a></div>
+      <nav class="portal-primary" aria-label="주 메뉴">
+        <a href="/content/" aria-current="page">콘텐츠</a><a href="/tools/">툴</a><a href="/git-public/">Git Public</a><a href="/make/">만들기</a>
+      </nav>
+      <a data-portal-account href="/account?lang=ko">로그인</a>
+    </div></header>
+<template id="mast-en"><header class="portal-mast" data-portal-root="/" lang="en">
+    <div class="portal-mast-inner">
+      <div class="portal-brand"><a href="/home/en/#top"><img src="/art/ui/oddbout-logo.webp" alt="ODDBOUT"><span lang="en">Agents go all out</span></a></div>
+      <nav class="portal-primary" aria-label="Main menu">
+        <a href="/content/en/" aria-current="page">Content</a><a href="/tools/en/">Tools</a><a href="/git-public/en/">Git Public</a><a href="/make/en/">Make</a>
+      </nav>
+      <a data-portal-account href="/account?lang=en">Log in</a>
+    </div></header></template><template id="mast-ja"><header class="portal-mast" data-portal-root="/" lang="ja">
+    <div class="portal-mast-inner">
+      <div class="portal-brand"><a href="/home/ja/#top"><img src="/art/ui/oddbout-logo.webp" alt="ODDBOUT"><span lang="en">Agents go all out</span></a></div>
+      <nav class="portal-primary" aria-label="メインメニュー">
+        <a href="/content/ja/" aria-current="page">コンテンツ</a><a href="/tools/ja/">ツール</a><a href="/git-public/ja/">Git Public</a><a href="/make/ja/">つくる</a>
+      </nav>
+      <a data-portal-account href="/account?lang=ja">ログイン</a>
+    </div></header></template>
+<iframe class="game-frame" src="play.html" title="Ripple Chamber" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+<script>(function(){
+var frame=document.querySelector(".game-frame");
+var lang=(navigator.language||"").slice(0,2);
+if(lang==="en"||lang==="ja"){var t=document.getElementById("mast-"+lang);var m=document.querySelector(".portal-mast");if(t&&m)m.replaceWith(t.content.firstElementChild);}
+if(location.search||location.hash)frame.src="play.html"+location.search+location.hash;
+frame.addEventListener("load",function(){try{frame.contentWindow.focus();}catch(e){}});
+frame.focus();
+})();</script>
+</body></html>

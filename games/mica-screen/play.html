@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Mica Screen</title>
+  <meta name="twitter:image" content="https://oddbout.com/games/mica-screen/media/mica-screen-cover.webp">
+  <meta property="og:url" content="https://oddbout.com/games/mica-screen/">
+    <link rel="canonical" href="https://oddbout.com/games/mica-screen/">
+    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="Send a flake across a quiet mica screen until a course of panes falls.">
+    <meta property="og:title" content="Mica Screen">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Send a flake across a quiet mica screen until a course of panes falls.">
+    <meta property="og:image" content="https://oddbout.com/games/mica-screen/media/mica-screen-cover.webp">
+    <meta name="theme-color" content="#ece8e2">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="apple-touch-icon" href="./favicon.svg">
+    <link rel="stylesheet" href="./style/main.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; media-src 'self'">
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="title"><img src="./media/logo.svg" width="1020" height="230" alt="Mica Screen"></h1>
+      <p class="game-intro">Send a flake across the screen and clear a <strong>course</strong> of mica panes.</p>
+      <div class="court-wrap">
+        <div id="mica-screen">
+          <canvas id="canvas">
+            <div class="unsupported">This court needs a browser that can draw on a canvas.</div>
+          </canvas>
+          <div id="levels">
+            <img id="next" class="disabled" src="media/up.svg" width="16" height="10" alt="next course">
+            <img id="prev" class="disabled" src="media/down.svg" width="16" height="10" alt="previous course">
+            <span id="label">course:</span><span id="level"></span>
+          </div>
+          <div id="controls">
+            <input id="sound" type="checkbox">
+            <label for="sound">sound</label>
+          </div>
+          <div id="instructions">
+            <div class="keyboard">
+              <b>space</b> to start<br>
+              <b>left/right</b> to move the sill<br>
+              <b>up/down</b> to change course
+            </div>
+            <div class="touch">
+              <b>touch here</b> to start<br>
+              <b>drag</b> the sill to move
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="game-explanation">
+        <strong class="important">How to play:</strong> Press <strong>space</strong> (or touch the court) to send a flake. Move the sill with the arrow keys, A and D, or by dragging. A full hit course of panes falls away. On the menu, up and down change the course.
+      </p>
+      <hr>
+      <p class="game-credit">
+        Mica Screen is adapted from open-source code by <a href="https://jakesgordon.com/">Jake Gordon</a> (MIT). It is not Breakout or Arkanoid and is not affiliated with Atari or Taito. See <a href="./credits.html">credits</a> and <a href="./THIRD-PARTY-NOTICES.txt">third-party notices</a>.
+      </p>
+    </div>
+    <script src="js/game.js"></script>
+    <script src="js/mica-screen.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/boot.js"></script>
+  </body>
+</html>
