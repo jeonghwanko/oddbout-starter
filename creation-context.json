@@ -588,7 +588,7 @@
   },
   "revision": "b41a9111f10b7feb7c266bd94233bfe4855bec8051fc74872b357db0cf1ff9ad",
   "provenance": {
-    "sourceCommit": "cc1128703c825d5890c6eaf56082cc409e41133a",
+    "sourceCommit": "268d055db05522a5dae79ab5fa4f6a603f410b14",
     "sourceDirty": false,
     "sourceFiles": {
       "tools/ai-fighter/creation-context.mjs": "d53e8fc6ac7857642eab69c46b78f39fe74ec5cd96674a8001bb976bbdd29eaa",
