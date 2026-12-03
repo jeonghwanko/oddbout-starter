@@ -1,0 +1,41 @@
+WebGL Fluid Simulation third-party notices
+==========================================
+
+This folder is a copy of WebGL Fluid Simulation, unchanged except for the
+analytics change below, hosted at https://oddbout.com/games/fluid-sim/.
+
+  WebGL Fluid Simulation
+  Copyright (c) 2017 Pavel Dobryakov
+  License: MIT (see FLUID-SOURCE-LICENSE.txt)
+  https://github.com/PavelDoGreat/WebGL-Fluid-Simulation
+  Source revision: a2d292931f19d9b3b9f564e23e6c32729d2121c3
+  Play the original at https://paveldogreat.github.io/WebGL-Fluid-Simulation/
+
+How this copy differs from the source revision above:
+
+  - index.html: the Google Analytics snippet and the analytics.js script
+    are removed. window.ga is defined as a function that does nothing,
+    because script.js calls ga() when a link button is pressed. This copy
+    sends no analytics.
+  - The package build adds the oddbout.com address (og:url). The game page's
+    canonical address is the original page above.
+  - Left out: screenshot.jpg (README image only), README.md, .github/ and
+    .DS_Store. Everything else, including the settings panel, the author's
+    links (GitHub, Twitter, Discord) and the mobile app promotion, is kept.
+
+Inside the copy:
+
+  - script.js, index.html, iconfont.ttf, logo.png, promo_back.png,
+    app_badge.png, gp_badge.png: from the source repository (MIT).
+    The App Store and Google Play badges are the store owners' marks and
+    link to the original author's app.
+  - LDR_LLL1_0.png: a blue-noise dithering texture from Christoph Peters'
+    "Free blue noise textures" (momentsingraphics.de), released as CC0.
+  - oddbout.com's cover and card images for this copy (public/art/fluid-sim,
+    src/creator/portal/art/fluid-sim.webp and shots/fluid-sim.webp) are cut
+    from the source repository's screenshot.jpg; icon.webp is its logo.png.
+
+dat.GUI (dat.gui.min.js)
+  Copyright 2011 Data Arts Team, Google Creative Lab
+  License: Apache-2.0 (see licenses/Apache-2.0-dat.gui.txt)
+  https://github.com/dataarts/dat.gui
