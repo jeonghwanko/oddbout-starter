@@ -228,6 +228,13 @@ if (existsSync(embedLittleCityModule) && existsSync(join(output, 'games/little-c
   await embedLittleCityGame(output);
   copiedOriginHosts.push(LITTLE_CITY_ORIGINAL);
 }
+const embedFluidSimModule = join(source, 'tools/ai-fighter/embed-fluid-sim-game.mjs');
+// Fluid Simulation is a copy (analytics removed) whose game page names the original (paveldogreat.github.io) as canonical, like Little City.
+if (existsSync(embedFluidSimModule) && existsSync(join(output, 'games/fluid-sim/intro.html'))) {
+  const { embedFluidSimGame, FLUID_SIM_ORIGINAL } = await import(pathToFileURL(embedFluidSimModule).href);
+  await embedFluidSimGame(output);
+  copiedOriginHosts.push(FLUID_SIM_ORIGINAL);
+}
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
   const homepage = await readFile(homePath, 'utf8');
