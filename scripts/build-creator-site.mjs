@@ -235,6 +235,13 @@ if (existsSync(embedFluidSimModule) && existsSync(join(output, 'games/fluid-sim/
   await embedFluidSimGame(output);
   copiedOriginHosts.push(FLUID_SIM_ORIGINAL);
 }
+const embedMoonRoverModule = join(source, 'tools/ai-fighter/embed-moon-rover-game.mjs');
+// REGOLITH (moon-rover) is an unchanged copy whose game page names the original (winchxyz.github.io/moon-rover) as canonical, like Little City.
+if (existsSync(embedMoonRoverModule) && existsSync(join(output, 'games/moon-rover/intro.html'))) {
+  const { embedMoonRoverGame, MOON_ROVER_ORIGINAL } = await import(pathToFileURL(embedMoonRoverModule).href);
+  await embedMoonRoverGame(output);
+  copiedOriginHosts.push(MOON_ROVER_ORIGINAL);
+}
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
   const homepage = await readFile(homePath, 'utf8');
