@@ -1,0 +1,38 @@
+The Golden Line third-party notices
+===================================
+
+This folder is a copy of The Golden Line, hosted at
+https://oddbout.com/games/golden-line/.
+
+  The Golden Line
+  Copyright (c) 2026 Prasenjit (StarKnightt)
+  License: MIT (see GL-SOURCE-LICENSE.txt)
+  https://github.com/StarKnightt/golden-line
+  Source revision: 279ad16b35cb5518c3bb581a433df336e0761625
+  Ride the original at https://starknightt.github.io/golden-line/
+
+What was copied: the built index.html from the source revision, unchanged.
+The original builds it from src/ with Vite into one self-contained file
+that bundles three.js and needs no other file. Left out: src/ (the source
+the file is built from), media/ (screenshots and a reel for the README),
+segments/ and tools/ (video and test scripts), PROMPT.md, package.json,
+pnpm-lock.yaml and vite.config.js.
+
+What was changed: nothing.
+
+Inside the ride:
+
+  - The train, land, trees, water, sky, steam, sound and interface are all
+    generated in code; the page loads no image, model or audio files.
+  - The page sends no analytics and makes no requests outside this folder.
+  - It needs WebGPU (a current Chrome or Edge with a desktop graphics
+    card). Without it the page shows the original's "needs WebGPU" notice.
+  - oddbout.com's cover and card images for this ride (public/art/golden-line,
+    src/creator/portal/art/golden-line.webp and shots/golden-line.webp) are
+    cut from the source repository's media/07-sunset-in-the-fields.webp and
+    media/05-tunnel-exit.webp.
+
+three.js r187 (bundled inside index.html)
+  Copyright 2010-2026 three.js authors
+  License: MIT (see licenses/MIT-three.js.txt)
+  https://github.com/mrdoob/three.js
