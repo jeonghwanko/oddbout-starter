@@ -256,6 +256,12 @@ if (existsSync(embedNaturalDisastersModule) && existsSync(join(output, 'games/na
   await embedNaturalDisastersGame(output);
   copiedOriginHosts.push(NATURAL_DISASTERS_ORIGINAL);
 }
+const embedGoldenLineModule = join(source, 'tools/ai-fighter/embed-golden-line-game.mjs');
+if (existsSync(embedGoldenLineModule) && existsSync(join(output, 'games/golden-line/intro.html'))) {
+  const { embedGoldenLineGame, GOLDEN_LINE_ORIGINAL } = await import(pathToFileURL(embedGoldenLineModule).href);
+  await embedGoldenLineGame(output);
+  copiedOriginHosts.push(GOLDEN_LINE_ORIGINAL);
+}
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
   const homepage = await readFile(homePath, 'utf8');
