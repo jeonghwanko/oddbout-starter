@@ -1,0 +1,40 @@
+ABYSSAL third-party notices
+===========================
+
+This folder is a copy of ABYSSAL (the natural-disasters repository), hosted
+at https://oddbout.com/games/natural-disasters/.
+
+  ABYSSAL
+  Copyright (c) 2026 Davi (Token-Gremlin)
+  License: MIT (see ND-SOURCE-LICENSE.txt)
+  https://github.com/Token-Gremlin/natural-disasters
+  Source revision: d2bae38301ff43bc1d43bfdfd9477a552ca5420b
+  Play the original at https://token-gremlin.github.io/natural-disasters/
+
+What was copied: index.html and src/ as they are in the source revision.
+Left out: docs/ (screenshots for the README), tools/ (screenshot, smoke and
+quality scripts), .github/, the community files (CODE_OF_CONDUCT.md,
+CONTRIBUTING.md, SUPPORT.md), package.json, package-lock.json and
+vite.config.js.
+
+What was changed: the original is bundled with Vite, which resolves the
+bare "three" import and rewrites the "/src/main.js" script path. This copy
+has no build step. index.html gets an import map that points "three" at
+vendor/three/three.module.js, taken unchanged from the three@0.169.0 npm
+package (the version in the source revision's package-lock.json), and its
+script path is now "./src/main.js". Nothing else was changed.
+
+Inside the simulation:
+
+  - Every wave, cloud, raindrop and lightning bolt is generated on the GPU;
+    the source repository ships no texture, mesh or sound files for it.
+  - The page sends no analytics and makes no requests outside this folder.
+  - oddbout.com's cover and card images for it (public/art/natural-disasters,
+    src/creator/portal/art/natural-disasters.webp and
+    shots/natural-disasters.webp) are cut from the source repository's
+    docs/media/violent-storm-sea.png.
+
+three.js 0.169.0 (vendor/three/three.module.js)
+  Copyright 2010-2024 three.js authors
+  License: MIT (see licenses/MIT-three.js.txt)
+  https://github.com/mrdoob/three.js
