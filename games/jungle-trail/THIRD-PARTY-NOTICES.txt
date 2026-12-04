@@ -1,0 +1,37 @@
+Jungle Trail third-party notices
+================================
+
+This folder is a copy of Jungle Trail, hosted at
+https://oddbout.com/games/jungle-trail/.
+
+  Jungle Trail
+  Copyright (c) 2026 Prasenjit (StarKnightt)
+  License: MIT (see JT-SOURCE-LICENSE.txt)
+  https://github.com/StarKnightt/jungle-trail
+  Source revision: f51dd0f1e6bf4541df785478cb435a2d04f9dc36
+  Play the original at https://starknightt.github.io/jungle-trail/
+
+What was copied: index.html and src/ as they are in the source revision.
+The scene has no build step. Left out: media/ (screenshots and a reel for
+the README), tools/ (a local server and a screenshot script), PROMPT.md,
+package.json and package-lock.json.
+
+What was changed: the original loads three.js 0.170.0 from a CDN
+(cdn.jsdelivr.net). This copy serves the same file from
+vendor/three/three.module.js, taken unchanged from the three@0.170.0 npm
+package, and index.html's import map points there. The import map's unused
+"three/addons/" entry was removed. Nothing else was changed.
+
+Inside the scene:
+
+  - Every texture, mesh and sound is generated in code; the source
+    repository ships no image, model or audio files for the scene.
+  - The page sends no analytics and makes no requests outside this folder.
+  - oddbout.com's cover and card images for this scene (public/art/jungle-trail,
+    src/creator/portal/art/jungle-trail.webp and shots/jungle-trail.webp) are
+    cut from the source repository's media/04-temple-clearing.jpg.
+
+three.js 0.170.0 (vendor/three/three.module.js)
+  Copyright 2010-2024 three.js authors
+  License: MIT (see licenses/MIT-three.js.txt)
+  https://github.com/mrdoob/three.js
