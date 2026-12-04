@@ -1,0 +1,31 @@
+REGOLITH (moon-rover) third-party notices
+=========================================
+
+This folder is a copy of REGOLITH — The Silence at Anaxagoras, unchanged,
+hosted at https://oddbout.com/games/moon-rover/.
+
+  REGOLITH — The Silence at Anaxagoras (moon-rover)
+  Copyright (c) 2026 winch
+  License: MIT (see MR-SOURCE-LICENSE.txt)
+  https://github.com/winchxyz/moon-rover
+  Source revision: f5f25ba6bf7477c612b408b265c9275a4fd1200d
+  Play the original at https://winchxyz.github.io/moon-rover/
+
+What was copied: index.html, src/ and vendor/ as they are in the source
+revision. The game has no build step. Left out: server.js (a local
+development server), package.json, CLAUDE.md, docs/ and the empty
+assets/ folder.
+
+Inside the game:
+
+  - Terrain, sky, Earth, rover, textures and sound are generated in code at
+    load time; the source repository ships no image, model or audio files.
+  - The page sends no analytics and makes no requests outside this folder.
+  - oddbout.com's cover and card images for this game (public/art/moon-rover,
+    src/creator/portal/art/moon-rover.webp and shots/moon-rover.webp) are cut
+    from the source repository's docs/hero.jpg.
+
+three.js r160 (vendor/three)
+  Copyright 2010-2023 Three.js Authors
+  License: MIT (see licenses/MIT-three.js.txt)
+  https://github.com/mrdoob/three.js
