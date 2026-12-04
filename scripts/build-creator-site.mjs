@@ -249,6 +249,13 @@ if (existsSync(embedJungleTrailModule) && existsSync(join(output, 'games/jungle-
   await embedJungleTrailGame(output);
   copiedOriginHosts.push(JUNGLE_TRAIL_ORIGINAL);
 }
+const embedNaturalDisastersModule = join(source, 'tools/ai-fighter/embed-natural-disasters-game.mjs');
+// ABYSSAL (natural-disasters) is a copy (three.js served locally) whose game page names the original (token-gremlin.github.io/natural-disasters) as canonical, like Little City.
+if (existsSync(embedNaturalDisastersModule) && existsSync(join(output, 'games/natural-disasters/intro.html'))) {
+  const { embedNaturalDisastersGame, NATURAL_DISASTERS_ORIGINAL } = await import(pathToFileURL(embedNaturalDisastersModule).href);
+  await embedNaturalDisastersGame(output);
+  copiedOriginHosts.push(NATURAL_DISASTERS_ORIGINAL);
+}
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
   const homepage = await readFile(homePath, 'utf8');
