@@ -242,6 +242,13 @@ if (existsSync(embedMoonRoverModule) && existsSync(join(output, 'games/moon-rove
   await embedMoonRoverGame(output);
   copiedOriginHosts.push(MOON_ROVER_ORIGINAL);
 }
+const embedJungleTrailModule = join(source, 'tools/ai-fighter/embed-jungle-trail-game.mjs');
+// Jungle Trail is a copy (three.js served locally) whose game page names the original (starknightt.github.io/jungle-trail) as canonical, like Little City.
+if (existsSync(embedJungleTrailModule) && existsSync(join(output, 'games/jungle-trail/intro.html'))) {
+  const { embedJungleTrailGame, JUNGLE_TRAIL_ORIGINAL } = await import(pathToFileURL(embedJungleTrailModule).href);
+  await embedJungleTrailGame(output);
+  copiedOriginHosts.push(JUNGLE_TRAIL_ORIGINAL);
+}
 if (config.customDomain === 'oddbout.com') {
   const homePath = join(output, 'index.html');
   const homepage = await readFile(homePath, 'utf8');
