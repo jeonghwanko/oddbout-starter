@@ -1,1 +1,0 @@
-export{t as mountPortalHeader}from"./header-DRn4_fIF.js";
