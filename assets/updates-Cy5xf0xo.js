@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-P2Xu9kJm.js";import{i as e}from"./localeLoader-iMHQKnrl.js";import{t}from"./header-C6c7mH9E.js";t(e());
