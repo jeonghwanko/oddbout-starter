@@ -77,7 +77,16 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 <script>(function(){
 var frame=document.querySelector(".game-frame");
 var lang=(navigator.language||"").slice(0,2);
-if(lang==="en"||lang==="ja"){var t=document.getElementById("mast-"+lang);var m=document.querySelector(".portal-mast");if(t&&m)m.replaceWith(t.content.firstElementChild);}
+if(lang==="en"||lang==="ja"){
+  var t=document.getElementById("mast-"+lang);
+  var m=document.querySelector(".portal-mast");
+  if(t&&m){
+    var crumbs=document.querySelector(".shell-crumb");
+    var translated=t.content.querySelector(".shell-crumb");
+    if(crumbs&&translated)crumbs.replaceWith(translated);
+    m.replaceWith(t.content.firstElementChild);
+  }
+}
 if(location.search||location.hash)frame.src="play.html"+location.search+location.hash;
 frame.addEventListener("load",function(){try{frame.contentWindow.focus();}catch(e){}});
 frame.focus();

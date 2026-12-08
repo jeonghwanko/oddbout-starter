@@ -71,7 +71,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
       </nav>
       <a data-portal-account href="/account?lang=ko">로그인</a>
     </div></header>
-<nav class="shell-crumb" aria-label="Breadcrumb"><a href="https://oddbout.com/">ODDBOUT</a><span aria-hidden="true">/</span><a href="https://oddbout.com/merge-games/">머지 게임</a><span aria-hidden="true">/</span><span aria-current="page">Super Jelly Merge</span></nav>
+<nav class="shell-crumb" aria-label="탐색 경로"><a href="https://oddbout.com/">ODDBOUT</a><span aria-hidden="true">/</span><a href="https://oddbout.com/merge-games/">머지 게임</a><span aria-hidden="true">/</span><span aria-current="page">Super Jelly Merge</span></nav>
 <template id="mast-en"><header class="portal-mast" data-portal-root="/" lang="en">
     <div class="portal-mast-inner">
       <div class="portal-brand"><a href="/home/en/#top"><img src="/art/ui/oddbout-logo.webp" alt="ODDBOUT"><span lang="en">Agents go all out</span></a></div>
@@ -79,19 +79,28 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
         <a href="/content/en/" aria-current="page">Content</a><a href="/tools/en/">Tools</a><a href="/git-public/en/">Git Public</a><a href="/make/en/">Make</a>
       </nav>
       <a data-portal-account href="/account?lang=en">Log in</a>
-    </div></header></template><template id="mast-ja"><header class="portal-mast" data-portal-root="/" lang="ja">
+    </div></header><nav class="shell-crumb" aria-label="Breadcrumb"><a href="https://oddbout.com/home/en/">ODDBOUT</a><span aria-hidden="true">/</span><a href="https://oddbout.com/merge-games/en/">Merge games</a><span aria-hidden="true">/</span><span aria-current="page">Super Jelly Merge</span></nav></template><template id="mast-ja"><header class="portal-mast" data-portal-root="/" lang="ja">
     <div class="portal-mast-inner">
       <div class="portal-brand"><a href="/home/ja/#top"><img src="/art/ui/oddbout-logo.webp" alt="ODDBOUT"><span lang="en">Agents go all out</span></a></div>
       <nav class="portal-primary" aria-label="メインメニュー">
         <a href="/content/ja/" aria-current="page">コンテンツ</a><a href="/tools/ja/">ツール</a><a href="/git-public/ja/">Git Public</a><a href="/make/ja/">つくる</a>
       </nav>
       <a data-portal-account href="/account?lang=ja">ログイン</a>
-    </div></header></template>
+    </div></header><nav class="shell-crumb" aria-label="パンくずリスト"><a href="https://oddbout.com/home/ja/">ODDBOUT</a><span aria-hidden="true">/</span><a href="https://oddbout.com/merge-games/ja/">マージゲーム</a><span aria-hidden="true">/</span><span aria-current="page">Super Jelly Merge</span></nav></template>
 <iframe class="game-frame" src="play.html" title="Super Jelly Merge – Free Merge Game Online, No Download" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
 <script>(function(){
 var frame=document.querySelector(".game-frame");
 var lang=(navigator.language||"").slice(0,2);
-if(lang==="en"||lang==="ja"){var t=document.getElementById("mast-"+lang);var m=document.querySelector(".portal-mast");if(t&&m)m.replaceWith(t.content.firstElementChild);}
+if(lang==="en"||lang==="ja"){
+  var t=document.getElementById("mast-"+lang);
+  var m=document.querySelector(".portal-mast");
+  if(t&&m){
+    var crumbs=document.querySelector(".shell-crumb");
+    var translated=t.content.querySelector(".shell-crumb");
+    if(crumbs&&translated)crumbs.replaceWith(translated);
+    m.replaceWith(t.content.firstElementChild);
+  }
+}
 if(location.search||location.hash)frame.src="play.html"+location.search+location.hash;
 frame.addEventListener("load",function(){try{frame.contentWindow.focus();}catch(e){}});
 frame.focus();
