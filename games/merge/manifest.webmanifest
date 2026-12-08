@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Super Jelly Merge",
   "short_name": "Jelly Merge",
-  "description": "Drop matching jellies to merge them into bigger ones. A free oddbout puzzle you can play in the browser, no login.",
+  "description": "Drop matching jellies and merge them into bigger ones. A free merge game online in your browser, with no download and no login.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
