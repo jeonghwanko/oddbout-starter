@@ -3,7 +3,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { cleanPageUrl } from './clean-urls.mjs';
 
-export const discoveryFiles = ['robots.txt', 'sitemap.xml'];
+export const discoveryFiles = ['robots.txt', 'sitemap.xml', 'llms.txt'];
 
 // Pages the sitemap never lists by name: the operator page, the legacy league URL and the not-found page (the game's copy has no noindex).
 const unlistedPages = new Set(['admin.html', 'league.html', '404.html']);
@@ -77,5 +77,31 @@ export async function writeSiteDiscovery(root, siteUrl, pages, { otherHosts = []
     '\n</urlset>\n';
   await writeFile(join(root, 'sitemap.xml'), xml);
   await writeFile(join(root, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + new URL('sitemap.xml', base).href + '\n');
+  const llmsTxt = [
+    '# ODDBOUT (oddbout.com)',
+    '',
+    '> Browser games, AI Fighter arena, and creator tools by ODDBOUT (sub-brand of Overtimeworks).',
+    '',
+    '## Core Surfaces',
+    `- Portal Home (KR / EN / JP): ${base.href} | ${new URL('home/en/', base).href} | ${new URL('home/ja/', base).href}`,
+    `- Content & Games Directory: ${new URL('content/', base).href}`,
+    `- Merge Games Hub: ${new URL('merge-games/', base).href}`,
+    `- Creator Tools: ${new URL('tools/', base).href}`,
+    `- Fight Club (EN / KR / JP): ${new URL('fight-club/', base).href} | ${new URL('fight-club/ko/', base).href} | ${new URL('fight-club/ja/', base).href}`,
+    '',
+    '## Flagship Games & Tools',
+    '- Merge Mimi (뭐지아이템, formerly Legendary Forge): https://forge.oddbout.com/ | https://forge.oddbout.com/app | https://forge.oddbout.com/llms.txt',
+    '- Super Jelly: Pudding Escape: https://pudding.oddbout.com/ | https://pudding.oddbout.com/llms.txt',
+    '- Mimi Seed SDK & Release MCP: https://mimi-seed.oddbout.com/',
+    '',
+    '## Parent Organization & Ecosystem',
+    '- Parent Brand: Overtimeworks (https://overtimeworks.kr/ · https://overtimeworks.kr/llms.txt)',
+    '- Engineering & Local AI Tech Hub: https://tech.overtimeworks.kr/ (https://tech.overtimeworks.kr/llms-full.txt)',
+    '- WebGPU Games Hub (RATTLER · Tori): https://games.overtimeworks.kr/ (https://games.overtimeworks.kr/llms.txt)',
+    '- Hardware R&D Lab (GeckoApartment): https://lab.overtimeworks.kr/ (https://lab.overtimeworks.kr/llms.txt)',
+    `- Sitemap: ${new URL('sitemap.xml', base).href}`,
+    '',
+  ].join('\n');
+  await writeFile(join(root, 'llms.txt'), llmsTxt);
   return [...urls.keys()];
 }
