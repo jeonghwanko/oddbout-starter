@@ -98,7 +98,11 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
   window.gtag = function () {
     window.dataLayer.push(arguments);
   };
-  const page = { page_location: current.href, page_referrer: referrer };
+  const page = {
+    page_location: current.href,
+    page_referrer: referrer,
+    ...(game === 'forge' ? { entry_point: 'legacy', game_version: 'typescript' } : {}),
+  };
   window.gtag('js', new Date());
   window.gtag('set', { ...page, allow_google_signals: false, allow_ad_personalization_signals: false });
   window.gtag('config', measurementId, { ...page, send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
@@ -126,9 +130,10 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
     // Pudding Escape (/pudding) sends these from the game itself (`src/pudding/analytics.ts` PUDDING_EVENTS): enum values and bounded integers only.
     const puddingTips = ['uphill', 'steep', 'flat', 'caramel', 'transform', 'dive', 'charge', 'fever', 'bomb', 'speed'];
     const puddingJellies = ['bear', 'bunny', 'worm', 'penguin', 'frog', 'cola', 'ninjacat', 'dragon', 'jellyfish', 'ghost', 'mecha'];
+    const worlds = ['custard', 'showcase'];
     const pudding = {
       pudding_prologue: { step: ['shown', 'started', 'jumped', 'escaped', 'caught', 'home'] },
-      pudding_run_start: { mode: ['first', 'retry'], run_number: 100000, jelly: puddingJellies },
+      pudding_run_start: { mode: ['first', 'retry'], run_number: 100000, jelly: puddingJellies, world: worlds },
       pudding_run_end: {
         distance_m: 1000000,
         duration_seconds: 86400,
@@ -138,7 +143,12 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
         perfects: 10000,
         splats: 10000,
         tip: puddingTips,
+        world: worlds,
       },
+      pudding_first_result: { world: worlds },
+      pudding_continue_end: { run_number: 100000, count: 3, distance_m: 1000000, duration_seconds: 86400, world: worlds },
+      pudding_ad: { ad_result: ['request', 'shown', 'viewed', 'dismissed', 'unavailable', 'late_viewed'] },
+      pudding_interrupt: { reason: ['hidden', 'pagehide', 'error'], run_number: 100000, world: worlds },
       pudding_transform: { pudding_form: 14 },
       pudding_share: { method: ['native', 'x', 'clipboard'] },
       pudding_highlight: { action: ['shown', 'native', 'download', 'clipboard'], pudding_form: 14, kind: ['video', 'image'] },
@@ -149,7 +159,11 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
     };
     // Legendary Forge (/forge) sends these from the game itself: enum values and bounded integers only.
     const forge = {
-      forge_start: { mode: ['first', 'return'] },
+      forge_start: { mode: ['first', 'return', 'newer_save', 'storage_error'] },
+      forge_first_delivery: { seconds: 31536000 },
+      forge_reward: { placement: ['energy', 'bubble', 'storage', 'visit'], result: ['free', 'earned'] },
+      forge_first_home: { seconds: 31536000 },
+      forge_order: { done: 100000, order: 100000, seconds: 31536000 },
       forge_tutorial_step: { step: 4 },
       forge_tutorial_done: { seconds: 86400 },
       forge_goal_done: { goal: 50 },
@@ -162,7 +176,7 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
       forge_expand: { kind: ['storage'], level: 99 },
       forge_session: { active_seconds: 86400, merges: 100000, deliveries: 100000 },
       forge_energy_empty: { level: 999, minutes: 525600 },
-      forge_block_break: { kind: ['rubble', 'iron', 'star', 'pick'], open: 63 },
+      forge_block_break: { kind: ['rubble', 'iron', 'star', 'pick', 'wall'], open: 63 },
       forge_free_tap: { level: 999 },
       forge_restore: { chapter: 5, task: 6 },
       forge_story_skip: { chapter: 5, task: 6 },
@@ -224,6 +238,7 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
       }
       return;
     }
+    if (name === 'game_start' || name === 'match_complete') safe.game_id = 'fighter';
     if (['play', 'watch', 'tournament', 'exhibition'].includes(parameters.mode)) safe.mode = parameters.mode;
     if (['ko', 'decision', 'forfeit', 'timeout', 'win', 'loss'].includes(parameters.result)) safe.result = parameters.result;
     if (name === 'creation_start') safe.method = 'request_copy';
@@ -274,29 +289,35 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
       if (!destination) return;
       try {
         const url = new URL(destination, document.baseURI ?? window.location.href);
-        if (url.origin !== current.origin) return;
-        const path = url.pathname.replace(/\/$/, '').replace(/\.html$/, '');
-        const routes = {
-          '': 'home',
-          '/ko': 'home',
-          '/ja': 'home',
-          '/league': 'home',
-          '/index': 'home',
-          '/pudding': 'pudding',
-          '/forge': 'forge',
-          '/fighter': 'play',
-          '/fighters': 'fighters',
-          '/world': 'worlds',
-          '/creator': 'create',
-          '/about': 'about',
-          '/docs': 'docs',
-          '/updates': 'updates',
-          '/shop': 'shop',
-          '/service': 'service',
-          '/privacy': 'privacy',
-          '/credits': 'credits',
-        };
-        menu = /** @type {Record<string, string>} */ (routes)[path] ?? null;
+        const games = ['pudding', 'forge', 'coffee', 'bounce', 'bouceball', 'life', 'wallcarve', 'sazoo'];
+        if (url.origin !== current.origin) {
+          const targetGame = games.find(id => url.origin === 'https://' + id + '.oddbout.com');
+          if (!targetGame || url.username || url.password) return;
+          menu = targetGame;
+        } else {
+          const path = url.pathname.replace(/\/$/, '').replace(/\.html$/, '');
+          const routes = {
+            '': 'home',
+            '/ko': 'home',
+            '/ja': 'home',
+            '/league': 'home',
+            '/index': 'home',
+            '/pudding': 'pudding',
+            '/forge': 'forge',
+            '/fighter': 'play',
+            '/fighters': 'fighters',
+            '/world': 'worlds',
+            '/creator': 'create',
+            '/about': 'about',
+            '/docs': 'docs',
+            '/updates': 'updates',
+            '/shop': 'shop',
+            '/service': 'service',
+            '/privacy': 'privacy',
+            '/credits': 'credits',
+          };
+          menu = /** @type {Record<string, string>} */ (routes)[path] ?? null;
+        }
       } catch {
         return;
       }
