@@ -68,7 +68,7 @@ npm run bout:video -- --url '<page>' --digest <8 hex> --out output/bout.mp4
 
 ## 이 저장소가 하지 못하는 것
 
-재생과 촬영은 게임(`jeonghwanko/crashbang-heroes`의 `kaito_web`)이 한다. 이 저장소의 대결 엔진은 빈 어댑터라 픽셀을 만들지 않는다.
+재생과 촬영은 게임(`jeonghwanko/oddbout`의 `kaito_web`)이 한다. 이 저장소의 대결 엔진은 빈 어댑터라 픽셀을 만들지 않는다.
 2026-11-13 운영에서 등록 선수 둘의 `page`가 null이고, `play=1` 주소도 구단으로 떨어진 이유가 여기 있다.
 
 | 게임 파일 | 지금 | 필요한 변경 |

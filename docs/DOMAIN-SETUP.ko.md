@@ -16,7 +16,7 @@ Spaceship DNS와 GitHub Pages를 연결하고 정책 페이지까지 공개하�
 | 사이트 호스팅 | GitHub Pages |
 | 공개 저장소 | jeonghwanko/oddbout-starter |
 | 게시 브랜치 | codex/creator-pages |
-| 웹 원본 | jeonghwanko/crashbang-heroes의 kaito_web |
+| 웹 원본 | jeonghwanko/oddbout의 kaito_web |
 | 백엔드 | 기존 Supabase 프로젝트 유지<br>ztfxxhtmtrvxvuxlqmgz.supabase.co |
 
 확인 결과: 대표 주소·제작 페이지·게임·기존 개인정보 페이지는 HTTPS 200 응답이며, www.oddbout.com은 대표 주소로 이동합니다. 2026년 10월 22일 플러그인 정책 페이지 6개를 배포했고, /ai-fighter-creator/privacy.html 및 국문 페이지를 포함한 공개 파일이 검증된 빌드와 일치함을 확인했습니다.
@@ -107,7 +107,7 @@ base가 /인 이유는 사이트가 도메인 루트에 게시되기 때문입�
 다음 명령은 이 저장소 루트에서 실행하는 예시입니다. 두 저장소가 같은 상위 폴더에 있을 때의 상대 경로이며, 그렇지 않으면 실제 경로를 사용합니다. 결과 디렉터리는 매번 새로운 빈 경로를 지정합니다.
 
 ```text
-node scripts/build-creator-site.mjs ../crashbang-heroes/kaito_web output/domain-release-new
+node scripts/build-creator-site.mjs ../oddbout/kaito_web output/domain-release-new
 
 node scripts/publish-creator-site.mjs output/domain-release-new --dry-run
 ```

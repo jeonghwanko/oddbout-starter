@@ -116,10 +116,10 @@ notices, and `.nojekyll`. GitHub performs its Pages publication; source tests
 and the page build run locally. The game's runtime no longer uses FindThem.
 
 The original source remains `kaito_web/creator.html`, `fighter.html` and `src/`
-in `jeonghwanko/crashbang-heroes`. Build that source into a new empty directory:
+in `jeonghwanko/oddbout`. Build that source into a new empty directory:
 
 ```sh
-node scripts/build-creator-site.mjs /path/to/crashbang-heroes/kaito_web output/creator-site-new
+node scripts/build-creator-site.mjs /path/to/oddbout/kaito_web output/creator-site-new
 ```
 
 The migration build used source commit `7e7fd491b56c3fcbd82ddc08c73c9a0e39a38f96`.
@@ -281,7 +281,7 @@ in `kaito_web`, and both the creator build and Pages build include the new entry
 
 ## Repeatable deployment
 
-The private `jeonghwanko/crashbang-heroes` repository owns
+The private `jeonghwanko/oddbout` repository owns
 `.github/workflows/ai-fighter-deploy.yml`. It uses manual `workflow_dispatch`
 and the existing `office-stable` runners. Choose `site`, `worker`, or `all`;
 `hosting_ref` selects this repository's reviewed branch or full commit SHA.
@@ -316,7 +316,7 @@ was started for this review.
 From this checkout, with dependencies installed in the private source:
 
 ```bash
-npm run site:build -- ../crashbang-heroes/kaito_web output/new-site
+npm run site:build -- ../oddbout/kaito_web output/new-site
 npm run site:publish -- output/new-site --dry-run
 npm run site:publish -- output/new-site
 npm run worker:deploy -- <full-reviewed-hosting-commit-sha> --dry-run
