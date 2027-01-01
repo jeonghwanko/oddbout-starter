@@ -1,1 +1,0 @@
-import"./modulepreload-polyfill-P2Xu9kJm.js";import{t as e}from"./legalPage-BIzjQSTB.js";import"./_oddbout-analytics-D8-SQ9OJ.js";e(`terms`);
