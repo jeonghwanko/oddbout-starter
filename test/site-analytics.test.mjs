@@ -803,3 +803,54 @@ test('each site measures only its own host, and the ODDBOUT site keeps /forge an
   const plugin = googleAnalyticsPlugin('G-ABC123DEF4', 'https://forge.oddbout.com/', null, { game: 'forge' });
   assert.match(plugin.load('\0oddbout-analytics'), /"forge\.oddbout\.com", null, \[\], "forge"\);$/);
 });
+
+test('game handoff tracks only trusted destinations without forwarding queries', () => {
+  const page = visit('https://oddbout.com/');
+  page.run();
+  for (const href of [
+    'https://forge.oddbout.com/?secret=private',
+    'https://pudding.oddbout.com/',
+    'https://forge.oddbout.com.example/',
+    'http://coffee.oddbout.com/',
+    'https://private@life.oddbout.com/',
+  ]) {
+    page.fire('click', new page.Element({ tag: 'a', href }, page.body));
+  }
+  const rows = page.window.dataLayer.filter(e => e[1] === 'navigation_click');
+  assert.deepEqual(
+    Array.from(rows, e => e[2].menu_id),
+    ['forge', 'pudding'],
+  );
+  assert.ok(!JSON.stringify(rows).includes('private'));
+});
+
+test('world, first result, ad, continued score and wall survive the tag allow-list', () => {
+  const page = visit('https://oddbout.com/');
+  page.run();
+  for (const [name, parameters] of [
+    ['pudding_run_start', { world: 'custard' }],
+    ['pudding_run_end', { world: 'showcase' }],
+    ['pudding_first_result', { world: 'custard' }],
+    ['pudding_ad', { ad_result: 'dismissed' }],
+    ['pudding_continue_end', { count: 2, distance_m: 503 }],
+    ['forge_block_break', { kind: 'wall' }],
+    ['pudding_run_end', { world: 'private' }],
+    ['forge_first_delivery', {}],
+    ['forge_reward', { result: 'free' }],
+  ])
+    page.window.dispatchEvent({ type: 'oddbout:milestone', detail: { name, parameters } });
+  const rows = page.window.dataLayer
+    .filter(e => e[0] === 'event')
+    .slice(1)
+    .map(e => e[2]);
+  assert.equal(rows.length, 9);
+  assert.equal(rows[0].world, 'custard');
+  assert.equal(rows[1].world, 'showcase');
+  assert.equal(rows[2].world, 'custard');
+  assert.equal(rows[3].ad_result, 'dismissed');
+  assert.equal(rows[4].distance_m, 503);
+  assert.equal(rows[5].kind, 'wall');
+  assert.equal(rows[6].world, undefined);
+  assert.equal(rows[7].game_id, 'forge');
+  assert.equal(rows[8].result, 'free');
+});
