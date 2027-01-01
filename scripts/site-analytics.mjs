@@ -196,7 +196,7 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
       forge_event_step: { theme: ['mine', 'forest', 'hunt', 'gem'], step: 6, day: 7 },
       forge_event_end: { theme: ['mine', 'forest', 'hunt', 'gem'], step: 6 },
     };
-    // WALLCARVE's game site mirrors the run fields in crashbang-heroes src/wallcarve/analytics.ts.
+    // WALLCARVE's game site mirrors the run fields in oddbout src/wallcarve/analytics.ts.
     const wallcarveCourse = { stage: 99, course_version: 99 };
     const wallcarve = {
       wallcarve_run_start: wallcarveCourse,
@@ -229,7 +229,7 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
         } else if (typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= rule) values[key] = Math.floor(value);
       }
       if (gameId === 'wallcarve' && (values.stage === 0 || values.course_version === 0 || Object.keys(fields).some(key => !Object.hasOwn(values, key)))) return;
-      // Legendary Forge's energy A/B: every forge event may carry the device's group (crashbang-heroes src/forge/analytics.ts
+      // Legendary Forge's energy A/B: every forge event may carry the device's group (oddbout src/forge/analytics.ts
       // `ENERGY_TAGS`: control, c, or qa for the ?energy= switch). Nothing else passes; other games never carry it.
       if (gameId === 'forge' && typeof parameters.energy === 'string' && ['control', 'c', 'qa'].includes(parameters.energy)) values.energy = parameters.energy;
       window.gtag('event', name, values);

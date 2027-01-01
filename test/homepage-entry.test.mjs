@@ -98,6 +98,6 @@ test('public home links and canonical metadata use the root without rewriting re
   );
   assert.equal(publicSiteText('home: ["league.html", ""]'), 'home: ["", ""]');
   assert.equal(publicSiteText('data-destination=\\"league.html\\"'), 'data-destination=\\"\\"');
-  const sourceLink = 'https://github.com/jeonghwanko/crashbang-heroes/blob/main/kaito_web/league.html';
+  const sourceLink = 'https://github.com/jeonghwanko/oddbout/blob/main/kaito_web/league.html';
   assert.equal(publicSiteText(sourceLink), sourceLink);
 });

@@ -14,7 +14,7 @@ export const PROFILE_SET_LIMITS = Object.freeze({
   cardMaxWidth: 600,
   faceSize: 192,
   // The expression sheet (2026-11-03): the painted 3 × 2 sheet of 512-px cells, and the arena's runtime copy of 384-px cells (as the house
-  // sheets: crashbang-heroes kaito_web/tools/art/import-arena-faces.mjs).
+  // sheets: oddbout kaito_web/tools/art/import-arena-faces.mjs).
   expressionsBytes: 4000000,
   expressions: Object.freeze({ width: 1536, height: 1024, columns: 3, rows: 2 }),
   sheet: Object.freeze({ width: 1152, height: 768, cell: 384 }),
@@ -38,7 +38,7 @@ export const PROFILE_SET_STYLE = [
 ].join('\n');
 /**
  * The expression sheet's request (사용자 2026-11-03: 무투장에서 패배했을 때 결과창의 표정): the words the house sheets were drawn with
- * (crashbang-heroes kaito_web/assets/art/arena-faces-20261023/*-prompt.txt), for any fighter. The approved front goes first, the style anchor last.
+ * (oddbout kaito_web/assets/art/arena-faces-20261023/*-prompt.txt), for any fighter. The approved front goes first, the style anchor last.
  */
 export const PROFILE_SET_EXPRESSIONS_PROMPT = [
   "Expression sheet for a fighting-game HUD portrait. The FIRST image is this fighter's approved front painting: the same character, face,",

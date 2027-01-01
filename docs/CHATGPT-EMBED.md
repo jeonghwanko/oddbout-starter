@@ -2,7 +2,7 @@
 
 이 문서는 MCP 런처, `/embed/*` API, 비공개 경기 저장과 사이트 게시 설정을 소유한다.
 게임 화면·재생·종료와 프레임 메시지 규격은 게임 저장소의
-[ChatGPT 임베드 연습 경기](https://github.com/jeonghwanko/crashbang-heroes/blob/main/docs/kaito-web/chatgpt-embed.md)가 소유한다.
+[ChatGPT 임베드 연습 경기](https://github.com/jeonghwanko/oddbout/blob/main/docs/kaito-web/chatgpt-embed.md)가 소유한다.
 세 게임 런처는 전체 MCP에서 기본 활성이고 연습 경기는 별도 설정으로 연다. 운영 배포와 실제 ChatGPT 호스트의 실행·로그인·재생은 확인하지 않았다.
 
 ## 소유 코드

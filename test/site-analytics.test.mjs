@@ -318,7 +318,7 @@ test('forge board, free-tap and restoration milestones pass their bounded values
   assert.equal(byName('forge_block_break')[1].open, undefined);
   assert.equal(byName('forge_free_tap')[0].level, 3);
   assert.equal(byName('forge_restore')[0].task, 2);
-  // Legendary Forge has five restoration chapters (crashbang-heroes src/sim/forge/restore.ts RESTORE_LAST_CHAPTER).
+  // Legendary Forge has five restoration chapters (oddbout src/sim/forge/restore.ts RESTORE_LAST_CHAPTER).
   assert.equal(byName('forge_restore')[1].chapter, 5);
   assert.equal(byName('forge_story_skip')[0].task, undefined);
   assert.equal(byName('forge_chapter_done')[0].minutes, 250);
@@ -651,7 +651,7 @@ test('a game site reports its entry as / and forwards its milestones without the
   assert.equal(event[2].mode, 'return');
   assert.equal(event[2].page_location, 'https://forge.oddbout.com/');
   assert.equal(event[2].energy, undefined);
-  // The energy A/B group (crashbang-heroes src/forge/energyAb.ts) reaches GA4 from the game site too.
+  // The energy A/B group (oddbout src/forge/energyAb.ts) reaches GA4 from the game site too.
   page.window.dispatchEvent({ type: 'oddbout:milestone', detail: { name: 'forge_energy_empty', parameters: { level: 5, minutes: 40, energy: 'c' } } });
   const empty = page.window.dataLayer.map(args => Array.from(args)).find(args => args[1] === 'forge_energy_empty');
   assert.equal(empty[2].energy, 'c');
