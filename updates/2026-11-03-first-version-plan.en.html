@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head>
-<script data-oddbout-consent-defaults>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};if(!window.oddboutConsentDefaultsSet){window.oddboutConsentDefaultsSet=true;window.gtag('consent','default',{"ad_storage":"denied","ad_user_data":"denied","ad_personalization":"denied","analytics_storage":"denied","region":["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"],"wait_for_update":500});}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff9f1"><title>Working toward the first full version · ODDBOUT</title><meta name="description" content="November 10 is our tentative target as we work on documentation, character creation and the automated livestream experience."><meta property="og:title" content="Working toward the first full version · ODDBOUT"><meta property="og:description" content="November 10 is our tentative target as we work on documentation, character creation and the automated livestream experience."><meta property="og:type" content="article"><meta property="og:url" content="https://oddbout.com/updates/2026-11-03-first-version-plan.en"><meta property="og:image" content="https://oddbout.com/art/worlds/nightcrown/cover.webp"><meta property="og:image:alt" content="VICE · Velora, Nera, Rubia, Morne"><meta property="og:image:type" content="image/webp"><meta property="og:image:width" content="1536"><meta property="og:image:height" content="560"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://oddbout.com/updates/2026-11-03-first-version-plan.en"><link rel="alternate" hreflang="ko" href="https://oddbout.com/updates/2026-11-03-first-version-plan"><link rel="alternate" hreflang="en" href="https://oddbout.com/updates/2026-11-03-first-version-plan.en"><link rel="alternate" hreflang="ja" href="https://oddbout.com/updates/2026-11-03-first-version-plan.ja"><meta property="article:published_time" content="2026-11-03T00:00:00+09:00"><script type="module" crossorigin src="/assets/updates-ZHYkgGFu.js"></script><link rel="stylesheet" crossorigin href="/assets/signInDialog-1H5IqKjZ.css"><link rel="stylesheet" crossorigin href="/assets/siteInquiryDialog-AvQODA5O.css"><link rel="stylesheet" crossorigin href="/assets/header-9aGxpMvP.css"><link rel="stylesheet" crossorigin href="/assets/updates-rQrKJYTs.css"><link rel="stylesheet" href="../directory/footer.css"><script defer src="../directory/language.js"></script></head><body data-oddbout-updates class="detail-page"><a class="skip" href="#main">Skip to content</a><header class="portal-mast" data-portal-root="../" lang="en">
+<script data-oddbout-consent-defaults>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};if(!window.oddboutConsentDefaultsSet){window.oddboutConsentDefaultsSet=true;window.gtag('consent','default',{"ad_storage":"denied","ad_user_data":"denied","ad_personalization":"denied","analytics_storage":"denied","region":["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"],"wait_for_update":500});}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff9f1"><title>Working toward the first full version · ODDBOUT</title><meta name="description" content="November 10 is our tentative target as we work on documentation, character creation and the automated livestream experience."><meta property="og:title" content="Working toward the first full version · ODDBOUT"><meta property="og:description" content="November 10 is our tentative target as we work on documentation, character creation and the automated livestream experience."><meta property="og:type" content="article"><meta property="og:url" content="https://oddbout.com/updates/2026-11-03-first-version-plan.en"><meta property="og:image" content="https://oddbout.com/art/worlds/nightcrown/cover.webp"><meta property="og:image:alt" content="VICE · Velora, Nera, Rubia, Morne"><meta property="og:image:type" content="image/webp"><meta property="og:image:width" content="1536"><meta property="og:image:height" content="560"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://oddbout.com/updates/2026-11-03-first-version-plan.en"><link rel="alternate" hreflang="ko" href="https://oddbout.com/updates/2026-11-03-first-version-plan"><link rel="alternate" hreflang="en" href="https://oddbout.com/updates/2026-11-03-first-version-plan.en"><link rel="alternate" hreflang="ja" href="https://oddbout.com/updates/2026-11-03-first-version-plan.ja"><meta property="article:published_time" content="2026-11-03T00:00:00+09:00"><script type="module" crossorigin src="/assets/updates-DtgzPStC.js"></script><link rel="stylesheet" crossorigin href="/assets/signInDialog-1H5IqKjZ.css"><link rel="stylesheet" crossorigin href="/assets/siteInquiryDialog-AvQODA5O.css"><link rel="stylesheet" crossorigin href="/assets/header-9aGxpMvP.css"><link rel="stylesheet" crossorigin href="/assets/updates-sfjsvgUT.css"><link rel="stylesheet" href="../directory/footer.css"><script defer src="../directory/language.js"></script></head><body data-oddbout-updates class="detail-page"><a class="skip" href="#main">Skip to content</a><header class="portal-mast" data-portal-root="../" lang="en">
     <div class="portal-mast-inner">
       <div class="portal-brand"><a href="../home/en/#top"><img src="../art/ui/oddbout-logo.webp" alt="ODDBOUT"><span lang="en">Agents go all out</span></a></div>
       <nav class="portal-primary" aria-label="Main menu">
@@ -130,6 +130,20 @@
     const puddingJellies = ['bear', 'bunny', 'worm', 'penguin', 'frog', 'cola', 'ninjacat', 'dragon', 'jellyfish', 'ghost', 'mecha'];
     const worlds = ['custard', 'showcase'];
     const pudding = {
+      // The app build also sends the four below, and the keys and values marked "app".
+      pudding_play: {
+        course: ['normal', 'daily'],
+        step: ['start', 'result', 'retry', 'resume', 'after_ad', 'dive_hint'],
+        run_number: 100000,
+        continues: 3,
+        distance_m: 1000000,
+        pudding_form: 14,
+        splats: 10000,
+        jelly: puddingJellies,
+      },
+      pudding_week: { goal: ['rings', 'coins', 'record', 'total', 'dives', 'downhill'], step: ['start', 'finish', 'earned'], progress: 1000 },
+      pudding_entry: { step: ['engine', 'gate_passed', 'opening', 'play', 'hold', 'jump', 'ready', 'form'] },
+      pudding_cup: { step: ['start', 'finish'], rings: 1000, score: 1000000 },
       pudding_prologue: { step: ['shown', 'started', 'jumped', 'escaped', 'caught', 'home'] },
       pudding_run_start: { mode: ['first', 'retry'], run_number: 100000, jelly: puddingJellies, world: worlds },
       pudding_run_end: {
@@ -145,12 +159,22 @@
       },
       pudding_first_result: { world: worlds },
       pudding_continue_end: { run_number: 100000, count: 3, distance_m: 1000000, duration_seconds: 86400, world: worlds },
-      pudding_ad: { ad_result: ['request', 'shown', 'viewed', 'dismissed', 'unavailable', 'late_viewed'] },
-      pudding_interrupt: { reason: ['hidden', 'pagehide', 'error'], run_number: 100000, world: worlds },
-      pudding_transform: { pudding_form: 14 },
+      pudding_ad: {
+        // offer, granted, closed, started, played_10s: app
+        ad_result: ['request', 'shown', 'viewed', 'dismissed', 'unavailable', 'late_viewed', 'offer', 'granted', 'closed', 'started', 'played_10s'],
+        placement: ['continue', 'gold', 'interstitial'], // app
+      },
+      pudding_interrupt: {
+        reason: ['hidden', 'pagehide', 'error'],
+        run_number: 100000,
+        world: worlds,
+        pudding_form: 14, // app
+        cut: ['yes', 'no'], // app: left during the transformation
+      },
+      pudding_transform: { pudding_form: 14, skip: ['yes', 'no'] }, // skip: app
       pudding_share: { method: ['native', 'x', 'clipboard'] },
       pudding_highlight: { action: ['shown', 'native', 'download', 'clipboard'], pudding_form: 14, kind: ['video', 'image'] },
-      pudding_tutorial_done: { seconds: 86400, how: ['perfect', 'tries', 'idle'] },
+      pudding_tutorial_done: { seconds: 86400, how: ['perfect', 'tries', 'idle', 'launch'] }, // launch: app
       pudding_continue: { method: ['ad', 'gold'], count: 3 },
       pudding_purchase: { kind: ['look', 'item', 'card', 'unlock'], gold: 100000 },
       pudding_merge: { from: ['basic', 'rare', 'epic', 'forge'], jelly: puddingJellies, new_jelly: ['yes', 'no'] },

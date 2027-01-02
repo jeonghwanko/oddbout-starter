@@ -17,8 +17,68 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://oddbout.com/games/ion-relay/media/ion-relay-cover.webp">
 <link rel="icon" href="./media/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/fonts/portal-pretendard.css?v=5f5bfdc1">
-<style>/* Pretendard's official dynamic subset (pretendardSubset.css). A page fetches only the slices its text uses.
+<link rel="stylesheet" href="/fonts/portal-pretendard.css?v=ded2f5e6">
+<style>/*
+ * GENERATED FILE - do not edit by hand. Regenerate: `npx vitest run test/ui-css-tokens.test.ts -u`.
+ * Source: PALETTE in src/render/art/palette.ts (the keys in UI_TOKEN_PALETTE_KEYS) and DOM_LAYER_Z in src/render/depths.ts,
+ * written by uiTokensCss() in src/render/art/uiTokensCss.ts.
+ * A stylesheet that uses these tokens @imports this file itself (checked by test/ui-css-tokens.test.ts): an undefined var() drops the colour.
+ */
+:root {
+  --pal-oddbout-ink: #071923;
+  --pal-oddbout-acid: #eaff50;
+  --pal-oddbout-gold: #ffc83d;
+  --pal-oddbout-pink: #ff4f9a;
+  --pal-comic-ink: #141020;
+  --pal-comic-navy: #1b1b3a;
+  --pal-comic-sky: #44b4f2;
+  --pal-comic-sky-pale: #d5f0ff;
+  --pal-comic-blue: #2f8cf0;
+  --pal-comic-tile: #1f4f9c;
+  --pal-comic-mat: #142f6b;
+  --pal-comic-pink: #ff3fa4;
+  --pal-comic-pink-lip: #c4157a;
+  --pal-comic-cream: #fff3df;
+  --pal-comic-cream-lip: #dccdb4;
+  --pal-comic-yellow: #ffe23d;
+  --pal-comic-lime-lip: #9fbd10;
+  --pal-town-sheet: #faf6ea;
+  --pal-town-sheet-track: #ebe4d2;
+  --pal-town-sheet-muted: #67647a;
+  --pal-town-sheet-good: #188a4f;
+  --pal-town-sheet-card: #fffdf7;
+  --pal-town-bc-paper: #fdfaf1;
+  --pal-town-bc-paper-deep: #f4eedf;
+  --pal-town-bc-ink: #14183a;
+  --pal-town-bc-team: #2c3b98;
+  --pal-town-bc-team-deep: #1e2a78;
+  --pal-town-bc-money: #ffcf1a;
+  --pal-town-bc-red: #e32638;
+  --pal-town-bc-red-hi: #f0354a;
+  --pal-town-bc-gain: #1e8a4c;
+  --pal-town-bc-hero: #fff1bf;
+  --pal-town-bc-off: #cfcabd;
+  --pal-yearbook-paper: #f1ebdd;
+  --pal-yearbook-ink: #24201b;
+  --pal-yearbook-mute: #857a68;
+  --pal-yearbook-red: #c23a2b;
+  --pal-yearbook-rule: #cfc6b3;
+  --pal-village-paving-paper: #e8dcc4;
+  --pal-gold-light: #fff3c4;
+  --pal-medal-face-light: #ffe48a;
+  --pal-equipment-error: #9b3029;
+  --pal-equipment-success: #3e654d;
+  --z-boot-loading: 13;
+  --z-club-navigation: 11;
+  --z-town-reward: 12;
+  --z-town-placed: 12;
+  --z-club-gold-sky: 12;
+  --z-club-sign-up: 12;
+  --z-club-home: 10;
+  --z-game-dialog: 10000;
+}
+
+/* Pretendard's official dynamic subset (pretendardSubset.css). A page fetches only the slices its text uses.
    The full Regular and Bold files are about 1.5 MB. embed-site-shell drops these imports and links fonts/portal-pretendard.css. */
 
 .portal-mast{border-bottom:1px solid #dbe0db;background:#fbfcf9;color:#18201d;font:16px/1.45 Pretendard,sans-serif}
@@ -43,18 +103,86 @@
   .portal-primary{grid-column:1/-1;grid-row:2;gap:24px;margin-top:6px;font-size:14px}
 }
 
-:root{--pal-oddbout-ink:#071923}
+
 html,body{height:100%;margin:0;background:#fbfcf9}
-body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+body{display:flex;flex-direction:column;height:100dvh;overflow-x:hidden;overflow-y:auto}
 .portal-mast{flex:none}
 .portal-mast-inner{min-height:64px}
 .portal-brand img{width:clamp(104px,10vw,140px)}
-.game-frame{flex:1;display:block;width:100%;min-height:0;border:0;background:#000}
+.shell-stage{flex:1;min-height:0;display:flex;flex-direction:column}
+.game-frame{flex:1;display:block;width:100%;min-width:0;min-height:0;border:0;background:#000}
+.shell-picks{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+  width:min(100%,1000px);margin-inline:auto;padding:8px 12px;box-sizing:border-box}
+.shell-pick{--accent:var(--pal-oddbout-gold);display:grid;grid-template-columns:64px minmax(0,1fr) auto;
+  align-items:center;gap:12px;min-width:0;min-height:64px;padding-right:12px;box-sizing:border-box;
+  color:var(--pal-town-sheet-card);background:var(--pal-oddbout-ink);border-radius:14px;overflow:hidden;
+  font:14px/1.3 Pretendard,sans-serif;text-decoration:none;overflow-wrap:anywhere;box-shadow:0 2px 6px color-mix(in srgb,var(--pal-oddbout-ink) 13%,transparent)}
+.shell-pick[data-pick=pudding]{--accent:var(--pal-comic-sky)}
+.shell-pick:focus-visible{outline:3px solid var(--pal-comic-tile);outline-offset:2px}
+.pick-art{display:block;align-self:stretch;overflow:hidden;position:relative;min-width:0}
+.pick-art img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pick-copy{display:grid;gap:3px;min-width:0}
+.pick-copy strong{font-size:17px;letter-spacing:-.025em;line-height:1.16}
+.pick-note{font-size:13px;line-height:1.4;text-wrap:balance;color:var(--pal-comic-sky-pale)}
+.pick-note:lang(ko){word-break:keep-all}
+.pick-play{display:flex;align-items:center;justify-content:center;gap:5px;padding:0 12px;min-height:36px;
+  border-radius:999px;background:var(--accent);color:var(--pal-oddbout-ink);font-weight:700}
+.pick-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.shell-pick:is(:hover,:focus-visible) .pick-play{background:var(--pal-town-sheet-card)}
+.shell-pick:active .pick-play{background:var(--accent)}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  .pick-art img{transition:transform .24s ease-out}
+  .shell-pick:is(:hover,:focus-visible) img{transform:scale(1.06)}
+}
+@media(max-width:880px),(max-height:520px){
+  .shell-picks{padding:6px;gap:6px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  .shell-pick{grid-template-columns:clamp(44px,14vw,58px) minmax(0,1fr);grid-template-rows:auto auto;
+    gap:3px 7px;min-height:56px;padding:0 6px 0 0;border-radius:11px}
+  .pick-art{grid-row:1/3}
+  .pick-copy{align-self:end;padding-top:4px}
+  .pick-copy strong{font-size:14px;text-wrap:balance}
+  .pick-note{display:none}
+  .pick-play{align-self:start;justify-self:start;min-height:21px;margin-bottom:4px;padding:0 8px 0 6px;gap:3px;font-size:12px}
+  .pick-play svg{width:10px;height:10px}
+}
+@media(max-width:360px){
+  .shell-pick{gap:2px 5px}
+  .pick-copy strong{font-size:13px}
+}
+@media(min-width:1280px) and (min-aspect-ratio:7/4) and (min-height:600px){
+  .shell-stage{flex-direction:row;gap:clamp(10px,1vw,20px);padding-inline:clamp(10px,1vw,20px)}
+  .game-frame{height:100%}
+  .shell-picks{display:contents}
+  .shell-pick{align-self:center;flex:0 0 clamp(144px,11vw,212px);display:flex;flex-direction:column;
+    align-items:stretch;padding:0 0 12px;gap:12px;box-shadow:0 6px 16px color-mix(in srgb,var(--pal-oddbout-ink) 15%,transparent)}
+  .shell-pick:first-child{order:-1}
+  .pick-art{width:100%;aspect-ratio:1}
+  .pick-copy{padding-inline:9px;gap:6px;text-align:center}
+  .pick-copy strong{font-size:clamp(16px,1.1vw,20px);text-wrap:balance}
+  .pick-note{min-height:2.8em}
+  .pick-play{margin-inline:10px;min-height:38px}
+}
 @media(max-height:520px){
+  .shell-stage{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:100% auto}
+  .game-frame{height:100%}
   .portal-mast-inner{display:flex;min-height:44px;padding-top:0;gap:18px}
   .portal-brand span,.portal-mast [data-portal-account]{display:none}
   .portal-brand img{width:88px}
   .portal-primary{margin-top:0;font-size:13px}
+}
+@media(max-height:520px) and (min-width:800px){
+  body{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr)}
+  .shell-stage{display:contents}
+  .portal-mast{grid-area:1/1}
+  .portal-mast-inner{width:calc(100% - 32px)}
+  .portal-primary{gap:16px;flex-wrap:wrap}
+  .shell-picks{grid-area:1/2;width:min(42vw,390px);padding:2px 6px}
+  .shell-pick{grid-template-columns:44px 1fr;grid-template-rows:auto;min-height:44px}
+  .pick-art{grid-row:1}
+  .pick-copy{align-self:center;padding:0}
+  .pick-play{display:none}
+  .shell-crumb{grid-area:2/1/3/-1}
+  .game-frame{grid-area:3/1/4/-1}
 }
 .shell-crumb{flex:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;padding:8px 16px;background:#fbfcf9;color:#18201d;font:14px/1.4 Pretendard,sans-serif}
 .shell-crumb a{color:inherit;text-decoration:underline;text-underline-offset:2px}
@@ -76,15 +204,54 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
         <a href="/content/en/" aria-current="page">Content</a><a href="/tools/en/">Tools</a><a href="/git-public/en/">Git Public</a><a href="/make/en/">Make</a>
       </nav>
       <a data-portal-account href="/account?lang=en">Log in</a>
-    </div></header></template><template id="mast-ja"><header class="portal-mast" data-portal-root="/" lang="ja">
+    </div></header><nav class="shell-picks" lang="en" aria-label="Recommended games"><a class="shell-pick" data-pick="forge" href="https://forge.oddbout.com/?ref=ion-relay&amp;placement=shell_first" target="_blank" rel="noopener">
+      <span class="pick-art"><img src="/art/ui/portal-picks/forge.webp" width="480" height="480" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>
+      <span class="pick-copy"><strong>Legendary Forge</strong><span class="pick-note">Merge two. What blade will you forge?</span></span>
+      <span class="pick-play"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z"/></svg>
+        Play free
+      </span><span class="pick-sr">Opens in a new tab</span>
+    </a><a class="shell-pick" data-pick="pudding" href="https://pudding.oddbout.com/?ref=ion-relay&amp;placement=shell_second" target="_blank" rel="noopener">
+      <span class="pick-art"><img src="/art/ui/portal-picks/pudding.webp" width="480" height="480" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>
+      <span class="pick-copy"><strong>Pudding Escape</strong><span class="pick-note">How far can you outrun the spoon?</span></span>
+      <span class="pick-play"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z"/></svg>
+        Play free
+      </span><span class="pick-sr">Opens in a new tab</span>
+    </a></nav></template><template id="mast-ja"><header class="portal-mast" data-portal-root="/" lang="ja">
     <div class="portal-mast-inner">
       <div class="portal-brand"><a href="/home/ja/#top"><img src="/art/ui/oddbout-logo.webp" alt="ODDBOUT"><span lang="en">Agents go all out</span></a></div>
       <nav class="portal-primary" aria-label="メインメニュー">
         <a href="/content/ja/" aria-current="page">コンテンツ</a><a href="/tools/ja/">ツール</a><a href="/git-public/ja/">Git Public</a><a href="/make/ja/">つくる</a>
       </nav>
       <a data-portal-account href="/account?lang=ja">ログイン</a>
-    </div></header></template>
+    </div></header><nav class="shell-picks" lang="ja" aria-label="おすすめゲーム"><a class="shell-pick" data-pick="forge" href="https://forge.oddbout.com/?ref=ion-relay&amp;placement=shell_first" target="_blank" rel="noopener">
+      <span class="pick-art"><img src="/art/ui/portal-picks/forge.webp" width="480" height="480" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>
+      <span class="pick-copy"><strong>伝説の鍛冶屋</strong><span class="pick-note">合成でどんな剣ができる？</span></span>
+      <span class="pick-play"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z"/></svg>
+        無料で遊ぶ
+      </span><span class="pick-sr">新しいタブで開く</span>
+    </a><a class="shell-pick" data-pick="pudding" href="https://pudding.oddbout.com/?ref=ion-relay&amp;placement=shell_second" target="_blank" rel="noopener">
+      <span class="pick-art"><img src="/art/ui/portal-picks/pudding.webp" width="480" height="480" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>
+      <span class="pick-copy"><strong>プリン脱出</strong><span class="pick-note">スプーンから何メートル逃げられる？</span></span>
+      <span class="pick-play"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z"/></svg>
+        無料で遊ぶ
+      </span><span class="pick-sr">新しいタブで開く</span>
+    </a></nav></template>
+<main class="shell-stage">
 <iframe class="game-frame" src="play.html" title="Ion Relay | ODDBOUT Arcade" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+<nav class="shell-picks" lang="ko" aria-label="추천 게임"><a class="shell-pick" data-pick="forge" href="https://forge.oddbout.com/?ref=ion-relay&amp;placement=shell_first" target="_blank" rel="noopener">
+      <span class="pick-art"><img src="/art/ui/portal-picks/forge.webp" width="480" height="480" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>
+      <span class="pick-copy"><strong>머지 대장간</strong><span class="pick-note">두 개를 합치면 어떤 검이 나올까?</span></span>
+      <span class="pick-play"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z"/></svg>
+        무료 플레이
+      </span><span class="pick-sr">새 탭에서 열기</span>
+    </a><a class="shell-pick" data-pick="pudding" href="https://pudding.oddbout.com/?ref=ion-relay&amp;placement=shell_second" target="_blank" rel="noopener">
+      <span class="pick-art"><img src="/art/ui/portal-picks/pudding.webp" width="480" height="480" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>
+      <span class="pick-copy"><strong>푸딩 탈출</strong><span class="pick-note">숟가락을 피해 몇 미터까지 갈까?</span></span>
+      <span class="pick-play"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z"/></svg>
+        무료 플레이
+      </span><span class="pick-sr">새 탭에서 열기</span>
+    </a></nav>
+</main>
 <script>(function(){
 var frame=document.querySelector(".game-frame");
 var lang=(navigator.language||"").slice(0,2);
@@ -95,6 +262,7 @@ if(lang==="en"||lang==="ja"){
     var crumbs=document.querySelector(".shell-crumb");
     var translated=t.content.querySelector(".shell-crumb");
     if(crumbs&&translated)crumbs.replaceWith(translated);
+    document.querySelector(".shell-stage .shell-picks").replaceWith(t.content.querySelector(".shell-picks"));
     m.replaceWith(t.content.firstElementChild);
   }
 }
