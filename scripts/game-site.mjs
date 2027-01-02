@@ -180,11 +180,17 @@ export async function verifyGameArtifact(root, { game, origin, measurementId = h
 }
 
 /** The only headers a game site may set: how its prebuilt bundle is cached, typed and stored. */
-const BUNDLE_HEADERS = ['Cache-Control: public, max-age=31536000, immutable', 'Content-Type: application/wasm', 'Content-Encoding: br'];
+const BUNDLE_HEADERS = [
+  'Cache-Control: public, max-age=31536000, immutable',
+  'Content-Type: application/wasm',
+  'Content-Type: application/octet-stream',
+  'Content-Encoding: br',
+];
 
 /**
  * A site's `_headers`, read against the lines this publisher knows: paths inside one content-named bundle folder and `BUNDLE_HEADERS`.
- * The raw engine is over Pages' 25 MiB limit, so the bundle stores it as Brotli and `_headers` says so; `brotli` lists those files.
+ * The raw engine is over Pages' 25 MiB limit, so the bundle stores it as Brotli and `_headers` says so.
+ * Data packs compressed the same way are named `.br`. `brotli` lists all of them.
  * Returns null without the file. @param {string} root @param {string} game
  * @returns {Promise<{ text: string, brotli: string[] } | null>}
  */
@@ -202,7 +208,7 @@ export async function gameSiteHeaders(root, game) {
     if (/^\/forge-fast-[a-f0-9]{12}\/(?:\*|[\w./-]+)$/.test(line) && !line.includes('..')) path = line;
     else if (!path || !line.startsWith('  ') || !BUNDLE_HEADERS.includes(line.trim())) throw new Error(`_headers requires explicit review: ${line}`);
     else if (line.trim() === 'Content-Encoding: br') {
-      if (!path.endsWith('.wasm')) throw new Error(`Only the engine may be stored as Brotli: ${path}`);
+      if (!/\.(?:wasm|br)$/.test(path)) throw new Error(`Only the engine and .br packs may be stored as Brotli: ${path}`);
       brotli.push(path.slice(1));
     }
   }
