@@ -1,10 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mkdtemp, writeFile, rm, open, mkdir } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile, rm, open, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { publicationConfig, loadPublicationEnvironment, cloudflareFetch, assertProviderServesSite } from '../scripts/site-publication.mjs';
-import { pagesDeployment, publishWithRedirectPreview, validateCloudflareFiles, verifyPagesPublicApi } from '../scripts/cloudflare-publication.mjs';
+import {
+  pagesDeployment,
+  publishWithRedirectPreview,
+  stageAppAds,
+  validateCloudflareFiles,
+  verifyAppAds,
+  verifyPagesPublicApi,
+} from '../scripts/cloudflare-publication.mjs';
 import { chatGptEmbedBuild } from '../scripts/chatgpt-embed-site.mjs';
 import { verifySiteRedirects } from '../scripts/site-redirects.mjs';
 
@@ -154,6 +161,30 @@ test('Cloudflare upload rejects oversized assets and executable routing controls
     await assert.rejects(validateCloudflareFiles(root, { headers }), /explicit review: _headers/);
     await writeFile(join(root, '_headers'), headers.replace('DENY', 'SAMEORIGIN'));
     await assert.rejects(validateCloudflareFiles(root, { headers }), /explicit review: _headers/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('the site serves app-ads.txt: its own, else a copy of ads.txt, and the served bytes are checked', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'site-app-ads-'));
+  const serve =
+    (body, type = 'text/plain; charset=utf-8', status = 200) =>
+    async () =>
+      new Response(body, { status, headers: { 'content-type': type } });
+  const base = 'https://deployment.oddbout.pages.dev/';
+  try {
+    assert.equal(await stageAppAds(root), false);
+    await writeFile(join(root, 'ads.txt'), 'seller\n');
+    assert.equal(await stageAppAds(root), true);
+    assert.equal(await readFile(join(root, 'app-ads.txt'), 'utf8'), 'seller\n');
+    await verifyAppAds(root, base, serve('seller\n'));
+    await assert.rejects(verifyAppAds(root, base, serve('other\n')), /app-ads\.txt/);
+    await assert.rejects(verifyAppAds(root, base, serve('seller\n', 'text/html')), /app-ads\.txt/);
+    await assert.rejects(verifyAppAds(root, base, serve('seller\n', 'text/plain', 404)), /app-ads\.txt/);
+    await writeFile(join(root, 'app-ads.txt'), 'apps only\n');
+    assert.equal(await stageAppAds(root), true);
+    assert.equal(await readFile(join(root, 'app-ads.txt'), 'utf8'), 'apps only\n');
   } finally {
     await rm(root, { recursive: true, force: true });
   }
