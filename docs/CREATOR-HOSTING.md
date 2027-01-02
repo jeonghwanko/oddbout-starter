@@ -50,6 +50,9 @@ After checking the artifact, the Cloudflare publisher adds the repository's Page
 The function uses the shared public GET handler. Pages serves the homepage and other static routes directly.
 The publisher verifies all three public reads on the deployment URL. Verify them again on the custom domain after changing DNS.
 
+**`/app-ads.txt`.** AdMob reads the apps' seller list from the site root. When the build ships no `app-ads.txt`, the publisher uploads a
+copy of its `ads.txt` under that name, so the account row has one source. After the upload it checks the served bytes on the deployment URL.
+
 <a id="site-redirects"></a>**Site redirects.** The publisher writes `_redirects` itself, never from the artifact. It always keeps
 `/index.html /league 302` while the build has the Fight Club folder. It adds the reviewed table
 `deploy/site-redirects.json` (`scripts/site-redirects.mjs`), which holds permanent moves of site pages (`from`, `to`, status 301 or 308).

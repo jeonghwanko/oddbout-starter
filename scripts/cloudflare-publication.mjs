@@ -95,6 +95,30 @@ async function stagePublicApi(temporary, site, project) {
 }
 
 /**
+ * AdMob looks for the apps' seller list at `/app-ads.txt`. A build that ships none gets a copy of its `ads.txt`: the same account sells
+ * both. Returns whether the site serves `/app-ads.txt`.
+ * @param {string} site
+ */
+export async function stageAppAds(site) {
+  const target = join(site, 'app-ads.txt');
+  if ((await lstat(target).catch(() => null))?.isFile()) return true;
+  if (!(await lstat(join(site, 'ads.txt')).catch(() => null))?.isFile()) return false;
+  await copyFile(join(site, 'ads.txt'), target);
+  return true;
+}
+
+/**
+ * The seller list answers directly (ad crawlers need no redirect) as plain text, with the staged bytes.
+ * @param {string} site @param {string} base @param {typeof fetch} [request]
+ */
+export async function verifyAppAds(site, base, request = fetch) {
+  const response = await request(new URL('app-ads.txt', base), { redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(30_000) });
+  const body = Buffer.from(await response.arrayBuffer());
+  if (!response.ok || !response.headers.get('content-type')?.startsWith('text/plain') || !body.equals(await readFile(join(site, 'app-ads.txt'))))
+    throw Error('Published app-ads.txt does not match the site');
+}
+
+/**
  * A new deployment's first Pages Function reads can be slow (a cold start past the timeout) or briefly answer 502–504. Those are asked
  * again, and so is a 404: a deployment's own address can answer Cloudflare's HTML 404 for its `/api` routes for a short while after the
  * upload (ODDBOUT deploys 545 and 547 stopped on it while production already served the new build). Any other response that is not the
@@ -264,6 +288,7 @@ export async function publishCloudflare(sha, config, { preview, previewFirst, ch
     }
     await validateCloudflareFiles(site, { headers: chatGptEmbedBuild(hosting.chatgptEmbed).headers });
     const redirects = await stagePublicApi(temporary, site, config.project);
+    const appAds = await stageAppAds(site);
     reportPublicationTiming('cloudflare-artifact-checks', checksStarted);
 
     const matchesRelease = (/** @type {{ buildId?: string, digest?: string }} */ body) => body.buildId === release.buildId && body.digest === release.digest;
@@ -289,6 +314,7 @@ export async function publishCloudflare(sha, config, { preview, previewFirst, ch
         await waitForJson(new URL('deployment.json', base), matchesRelease);
         await verifyPagesPublicApi(base);
         await verifySiteRedirects(base, redirects);
+        if (appAds) await verifyAppAds(site, base);
         await verifyLiveSite(site, { siteUrl: base, request: cloudflareFetch() });
         // Immutable kits are not in the game's fingerprint or module graph; compare their bytes too.
         for await (const _batch of fileCheckBatches(kitFiles, async file => {
