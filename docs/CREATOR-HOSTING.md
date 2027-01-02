@@ -598,11 +598,14 @@ itself emits `oddbout:milestone` events (game repository `src/pudding/analytics.
   `duration_seconds` (tutorial included; pause/transform time excluded), `pudding_form` (0–14), `result`
   (`new_best` or `finished`), `run_number`, `perfects` and `splats` (0–10,000), and `tip`, the result-screen tip
   (`uphill`, `steep`, `flat`, `caramel`, `transform`, `dive`, `charge`, `fever`, `bomb`, `speed`).
-- `pudding_transform`: `pudding_form` only.
+- `pudding_transform`: `pudding_form`, and from the app build `skip` (`yes` or `no`: a press ended the cut-in early).
+- From the app build: `pudding_entry` (`step`, the first-session steps),
+  `pudding_cup` (`step`, `rings`, `score`), `placement` (`continue` or `gold`) on `pudding_ad`, and `pudding_form` and `cut`
+  (`yes`: left during the cut-in) on `pudding_interrupt`.
 - `pudding_share`: `method` (`native` or `clipboard`). A completed native share or clipboard copy counts as a share;
   cancelled or failed attempts do not.
-- `pudding_tutorial_done`: `seconds` (0–86,400) and `how` (`perfect`, `tries`, or `idle` — the tutorial ended with
-  no input).
+- `pudding_tutorial_done`: `seconds` (0–86,400) and `how` (`perfect`, `tries`, `idle` — the tutorial ended with
+  no input — or `launch`, the app build's first jump).
 - `pudding_continue`: `method` (`ad` or `gold`) and `count` (1–3), sent only when the run actually continues.
 - `pudding_purchase`: `kind` (`look`, `item`, `card`, or `unlock`) and `gold` (0–100,000) paid in the shop.
 - `pudding_merge`: `from` (`basic`, `rare`, `epic`, or `forge`), `jelly` (the resulting jelly ID), and `new_jelly` (`yes` or `no`).

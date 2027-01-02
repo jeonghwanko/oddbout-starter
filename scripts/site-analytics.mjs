@@ -132,6 +132,9 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
     const puddingJellies = ['bear', 'bunny', 'worm', 'penguin', 'frog', 'cola', 'ninjacat', 'dragon', 'jellyfish', 'ghost', 'mecha'];
     const worlds = ['custard', 'showcase'];
     const pudding = {
+      // The app build also sends the two below, and the keys marked "app".
+      pudding_entry: { step: ['engine', 'gate_passed', 'opening', 'play', 'hold', 'jump', 'ready', 'form'] },
+      pudding_cup: { step: ['start', 'finish'], rings: 1000, score: 1000000 },
       pudding_prologue: { step: ['shown', 'started', 'jumped', 'escaped', 'caught', 'home'] },
       pudding_run_start: { mode: ['first', 'retry'], run_number: 100000, jelly: puddingJellies, world: worlds },
       pudding_run_end: {
@@ -147,12 +150,18 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
       },
       pudding_first_result: { world: worlds },
       pudding_continue_end: { run_number: 100000, count: 3, distance_m: 1000000, duration_seconds: 86400, world: worlds },
-      pudding_ad: { ad_result: ['request', 'shown', 'viewed', 'dismissed', 'unavailable', 'late_viewed'] },
-      pudding_interrupt: { reason: ['hidden', 'pagehide', 'error'], run_number: 100000, world: worlds },
-      pudding_transform: { pudding_form: 14 },
+      pudding_ad: { ad_result: ['request', 'shown', 'viewed', 'dismissed', 'unavailable', 'late_viewed'], placement: ['continue', 'gold'] }, // placement: app
+      pudding_interrupt: {
+        reason: ['hidden', 'pagehide', 'error'],
+        run_number: 100000,
+        world: worlds,
+        pudding_form: 14, // app
+        cut: ['yes', 'no'], // app: left during the transformation
+      },
+      pudding_transform: { pudding_form: 14, skip: ['yes', 'no'] }, // skip: app
       pudding_share: { method: ['native', 'x', 'clipboard'] },
       pudding_highlight: { action: ['shown', 'native', 'download', 'clipboard'], pudding_form: 14, kind: ['video', 'image'] },
-      pudding_tutorial_done: { seconds: 86400, how: ['perfect', 'tries', 'idle'] },
+      pudding_tutorial_done: { seconds: 86400, how: ['perfect', 'tries', 'idle', 'launch'] }, // launch: app
       pudding_continue: { method: ['ad', 'gold'], count: 3 },
       pudding_purchase: { kind: ['look', 'item', 'card', 'unlock'], gold: 100000 },
       pudding_merge: { from: ['basic', 'rare', 'epic', 'forge'], jelly: puddingJellies, new_jelly: ['yes', 'no'] },

@@ -229,6 +229,47 @@ test('pudding funnel milestones keep only approved enums and bounded integers', 
   assert.ok(!JSON.stringify(events).includes('private'));
 });
 
+test('the Pudding Escape app build milestones keep only approved enums and bounded integers', () => {
+  const page = visit('https://oddbout.com/pudding');
+  page.run();
+  const emit = (name, parameters) => page.window.dispatchEvent({ type: 'oddbout:milestone', detail: { name, parameters } });
+  emit('pudding_entry', { step: 'gate_passed', email: 'private' });
+  emit('pudding_entry', { step: 'private' });
+  emit('pudding_cup', { step: 'finish', rings: 12, score: 3400 });
+  emit('pudding_cup', { step: 'private', rings: 1001, score: -1 });
+  emit('pudding_transform', { pudding_form: 2, skip: 'yes' });
+  emit('pudding_transform', { pudding_form: 1, skip: 'private' });
+  emit('pudding_ad', { ad_result: 'viewed', placement: 'gold' });
+  emit('pudding_ad', { ad_result: 'shown', placement: 'private' });
+  emit('pudding_interrupt', { reason: 'pagehide', run_number: 1, world: 'custard', pudding_form: 1, cut: 'no' });
+  emit('pudding_interrupt', { reason: 'hidden', run_number: 2, pudding_form: 15, cut: 'private' });
+  emit('pudding_tutorial_done', { seconds: 1, how: 'launch' });
+  const events = page.window.dataLayer
+    .map(args => Array.from(args))
+    .filter(args => args[0] === 'event')
+    .slice(1);
+  assert.equal(events.length, 11);
+  assert.ok(events.every(e => e[2].game_id === 'pudding'));
+  assert.equal(events[0][2].step, 'gate_passed');
+  assert.equal(events[1][2].step, undefined);
+  assert.equal(events[2][2].step, 'finish');
+  assert.equal(events[2][2].rings, 12);
+  assert.equal(events[2][2].score, 3400);
+  assert.equal(events[3][2].step, undefined);
+  assert.equal(events[3][2].rings, undefined);
+  assert.equal(events[3][2].score, undefined);
+  assert.equal(events[4][2].skip, 'yes');
+  assert.equal(events[5][2].skip, undefined);
+  assert.equal(events[6][2].placement, 'gold');
+  assert.equal(events[7][2].placement, undefined);
+  assert.equal(events[8][2].pudding_form, 1);
+  assert.equal(events[8][2].cut, 'no');
+  assert.equal(events[9][2].pudding_form, undefined);
+  assert.equal(events[9][2].cut, undefined);
+  assert.equal(events[10][2].how, 'launch');
+  assert.ok(!JSON.stringify(events).includes('private'));
+});
+
 test('pudding share and highlight milestones keep only approved enums and bounded integers', () => {
   const page = visit('https://oddbout.com/pudding');
   page.run();
