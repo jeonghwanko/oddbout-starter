@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { brotliDecompressSync } from 'node:zlib';
 import { policyFiles } from './build-plugin-policy-site.mjs';
 import { browserFightingFiles } from './build-browser-fighting-game.mjs';
 import { discoveryFiles } from './site-discovery.mjs';
@@ -325,12 +326,13 @@ export async function verifyLiveSite(root, { siteUrl = hosting.siteUrl, request 
 /**
  * Each file, served under `siteUrl`, has the built bytes and its type's content type (the game sites check every file they publish).
  * @param {string} root @param {Iterable<string>} files
- * @param {{ siteUrl: string, request?: typeof fetch, wait?: (ms: number) => Promise<unknown>, rootDocument?: string, concurrent?: boolean }} options
+ * @param {{ siteUrl: string, request?: typeof fetch, wait?: (ms: number) => Promise<unknown>, rootDocument?: string, concurrent?: boolean,
+ *   brotli?: string[] }} options
  */
 export async function verifyServedFiles(
   root,
   files,
-  { siteUrl, request = fetch, wait = ms => new Promise(done => setTimeout(done, ms)), rootDocument = 'index.html', concurrent = false },
+  { siteUrl, request = fetch, wait = ms => new Promise(done => setTimeout(done, ms)), rootDocument = 'index.html', concurrent = false, brotli = [] },
 ) {
   /** @param {string} file */
   async function verify(file) {
@@ -358,7 +360,9 @@ export async function verifyServedFiles(
       await response.body?.cancel();
       throw new Error(`Incorrect published content type: ${file}`);
     }
-    const expected = await readFile(join(root, file));
+    // `brotli` files are stored compressed and served with Content-Encoding: br, so the client reads them decompressed.
+    const stored = await readFile(join(root, file));
+    const expected = brotli.includes(file) ? brotliDecompressSync(stored) : stored;
     const actual = createHash('sha256');
     let bytes = 0;
     for await (const chunk of response.body ?? []) {
