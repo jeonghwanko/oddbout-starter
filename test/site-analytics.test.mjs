@@ -244,11 +244,26 @@ test('the Pudding Escape app build milestones keep only approved enums and bound
   emit('pudding_interrupt', { reason: 'pagehide', run_number: 1, world: 'custard', pudding_form: 1, cut: 'no' });
   emit('pudding_interrupt', { reason: 'hidden', run_number: 2, pudding_form: 15, cut: 'private' });
   emit('pudding_tutorial_done', { seconds: 1, how: 'launch' });
+  emit('pudding_play', {
+    course: 'daily',
+    step: 'after_ad',
+    run_number: 2,
+    continues: 1,
+    distance_m: 340,
+    pudding_form: 2,
+    splats: 3,
+    jelly: 'bunny',
+    email: 'private',
+  });
+  emit('pudding_play', { course: 'private', step: 'private', run_number: 3, continues: 4, jelly: 'private' });
+  emit('pudding_week', { goal: 'downhill', step: 'earned', progress: 30 });
+  emit('pudding_week', { goal: 'private', step: 'private', progress: 1001 });
+  for (const ad_result of ['offer', 'granted', 'closed', 'started', 'played_10s']) emit('pudding_ad', { ad_result, placement: 'interstitial' });
   const events = page.window.dataLayer
     .map(args => Array.from(args))
     .filter(args => args[0] === 'event')
     .slice(1);
-  assert.equal(events.length, 11);
+  assert.equal(events.length, 20);
   assert.ok(events.every(e => e[2].game_id === 'pudding'));
   assert.equal(events[0][2].step, 'gate_passed');
   assert.equal(events[1][2].step, undefined);
@@ -267,6 +282,19 @@ test('the Pudding Escape app build milestones keep only approved enums and bound
   assert.equal(events[9][2].pudding_form, undefined);
   assert.equal(events[9][2].cut, undefined);
   assert.equal(events[10][2].how, 'launch');
+  const { course, step, run_number, continues, distance_m, pudding_form, splats, jelly } = events[11][2];
+  assert.deepEqual([course, step, run_number, continues, distance_m, pudding_form, splats, jelly], ['daily', 'after_ad', 2, 1, 340, 2, 3, 'bunny']);
+  assert.equal(events[12][2].run_number, 3);
+  for (const key of ['course', 'step', 'continues', 'jelly']) assert.equal(events[12][2][key], undefined);
+  assert.equal(events[13][2].goal, 'downhill');
+  assert.equal(events[13][2].step, 'earned');
+  assert.equal(events[13][2].progress, 30);
+  for (const key of ['goal', 'step', 'progress']) assert.equal(events[14][2][key], undefined);
+  assert.deepEqual(
+    Array.from(events.slice(15), e => e[2].ad_result),
+    ['offer', 'granted', 'closed', 'started', 'played_10s'],
+  );
+  assert.ok(events.slice(15).every(e => e[2].placement === 'interstitial'));
   assert.ok(!JSON.stringify(events).includes('private'));
 });
 
