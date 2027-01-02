@@ -480,7 +480,11 @@ The checks refuse a build whose `deployment.json` is for another game or domain,
 files changed after the build, whose first script is not the consent defaults, or that
 has no Analytics tag for the configured measurement ID and the game's domain. The site
 is static files only: `_headers`, `_redirects`, `_routes.json`, `_worker.js` and
-`functions` are refused. After the upload the publisher waits for the deployment's
+`functions` are refused. Forge alone may ship `_headers`, for its prebuilt Godot bundle
+(`/`; the original web game stays at `/forge`): only the `forge-fast-<hash>/` folder's
+one-year cache, and the type and `Content-Encoding: br` of its engine, which is stored as
+Brotli because the raw file is over Pages' 25 MiB limit (`gameSiteHeaders` in
+`scripts/game-site.mjs`). After the upload the publisher waits for the deployment's
 `deployment.json` on its `*.pages.dev` address and compares every file's bytes. A
 production upload then reads `https://<game domain>/deployment.json` until it shows the
 build. If the domain does not answer with a game `deployment.json` (it is not yet a custom

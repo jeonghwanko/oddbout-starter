@@ -16,11 +16,12 @@ export const GAME_SITES = Object.freeze(['forge', 'pudding', 'bounce', 'boucebal
 /**
  * Each game site's pages. `entry` is the page that serves the game (the game package's `entry`). `home: 'entry'` means `index.html` is a
  * copy of it (the game opens at `/`); `home: 'intro'` means `index.html` is an intro page that links to the game (bounce: `/` intro,
- * `/game` game).
- * @type {Readonly<Record<string, Readonly<{ entry: string, home: 'entry' | 'intro' }>>>}
+ * `/game` game). `home: 'bundle'` means `index.html` opens a prebuilt game beside the entry (forge: `/` the Godot build, `/forge` the
+ * original web game); only such a site may ship `_headers` ({@link gameSiteHeaders}).
+ * @type {Readonly<Record<string, Readonly<{ entry: string, home: 'entry' | 'intro' | 'bundle' }>>>}
  */
 export const GAME_SITE_PAGES = Object.freeze({
-  forge: Object.freeze({ entry: 'forge.html', home: 'entry' }),
+  forge: Object.freeze({ entry: 'forge.html', home: 'bundle' }),
   pudding: Object.freeze({ entry: 'pudding.html', home: 'entry' }),
   bounce: Object.freeze({ entry: 'game.html', home: 'intro' }),
   bouceball: Object.freeze({ entry: 'bouceball.html', home: 'entry' }),
@@ -143,8 +144,10 @@ export async function verifyGameArtifact(root, { game, origin, measurementId = h
   const [index, entry] = await Promise.all(pages.map(page => readFile(join(root, page), 'utf8')));
   if (home === 'entry' && index !== entry) throw new Error(`index.html must be the ${entryPage} entry`);
   if (home === 'intro' && index === entry) throw new Error(`index.html must be the intro page, not the ${entryPage} entry`);
+  if (home === 'bundle' && index === entry) throw new Error(`index.html must be the prebuilt game, not the ${entryPage} entry`);
   assertConsentFirst(entry, entryPage);
-  if (home === 'intro') assertConsentFirst(index, 'index.html');
+  if (home !== 'entry') assertConsentFirst(index, 'index.html');
+  await gameSiteHeaders(root, game);
   const scripts = (await readdir(root, { recursive: true })).map(path => String(path).replaceAll('\\', '/')).filter(path => /\.(?:m?js|html)$/.test(path));
   const loader = 'googletagmanager.com/gtag/js?id=',
     host = new URL(origin).hostname;
@@ -176,12 +179,43 @@ export async function verifyGameArtifact(root, { game, origin, measurementId = h
   return release;
 }
 
-/** The files a game site serves: all of them (Pages reads none of its control files from a game site). @param {string} root */
+/** The only headers a game site may set: how its prebuilt bundle is cached, typed and stored. */
+const BUNDLE_HEADERS = ['Cache-Control: public, max-age=31536000, immutable', 'Content-Type: application/wasm', 'Content-Encoding: br'];
+
+/**
+ * A site's `_headers`, read against the lines this publisher knows: paths inside one content-named bundle folder and `BUNDLE_HEADERS`.
+ * The raw engine is over Pages' 25 MiB limit, so the bundle stores it as Brotli and `_headers` says so; `brotli` lists those files.
+ * Returns null without the file. @param {string} root @param {string} game
+ * @returns {Promise<{ text: string, brotli: string[] } | null>}
+ */
+export async function gameSiteHeaders(root, game) {
+  const text = await readFile(join(root, '_headers'), 'utf8').catch((/** @type {any} */ error) => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  });
+  if (text === null) return null;
+  if (GAME_SITE_PAGES[game]?.home !== 'bundle') throw new Error(`Cloudflare control file requires explicit review: _headers (${game})`);
+  /** @type {string[]} */
+  const brotli = [];
+  let path = '';
+  for (const line of text.split('\n').filter(line => line.trim() !== '')) {
+    if (/^\/forge-fast-[a-f0-9]{12}\/(?:\*|[\w./-]+)$/.test(line) && !line.includes('..')) path = line;
+    else if (!path || !line.startsWith('  ') || !BUNDLE_HEADERS.includes(line.trim())) throw new Error(`_headers requires explicit review: ${line}`);
+    else if (line.trim() === 'Content-Encoding: br') {
+      if (!path.endsWith('.wasm')) throw new Error(`Only the engine may be stored as Brotli: ${path}`);
+      brotli.push(path.slice(1));
+    }
+  }
+  return { text, brotli };
+}
+
+/** The files a game site serves: all but `_headers`, which Pages reads and does not serve. @param {string} root */
 export async function gameSiteFiles(root) {
   const entries = await readdir(root, { recursive: true, withFileTypes: true });
   return entries
     .filter(entry => entry.isFile())
     .map(entry => relative(root, join(entry.parentPath, entry.name)).replaceAll('\\', '/'))
+    .filter(file => file !== '_headers')
     .sort();
 }
 

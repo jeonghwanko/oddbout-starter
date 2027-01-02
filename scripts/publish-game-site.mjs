@@ -9,7 +9,7 @@ import { cp, mkdtemp, realpath, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { deployPagesDirectory, validateCloudflareFiles } from './cloudflare-publication.mjs';
-import { checkGameOrigin, gamePublicationTarget, gameSiteFiles, parsePublishGameSiteArgs, verifyGameArtifact } from './game-site.mjs';
+import { checkGameOrigin, gamePublicationTarget, gameSiteFiles, gameSiteHeaders, parsePublishGameSiteArgs, verifyGameArtifact } from './game-site.mjs';
 import { verifyServedFiles, waitForJson } from './hosting-lib.mjs';
 import { cloudflareFetch, loadPublicationEnvironment } from './site-publication.mjs';
 
@@ -17,8 +17,9 @@ const { game, output, dryRun, preview } = parsePublishGameSiteArgs(process.argv.
 await loadPublicationEnvironment();
 const target = gamePublicationTarget(process.env, { game, preview });
 const release = await verifyGameArtifact(output, { game, origin: target.origin });
-// No `_headers`, `_redirects`, `_routes.json`, `_worker.js` or `functions`: a game site is static files only.
-const uploadFiles = await validateCloudflareFiles(output);
+// No `_redirects`, `_routes.json`, `_worker.js` or `functions`: a game site is static files only. `_headers` only as gameSiteHeaders allows.
+const headers = await gameSiteHeaders(output, game);
+const uploadFiles = await validateCloudflareFiles(output, { headers: headers?.text });
 const plan = {
   game,
   project: target.project,
@@ -44,7 +45,7 @@ try {
   const site = join(temporary, 'site');
   await cp(output, site, { recursive: true, errorOnExist: true, force: false });
   assert.deepEqual(await verifyGameArtifact(site, { game, origin: target.origin }), release, 'The game site changed while preparing the upload');
-  await validateCloudflareFiles(site);
+  await validateCloudflareFiles(site, { headers: headers?.text });
   const base = await deployPagesDirectory({
     site,
     project: target.project,
@@ -58,7 +59,7 @@ try {
     new URL('deployment.json', base),
     body => body.buildId === release.buildId && body.sourceCommit === release.sourceCommit && body.game === game,
   );
-  await verifyServedFiles(site, await gameSiteFiles(site), { siteUrl: base, request: cloudflareFetch() });
+  await verifyServedFiles(site, await gameSiteFiles(site), { siteUrl: base, request: cloudflareFetch(), brotli: headers?.brotli });
   console.log(JSON.stringify({ status: 'cloudflare-verified', url: base, ...plan }));
   if (!preview) {
     const domain = await checkGameOrigin(target.origin, release);

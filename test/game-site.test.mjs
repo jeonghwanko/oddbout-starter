@@ -6,6 +6,8 @@ import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { brotliCompressSync } from 'node:zlib';
+import { validateCloudflareFiles } from '../scripts/cloudflare-publication.mjs';
 import {
   assertConsentFirst,
   buildGameSite,
@@ -15,6 +17,7 @@ import {
   gameProject,
   gamePublicationTarget,
   gameSiteFiles,
+  gameSiteHeaders,
   gameSiteOrigin,
   gameSiteRelease,
   parseBuildGameSiteArgs,
@@ -30,13 +33,17 @@ const origin = 'https://forge.oddbout.com';
 const revision = { sourceCommit: 'a'.repeat(40), hostingCommit: 'b'.repeat(40) };
 const consent = '<script data-oddbout-consent-defaults>window.dataLayer=window.dataLayer||[];</script>';
 const page = `<!doctype html><html><head>${consent}<script type="module" src="./assets/forge.js"></script></head><body></body></html>`;
+const bundle = 'forge-fast-0123456789ab';
+/** The forge's home: a prebuilt game beside the /forge entry. */
+const home = `<!doctype html><html><head>${consent}<base href="/${bundle}/"></head><body></body></html>`;
+const bundleHeaders = `/${bundle}/*\n  Cache-Control: public, max-age=31536000, immutable\n/${bundle}/index.wasm\n  Content-Type: application/wasm\n  Content-Encoding: br\n`;
 
 /** A built forge site: the entry pages, the analytics module and its deployment.json. */
 async function forgeSite(files = {}) {
   const site = await mkdtemp(join(tmpdir(), 'game-site-test-'));
   await mkdir(join(site, 'assets'));
   const contents = {
-    'index.html': page,
+    'index.html': home,
     'forge.html': page,
     'assets/forge.js': `(()=>{})(\`${hosting.analyticsMeasurementId}\`,\`forge.oddbout.com\`,null,[],\`forge\`);"https://www.googletagmanager.com/gtag/js?id="`,
     'art/forge/ore-1.webp': 'RIFF',
@@ -115,7 +122,8 @@ test('a built game site passes only with its own deployment.json, consent first,
   await assert.rejects(verifyGameArtifact(site, { game: 'forge', origin }), /changed after build/);
 
   for (const [files, message] of [
-    [{ 'index.html': page.replace('</body>', 'x</body>') }, /index\.html must be the forge\.html entry/],
+    [{ 'index.html': page }, /index\.html must be the prebuilt game/],
+    [{ 'index.html': '<!doctype html><html><head><script src="./x.js"></script></head></html>' }, /first script: index\.html/],
     [{ 'assets/other.js': 'fetch("https://rupin.pryzm.gg/")' }, /Old host dependency/],
     [{ 'assets/forge.js': 'console.log(1)' }, /no Analytics tag/],
   ]) {
@@ -163,6 +171,33 @@ test('bounce: index.html is an intro page and game.html serves the game, both wi
   await rm(join(noGame.site, 'game.html'));
   await assert.rejects(verifyGameArtifact(noGame.site, { game: 'bounce', origin: bounceOrigin }), /Missing game site file: game\.html/);
   await rm(noGame.site, { recursive: true, force: true });
+});
+
+test('the forge bundle may set only its own cache, type and Brotli headers, and its engine is compared decompressed', async t => {
+  const engine = Buffer.from('engine '.repeat(50));
+  const { site, release } = await forgeSite({ _headers: bundleHeaders, [`${bundle}/index.wasm`]: brotliCompressSync(engine) });
+  t.after(() => rm(site, { recursive: true, force: true }));
+  assert.deepEqual(await verifyGameArtifact(site, { game: 'forge', origin }), release);
+  assert.deepEqual(await gameSiteHeaders(site, 'forge'), { text: bundleHeaders, brotli: [`${bundle}/index.wasm`] });
+  assert.equal((await gameSiteFiles(site)).includes('_headers'), false);
+  await validateCloudflareFiles(site, { headers: bundleHeaders });
+  await assert.rejects(gameSiteHeaders(site, 'pudding'), /explicit review/);
+
+  const options = { siteUrl: 'https://0123abcd.oddbout-forge.pages.dev/', brotli: [`${bundle}/index.wasm`] };
+  const serving = body => async () => new Response(body, { status: 200, headers: { 'content-type': 'application/wasm' } });
+  await verifyServedFiles(site, options.brotli, { ...options, request: serving(engine) });
+  await assert.rejects(verifyServedFiles(site, options.brotli, { ...options, request: serving(Buffer.from('other')) }), /differs from build/);
+
+  for (const text of [
+    '/*\n  Cache-Control: public, max-age=31536000, immutable\n',
+    `/${bundle}/*\n  X-Test: 1\n`,
+    `/${bundle}/../*\n  Cache-Control: public, max-age=31536000, immutable\n`,
+    '  Content-Encoding: br\n',
+    `/${bundle}/core.pck\n  Content-Encoding: br\n`,
+  ]) {
+    await writeFile(join(site, '_headers'), text);
+    await assert.rejects(gameSiteHeaders(site, 'forge'), /explicit review|stored as Brotli/, text);
+  }
 });
 
 test('consent defaults must come before AdSense and the Analytics module', () => {
