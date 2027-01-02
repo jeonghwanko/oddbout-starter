@@ -188,6 +188,13 @@ test('the forge bundle may set only its own cache, type and Brotli headers, and 
   await verifyServedFiles(site, options.brotli, { ...options, request: serving(engine) });
   await assert.rejects(verifyServedFiles(site, options.brotli, { ...options, request: serving(Buffer.from('other')) }), /differs from build/);
 
+  // A data pack named .br is stored the same way and compared decompressed too.
+  const packHeaders = `${bundleHeaders}/${bundle}/core-1a2b.br\n  Content-Type: application/octet-stream\n  Content-Encoding: br\n`;
+  await writeFile(join(site, '_headers'), packHeaders);
+  await writeFile(join(site, bundle, 'core-1a2b.br'), brotliCompressSync(engine));
+  assert.deepEqual((await gameSiteHeaders(site, 'forge'))?.brotli, [`${bundle}/index.wasm`, `${bundle}/core-1a2b.br`]);
+  await verifyServedFiles(site, [`${bundle}/core-1a2b.br`], { ...options, brotli: [`${bundle}/core-1a2b.br`], request: serving(engine) });
+
   for (const text of [
     '/*\n  Cache-Control: public, max-age=31536000, immutable\n',
     `/${bundle}/*\n  X-Test: 1\n`,
