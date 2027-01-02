@@ -132,7 +132,18 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
     const puddingJellies = ['bear', 'bunny', 'worm', 'penguin', 'frog', 'cola', 'ninjacat', 'dragon', 'jellyfish', 'ghost', 'mecha'];
     const worlds = ['custard', 'showcase'];
     const pudding = {
-      // The app build also sends the two below, and the keys marked "app".
+      // The app build also sends the four below, and the keys and values marked "app".
+      pudding_play: {
+        course: ['normal', 'daily'],
+        step: ['start', 'result', 'retry', 'resume', 'after_ad', 'dive_hint'],
+        run_number: 100000,
+        continues: 3,
+        distance_m: 1000000,
+        pudding_form: 14,
+        splats: 10000,
+        jelly: puddingJellies,
+      },
+      pudding_week: { goal: ['rings', 'coins', 'record', 'total', 'dives', 'downhill'], step: ['start', 'finish', 'earned'], progress: 1000 },
       pudding_entry: { step: ['engine', 'gate_passed', 'opening', 'play', 'hold', 'jump', 'ready', 'form'] },
       pudding_cup: { step: ['start', 'finish'], rings: 1000, score: 1000000 },
       pudding_prologue: { step: ['shown', 'started', 'jumped', 'escaped', 'caught', 'home'] },
@@ -150,7 +161,11 @@ function startAnalytics(measurementId, hostname, apiBase, updateSlugs, game) {
       },
       pudding_first_result: { world: worlds },
       pudding_continue_end: { run_number: 100000, count: 3, distance_m: 1000000, duration_seconds: 86400, world: worlds },
-      pudding_ad: { ad_result: ['request', 'shown', 'viewed', 'dismissed', 'unavailable', 'late_viewed'], placement: ['continue', 'gold'] }, // placement: app
+      pudding_ad: {
+        // offer, granted, closed, started, played_10s: app
+        ad_result: ['request', 'shown', 'viewed', 'dismissed', 'unavailable', 'late_viewed', 'offer', 'granted', 'closed', 'started', 'played_10s'],
+        placement: ['continue', 'gold', 'interstitial'], // app
+      },
       pudding_interrupt: {
         reason: ['hidden', 'pagehide', 'error'],
         run_number: 100000,

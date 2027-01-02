@@ -607,8 +607,13 @@ itself emits `oddbout:milestone` events (game repository `src/pudding/analytics.
   (`uphill`, `steep`, `flat`, `caramel`, `transform`, `dive`, `charge`, `fever`, `bomb`, `speed`).
 - `pudding_transform`: `pudding_form`, and from the app build `skip` (`yes` or `no`: a press ended the cut-in early).
 - From the app build: `pudding_entry` (`step`, the first-session steps),
-  `pudding_cup` (`step`, `rings`, `score`), `placement` (`continue` or `gold`) on `pudding_ad`, and `pudding_form` and `cut`
-  (`yes`: left during the cut-in) on `pudding_interrupt`.
+  `pudding_cup` (`step`, `rings`, `score`), `placement` (`continue`, `gold`, or `interstitial`) on `pudding_ad`, and `pudding_form` and `cut`
+  (`yes`: left during the cut-in) on `pudding_interrupt`. `pudding_ad` also accepts the app build's `ad_result` steps
+  `offer`, `granted`, `closed`, `started`, and `played_10s`.
+- From the app build: `pudding_play`, the steps of a run: `course` (`normal` or `daily`), `step` (`start`, `result`,
+  `retry`, `resume`, `after_ad`, or `dive_hint`), `run_number`, `continues` (0–3), `distance_m`, `pudding_form`, `splats`, and `jelly`.
+- From the app build: `pudding_week`, the weekly cup goals and jelly challenges: `goal` (`rings`, `coins`, `record`, `total`,
+  `dives`, or `downhill`), `step` (`start`, `finish`, or `earned`), and `progress` (0–1,000).
 - `pudding_share`: `method` (`native` or `clipboard`). A completed native share or clipboard copy counts as a share;
   cancelled or failed attempts do not.
 - `pudding_tutorial_done`: `seconds` (0–86,400) and `how` (`perfect`, `tries`, `idle` — the tutorial ended with
@@ -620,7 +625,8 @@ itself emits `oddbout:milestone` events (game repository `src/pudding/analytics.
 Approved jelly IDs are `bear`, `bunny`, `worm`, `penguin`, `frog`, `cola`, `ninjacat`, `dragon`,
 `jellyfish`, `ghost`, and `mecha`.
 
-Only run ends carry distance/time so aggregate metrics do not count transformations twice.
+Transformations carry no distance or time, so aggregate metrics do not count them twice. `pudding_play` repeats a run's
+distance at several steps; use `pudding_run_end` for totals.
 The standalone CrazyGames build does not load the site's analytics plugin.
 
 GA4 event-scoped custom dimensions: `menu_id`, `link_position`, `game_id`, `mode`,
